@@ -3,14 +3,58 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Simular pedido</title>
+    <title>Simular pedido · Tienda Key Pad</title>
     <link rel="stylesheet" href="../css/estilos.css">
     <link rel="stylesheet" href="../css/pedido.css">
+    <script src="../js/datos-producto.js" defer></script>
+    <script src="../js/pedido.js" defer></script>
 </head>
+
 <body>
     <main>
-        <h1>Simular pedido</h1>
         <a href="../index.html">Volver a Inicio</a>
+        <h1>Simular pedido</h1>
+        <p>Arrastra un artículo al carrito o pulsa «Añadir». Los precios son orientativos.</p>
+
+        <div class="pedido">
+            <section aria-labelledby="titulo-articulos">
+                <h2 id="titulo-articulos">Artículos</h2>
+                <div id="catalogo">
+                    <p id="proximamente">Próximamente</p>
+                </div>
+            </section>
+
+            <section class="carrito" id="carrito" aria-labelledby="titulo-carrito">
+                <h2 id="titulo-carrito">Mi carrito</h2>
+                <div class="zona-suelta">
+                    <img src="../img/pedido/icono_compra.png" width="64" height="64" alt="">
+                    <span>Suelta aquí tu artículo</span>
+                </div>
+                <p id="vacio">El carrito está vacío.</p>
+                <ul id="lineas"></ul>
+                <p class="importe" aria-live="polite">Total <strong id="total">0,00 €</strong></p>
+                <button id="reiniciar" type="button" disabled>Vaciar carrito</button>
+            </section>
+        </div>
+
+        <template id="tarjeta">
+            <article class="articulo" draggable="true">
+                <img draggable="true" alt="">
+                <h3></h3>
+                <p class="precio"></p>
+                <button type="button">Añadir</button>
+            </article>
+        </template>
+
+        <template id="linea-carrito">
+            <li>
+                <strong class="nombre"></strong>
+                <label>Unidades <input type="number" min="1" step="1" value="1" required></label>
+                <span class="subtotal"></span>
+                <button type="button">Quitar</button>
+                <span class="error" hidden>Introduce un número entero positivo.</span>
+            </li>
+        </template>
     </main>
 </body>
 </html>
