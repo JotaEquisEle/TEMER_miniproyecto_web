@@ -23,6 +23,9 @@ miniproyecto-web/
 │   │   └── pedido.html
 │   ├── css/
 │   │   ├── estilos.css
+│   │   ├── index.css
+│   │   ├── producto.css
+│   │   ├── pedido.css
 │   │   └── contacto.css
 │   ├── js/
 │   │   ├── datos-producto.js

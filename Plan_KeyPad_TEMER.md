@@ -19,7 +19,7 @@ El recorrido empieza en [Inicio](web/index.html). La portada ya enlaza con Produ
 
 ### Punto de partida
 
-Los recuadros de la portada tienen una regla de estilo en `index.html`. Al desarrollar el diseño común, la persona 1 reunirá esas reglas en `web/css/estilos.css`. Los dos ficheros CSS externos y los cuatro de JavaScript están vacíos. Este plan y el HTML inicial se prepararon con asistencia de IA. El equipo desarrollará y probará las funcionalidades.
+Las cuatro páginas cargan primero `web/css/estilos.css` y después su propia hoja de estilo. El CSS global define fondo, tipografía, tamaños de títulos, espaciado, botones y foco de teclado. Las hojas individuales comienzan vacías. Usad en ellas las variables de `:root` para mantener el estilo común. El plan, el HTML inicial y el CSS global se prepararon con asistencia de IA. El equipo desarrollará y probará las funcionalidades.
 
 ### Otras dos ideas de las prácticas que podéis elegir
 
@@ -85,10 +85,10 @@ Desde `web/index.html`, la ficha se enlaza con `secciones/producto.html`. Desde 
 
 | Responsable | Ficheros asignados dentro de web/ | Decisión que coordina |
 | --- | --- | --- |
-| Persona 1 | `index.html`, `css/estilos.css` | Menú, tipografía, enlaces y foco visibles en las cuatro páginas. |
-| Persona 2 | `secciones/producto.html`, `js/datos-producto.js`, `js/producto.js` | Precio único compartido con Pedido y selección de vista en la galería. |
+| Persona 1 | `index.html`, `css/estilos.css`, `css/index.css` | Menú, tipografía, enlaces y foco visibles en las cuatro páginas. |
+| Persona 2 | `secciones/producto.html`, `css/producto.css`, `js/datos-producto.js`, `js/producto.js` | Precio único compartido con Pedido y selección de vista en la galería. |
 | Persona 3 | `secciones/contacto.html`, `css/contacto.css`, `js/contacto.js` | Consulta y vista previa. Alta en la newsletter y aviso de correo repetido. |
-| Persona 4 | `secciones/pedido.html`, `js/pedido.js` | Arrastre al pedido, alternativa de teclado, cantidad, cálculo y reinicio. |
+| Persona 4 | `secciones/pedido.html`, `css/pedido.css`, `js/pedido.js` | Arrastre al pedido, alternativa de teclado, cantidad, cálculo y reinicio. |
 
 ### Resto del proyecto
 
