@@ -7,17 +7,92 @@
     <title>Tienda Key Pad</title>
     <link rel="stylesheet" href="css/estilos.css">
     <link rel="stylesheet" href="css/index.css">
+    <script src="js/index.js" defer></script>
 </head>
 <body>
-    <main>
+    <!-- Cabecera y navegación de la tienda. -->
+    <header>
         <h1>Tienda Key Pad</h1>
+        <p>Mandos físicos para el Icom IC-7300.</p>
+
         <nav aria-label="Secciones de la tienda">
+            <a href="index.html" aria-current="page">Inicio</a>
             <a href="secciones/producto.html">Producto</a>
             <a href="secciones/contacto.html">Contacto</a>
             <a href="secciones/pedido.html">Simular pedido</a>
         </nav>
+    </header>
+
+    <main>
+        <!-- Presentación del accesorio. -->
+        <section id="presentacion">
+            <h2>Conoce el Key Pad</h2>
+            <p>
+                El Key Pad es un accesorio para radioaficionados que utilizan el Icom IC-7300.
+                Se conecta entre el transceptor y el micrófono y permite acceder a varias
+                funciones del equipo mediante siete pulsadores físicos.
+            </p>
+
+            <figure>
+                <img src="img/producto/placa.png"
+                     alt="Diseño de la placa del Key Pad con sus siete pulsadores y conectores"
+                     width="1177" height="751">
+                <figcaption>Vista de la placa del Key Pad.</figcaption>
+            </figure>
+
+            <p><a class="boton" href="secciones/producto.html">Ver el producto</a></p>
+        </section>
+
+        <!-- Situación concreta en la que se utiliza el Key Pad. -->
+        <section id="ejemplo-uso">
+            <h2>Un ejemplo de uso</h2>
+            <p>
+                Imagina que estás consultando el espectro en la pantalla del IC-7300
+                y quieres activar una memoria de voz. El Key Pad ofrece cuatro teclas
+                de memoria al alcance de la mano para acceder a estas funciones.
+            </p>
+        </section>
+
+        <!-- Relación del proyecto con el objetivo de desarrollo sostenible elegido. -->
+        <section id="ods">
+            <h2>ODS 10: reducción de las desigualdades</h2>
+            <p>
+                El proyecto busca facilitar el acceso a ciertos mandos físicos del equipo.
+                Esta intención se relaciona con el ODS 10, que promueve la reducción
+                de las desigualdades.
+            </p>
+            <p>
+                La utilidad del accesorio para personas con distintas necesidades está
+                pendiente de validación con usuarios. En esta web cuidamos la navegación
+                con teclado y la visibilidad del elemento que tiene el foco.
+            </p>
+        </section>
+
+        <!-- Accesos a las páginas que desarrolla el resto del equipo. -->
+        <section id="recorrido">
+            <h2>¿Qué puedes hacer en esta tienda?</h2>
+            <ul>
+                <li>
+                    <a href="secciones/producto.html">Consultar el producto</a>:
+                    conocer sus funciones, sus vistas y el precio orientativo.
+                </li>
+                <li>
+                    <a href="secciones/contacto.html">Abrir Contacto</a>:
+                    preguntar por la compatibilidad con tu equipo o plantear una consulta.
+                </li>
+                <li>
+                    <a href="secciones/pedido.html">Simular un pedido</a>:
+                    elegir unidades y calcular el importe.
+                </li>
+            </ul>
+        </section>
     </main>
+
+    <footer>
+        <p>Proyecto académico del equipo TEMER · Programación Web y Sistemas Inmersivos.</p>
+        <p>La tienda es una simulación: no se realizan compras ni pagos.</p>
+    </footer>
 </body>
 </html>
 
-<!-- Test para que Taylor lo compruebe-->
+
