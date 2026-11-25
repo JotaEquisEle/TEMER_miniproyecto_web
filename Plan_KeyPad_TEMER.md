@@ -2,7 +2,7 @@
 
 ## 1. Recorrido y reparto
 
-El recorrido empieza en [Inicio](web/index.html). La portada ya enlaza con Producto, Contacto y Simular pedido. Cada página interior tiene un encabezado y un enlace de vuelta. La galería, los formularios y el carrito son el trabajo pendiente del equipo.
+El recorrido empieza en [Inicio](web/index.html). La portada ya enlaza con Producto, Contacto y Simular pedido. Cada página interior tiene un encabezado y un enlace de vuelta. El simulador de pedido ya incluye un carrito para el Key Pad y sus accesorios. La galería y los formularios de contacto quedan pendientes.
 
 | Responsable | Página | Qué debe poder enseñar al grupo |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ El recorrido empieza en [Inicio](web/index.html). La portada ya enlaza con Produ
 
 ### Punto de partida
 
-Las cuatro páginas cargan primero `web/css/estilos.css` y después su propia hoja de estilo. El CSS global define fondo, tipografía, tamaños de títulos, espaciado, botones y foco de teclado. Las hojas individuales comienzan vacías. Usad en ellas las variables de `:root` para mantener el estilo común. El plan, el HTML inicial y el CSS global se prepararon con asistencia de IA. El equipo desarrollará y probará las funcionalidades.
+Las cuatro páginas cargan primero `web/css/estilos.css` y después su propia hoja de estilo. El CSS global define fondo, tipografía, tamaños de títulos, espaciado, botones y foco de teclado. La hoja de Pedido organiza el catálogo y el carrito en dos columnas que se apilan en pantallas estrechas. Usad en ellas las variables de `:root` para mantener el estilo común. El plan, el HTML inicial, el CSS global y esta versión del simulador de pedido se prepararon con asistencia de IA. El equipo desarrollará y probará las funcionalidades.
 
 ### Otras dos ideas de las prácticas que podéis elegir
 
@@ -69,6 +69,8 @@ Al pulsar «Revisar consulta», mostrad cada error junto a su campo y conservad 
 Probad tres casos: con `ana@` se pide corregir la dirección; con `ana@example.com` aparece «Suscripción registrada»; al repetir con `ANA@example.com` se muestra «Este correo ya está suscrito» y la lista sigue teniendo una sola entrada. El vector conserva las altas mientras la página está abierta. La ampliación opcional con `localStorage` permite repetir la prueba tras recargar en el mismo navegador. Usad correos ficticios para la simulación.
 
 ### Simular pedido · Persona 4
+
+El catálogo incluye el Key Pad (192,39 €), un cable jack de 3,5 mm (9,00 €) y una funda (12,00 €). La cuarta tarjeta muestra «Próximamente». Los precios de los accesorios son de simulación. Cada artículo tiene su propia línea de cantidades y subtotal. Las fotos y el icono del carrito se cargan desde el proyecto.
 
 **Arrastre y suelta (P5).** El visitante arrastra el Key Pad desde el catálogo hasta «Mi carrito». En la primera suelta válida, moved la ficha al carrito en el DOM y dejad otra disponible en el catálogo. Cada nueva suelta suma una unidad en la misma línea y actualiza el importe. El botón «Añadir al carrito» debe realizar la misma operación con el teclado.
 
