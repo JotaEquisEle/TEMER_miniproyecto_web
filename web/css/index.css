@@ -1,0 +1,111 @@
+/* Distribución de Inicio. El estilo común está en estilos.css. */
+body > header, body > footer {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 var(--espacio);
+}
+
+nav a[aria-current="page"] {
+    background: var(--azul);
+    color: var(--fondo);
+}
+
+main section + section {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #d1dce7;
+}
+
+body > footer {
+    padding-top: 1rem;
+    border-top: 1px solid #d1dce7;
+}
+
+/* La escena conserva el mismo tamaño al abrirse y cerrarse. */
+.montaje-keypad {
+    margin: 1.5rem 0;
+    text-align: center;
+}
+
+.vista-keypad {
+    position: relative;
+    width: 100%;
+    max-width: 38rem;
+    aspect-ratio: 10 / 11;
+    margin: 0 auto;
+    overflow: hidden;
+    background: var(--fondo-suave);
+    border: 1px solid #d1dce7;
+    border-radius: var(--radio);
+    isolation: isolate;
+}
+
+.capa {
+    position: absolute;
+    top: 26%;
+    left: 0;
+    width: 82%;
+    aspect-ratio: 800 / 520;
+    pointer-events: none;
+    transition: transform 800ms cubic-bezier(0.22, 0.7, 0.25, 1);
+}
+
+/* Las imágenes mantienen sus proporciones y encajan sin deformarlas. */
+.pieza {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 4px 4px rgba(14, 61, 84, 0.12));
+}
+
+.capa-base {
+    z-index: 1;
+}
+
+.capa-placa {
+    z-index: 2;
+}
+
+.capa-tapa {
+    z-index: 3;
+}
+
+.nombre-capa {
+    position: absolute;
+    top: 48%;
+    left: 93%;
+    width: 22%;
+    color: var(--azul);
+    font-size: 0.875rem;
+    font-weight: bold;
+    text-align: left;
+    opacity: 0;
+    transition: opacity 300ms ease-in-out;
+}
+
+.montaje-keypad.abierto .capa-tapa {
+    transform: translateY(-52%);
+}
+
+.montaje-keypad.abierto .capa-base {
+    transform: translateY(52%);
+}
+
+.montaje-keypad.abierto .nombre-capa {
+    opacity: 1;
+}
+
+#alternar-montaje {
+    margin: 1rem 0;
+}
+
+/* Respeta hidden aunque los botones tengan display en el CSS común. */
+.montaje-keypad [hidden] {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .capa, .nombre-capa {
+        transition: none;
+    }
+}

@@ -33,11 +33,37 @@
                 funciones del equipo mediante siete pulsadores físicos.
             </p>
 
-            <figure>
-                <img src="img/producto/placa.png"
-                     alt="Diseño de la placa del Key Pad con sus siete pulsadores y conectores"
-                     width="1177" height="751">
-                <figcaption>Vista de la placa del Key Pad.</figcaption>
+            <figure class="montaje-keypad" id="montaje-keypad">
+                <p id="ayuda-montaje" hidden>
+                    Pasa el ratón por el Key Pad o pulsa el botón para ver sus piezas.
+                </p>
+
+                <!-- Cada pieza comparte el mismo tamaño, perspectiva y origen. -->
+                <div class="vista-keypad" id="vista-keypad" role="img"
+                     aria-label="Key Pad montado: carcasa superior, placa electrónica y base"
+                     aria-describedby="descripcion-montaje">
+                    <div class="capa capa-base" aria-hidden="true">
+                        <img class="pieza" src="img/index/keypad-base.svg"
+                             width="800" height="520" alt="" draggable="false">
+                        <span class="nombre-capa">Base</span>
+                    </div>
+                    <div class="capa capa-placa" aria-hidden="true">
+                        <img class="pieza" src="img/index/keypad-pcb.svg"
+                             width="800" height="520" alt="" draggable="false">
+                        <span class="nombre-capa">PCB</span>
+                    </div>
+                    <div class="capa capa-tapa" aria-hidden="true">
+                        <img class="pieza" src="img/index/keypad-tapa.svg"
+                             width="800" height="520" alt="" draggable="false">
+                        <span class="nombre-capa">Tapa</span>
+                    </div>
+                </div>
+
+                <button id="alternar-montaje" type="button" aria-expanded="false"
+                        aria-controls="vista-keypad" hidden>Ver las piezas</button>
+                <figcaption id="descripcion-montaje">
+                    Ilustración del montaje: carcasa superior, placa electrónica (PCB) y base.
+                </figcaption>
             </figure>
 
             <p><a class="boton" href="secciones/producto.html">Ver el producto</a></p>
