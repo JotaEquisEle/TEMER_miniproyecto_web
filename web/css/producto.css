@@ -1,0 +1,156 @@
+/* Separación entre bloques, igual que en Inicio. */
+main section + section {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #d1dce7;
+}
+
+body > header, body > footer {   /* index.css, línea 2 */
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 var(--espacio);
+}
+
+nav a[aria-current="page"] {     /* index.css, línea 8 */
+    background: var(--azul);
+    color: var(--fondo);
+}
+
+/* Página de producto. La base común está en estilos.css. */
+
+.vistas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.boton-vista[aria-pressed="true"] {
+    background: var(--azul);
+    color: var(--fondo);
+}
+
+/* La escena se centra, igual que el montaje de Inicio. */
+.escena {
+    margin: 1.5rem 0;
+    text-align: center;
+}
+
+.placa {
+    position: relative;      /* ancla para los puntos */
+    display: inline-block;   /* la caja se ciñe al ancho de la imagen */
+    max-width: 38rem;
+}
+
+.placa img {
+    display: block;
+    width: 100%;
+}
+
+.ficha {
+    margin-top: 1.5rem;
+    padding: var(--espacio);
+    background: var(--fondo-suave);
+    border-radius: var(--radio);
+}
+
+/* ---------- Puntos sobre la placa ---------- */
+
+.punto {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 6%;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 2px solid transparent;   /* invisible hasta que el ratón llega */
+    border-radius: 50%;
+    background: transparent;
+    transition: transform 150ms ease-in-out,
+                background-color 150ms ease-in-out,
+                border-color 150ms ease-in-out;
+}
+
+.punto:hover,
+.punto:focus-visible {
+    border-color: var(--azul);
+    background: rgba(23, 63, 104, 0.35);
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.punto.activo {
+    border-color: var(--azul);
+    background: rgba(23, 63, 104, 0.35);
+}
+
+/* Etiqueta que asoma sobre el punto al pasar el ratón. */
+.etiqueta {
+    position: absolute;
+    left: 50%;
+    bottom: 130%;
+    transform: translateX(-50%);
+    padding: 0.15rem 0.5rem;
+    background: var(--azul);
+    color: var(--fondo);
+    border-radius: var(--radio);
+    font-size: 0.8rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms ease-in-out;
+}
+
+.punto:hover .etiqueta,
+.punto:focus-visible .etiqueta {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .punto, .etiqueta {
+        transition: none;
+    }
+}
+
+/* Los conectores se distinguen de los pulsadores por la forma. */
+.punto-conector {
+    width: 6%;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radio);
+    border-style: dashed;
+}
+
+/* ---------- Tabla de especificaciones ---------- */
+
+.tabla-especificaciones {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: var(--espacio);
+}
+
+.tabla-especificaciones th,
+.tabla-especificaciones td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid #d1dce7;
+    text-align: left;
+    vertical-align: top;
+}
+
+.tabla-especificaciones th {
+    width: 35%;
+    color: var(--espacio);
+}
+
+.tabla-especificaciones tbody tr:nth-child(odd) {
+    background: var(--fondo-suave);
+}
+
+.tabla-especificaciones caption {
+    caption-side: bottom;
+    padding-top: 0.5rem;
+    font-size: 0.875rem;
+    text-align: left;
+}
+
+.nota {
+    margin-top: var(--espacio);
+    font-size: 0.9375rem;
+}
