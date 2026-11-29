@@ -1,0 +1,27 @@
+body {
+  font-family: system-ui, sans-serif;
+  padding: 2rem;
+}
+
+input,
+button {
+  padding: .5rem;
+  font-size: 1rem;
+}
+
+#mensaje {
+  margin-top: 1rem;
+  font-weight: bold;
+}
+
+.error {
+  color: #c0392b;
+}
+
+.exito {
+  color: #27ae60;
+}
+body > footer {
+    padding-top: 1rem;
+    border-top: 1px solid #d1dce7;
+}
