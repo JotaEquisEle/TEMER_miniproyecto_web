@@ -70,7 +70,7 @@ Probad tres casos: con `ana@` se pide corregir la dirección; con `ana@example.c
 
 ### Simular pedido · Persona 4
 
-El catálogo incluye el Key Pad (192,39 €), un cable jack de 3,5 mm (9,00 €) y una funda (12,00 €). La cuarta tarjeta muestra «Próximamente». Los precios de los accesorios son de simulación. Cada artículo tiene su propia línea de cantidades y subtotal. Las fotos y el icono del carrito se cargan desde el proyecto.
+El catálogo incluye el Key Pad (192,39 €), un cable jack de 3,5 mm (9,00 €), una funda (12,00 €), la carcasa superior (8,00 €) y la carcasa inferior (6,00 €). La última tarjeta muestra «Próximamente». Los precios de los accesorios son de simulación. Cada artículo tiene su propia línea de cantidades y subtotal. Las fotos y el icono del carrito se cargan desde el proyecto.
 
 **Arrastre y suelta (P5).** El visitante arrastra el Key Pad desde el catálogo hasta «Mi carrito». En la primera suelta válida, moved la ficha al carrito en el DOM y dejad otra disponible en el catálogo. Cada nueva suelta suma una unidad en la misma línea y actualiza el importe. El botón «Añadir al carrito» debe realizar la misma operación con el teclado.
 

@@ -1,7 +1,9 @@
 const articulos = [
     { id: "keypad", nombre: "Key Pad IC-7300", precio: precioKeyPadCentimos, foto: "../img/producto/placa.png" },
     { id: "cable", nombre: "Cable jack de 3,5 mm", precio: 900, foto: "../img/pedido/cable.jpg" },
-    { id: "funda", nombre: "Funda de transporte", precio: 1200, foto: "../img/pedido/funda.jpg" }
+    { id: "funda", nombre: "Funda de transporte", precio: 1200, foto: "../img/pedido/funda.jpg" },
+    { id: "carcasa-superior", nombre: "Carcasa superior", precio: 800, foto: "../img/producto/tapa.png" },
+    { id: "carcasa-inferior", nombre: "Carcasa inferior", precio: 600, foto: "../img/producto/base.png" }
 ];
 
 const catalogo = document.getElementById("catalogo");
