@@ -1,68 +1,43 @@
-const listaSuscriptores = new Set([]);
+const emails = [];
 
+document
+  .getElementById("formNewsletter")
+  .addEventListener("submit", function (e) {
+    e.preventDefault();
+    const email = document.getElementById("email").value;
 
-const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    // Comprobar si el email ya está suscrito
+    if (emails.includes(email)) {
+      alert("Ya esta usted suscrito.");
+      return;
+    }
 
-// Referencias al DOM
-const form    = document.getElementById("formNewsletter");
-const input   = document.getElementById("email");
-const mensaje = document.getElementById("mensaje");
-
-/**
- * Muestra un mensaje en pantalla con el estilo adecuado.
- * @param {string} texto - Texto a mostrar
- * @param {"error"|"exito"} tipo - Clase CSS a aplicar
- */
-function mostrar(texto, tipo) {
-  mensaje.textContent = texto;
-  mensaje.className = tipo;
-}
-
-/**
- * Normaliza el email: quita espacios y pasa a minúsculas.
- * @param {string} valor
- * @returns {string}
- */
-function normalizar(valor) {
-  return valor.trim().toLowerCase();
-}
-
-/**
- * Valida el formato del email con la regex.
- * @param {string} email - Email ya normalizado
- * @returns {boolean}
- */
-function esEmailValido(email) {
-  return REGEX_EMAIL.test(email);
-}
-
-// Manejador del envío del formulario
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-
-  const email = normalizar(input.value);
-
-  // 0. Campo vacío
-  if (!email) {
-    mostrar("⚠️ Escribe un correo electrónico.", "error");
-    return;
+    // Crear y agregar nuevo email
+    emails.push(email);
+    alert("¡Felicitaciones! Te has suscrito al newsletter.");
   }
+);
 
-  // 1. Validación de formato
-  if (!esEmailValido(email)) {
-    mostrar("❌ El formato del correo no es válido (ej: nombre@dominio.com).", "error");
-    return;
-  }
 
-  // 2. Comprobación de duplicado
-  if (listaSuscriptores.has(email)) {
-    mostrar("❌ Ese correo ya está suscrito al newsletter.", "error");
-    return;
-  }
+// Seleccionamos la imagen de la pantalla
+const pantalla = document.getElementById("pantallaOsciloscopio");
+// Seleccionamos todos los botones interactivos
+const botones = document.querySelectorAll(".btn-interactivo");
 
-  // 3. Alta exitosa
-  listaSuscriptores.add(email);
-  mostrar("✅ ¡Gracias por unirte al newsletter!", "exito");
-
-  form.reset();
+botones.forEach((boton) => {
+  // Escuchamos el clic en cada botón
+  boton.addEventListener("click", function () {
+    // Obtenemos la ruta de la imagen del atributo data-imagen
+    const nuevaImagen = this.getAttribute("data-imagen");
+    
+    // Efecto de transición (parpadeo)
+    pantalla.style.opacity = "0";
+    
+    // Esperamos 300ms (lo que dura la transición en CSS) para cambiar la imagen
+    setTimeout(() => {
+      pantalla.src = nuevaImagen;
+      pantalla.style.opacity = "1";
+    }, 300);
+  });
 });
+

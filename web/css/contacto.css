@@ -9,19 +9,54 @@ button {
   font-size: 1rem;
 }
 
-#mensaje {
-  margin-top: 1rem;
-  font-weight: bold;
-}
 
-.error {
-  color: #c0392b;
-}
-
-.exito {
-  color: #27ae60;
-}
 body > footer {
     padding-top: 1rem;
     border-top: 1px solid #d1dce7;
 }
+
+.osciloscopio-envoltorio{
+  position: relative;
+  width: 600px; 
+  display: inline-block;
+  width: 100%;
+}
+
+.img-base {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pantalla {
+  position: absolute;
+  top: 7.75%; 
+  left: 5.5%;
+  width: 61.7%;
+  height: 66%;
+  object-fit: fill; 
+  z-index: 10;
+}
+
+.btn-interactivo {
+  position: absolute;
+  background: rgba(255, 255, 255, 0); /* Totalmente transparentes */
+  border: 2px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  z-index: 20;
+  transition: all 0.2s;
+}
+
+/* Efecto al pasar el ratón para saber dónde hacer clic */
+.btn-interactivo:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border: 2px solid #fff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+/* Posiciones de los botones (Calculadas según tu imagen) */
+.btn-1 { top: 46.5%; left: 74.4%; width: 4%;   height: 5.5%; }
+.btn-2 { top: 52.4%; left: 74.4%; width: 4%;   height: 5.5%; }
+.btn-3 { top: 58.3%; left: 74.4%; width: 4%;   height: 5.5%; }
+.btn-4 { top: 64.2%; left: 74.4%; width: 4%;   height: 5.5%; }

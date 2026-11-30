@@ -6,11 +6,11 @@
     <title>Contacto</title>
     <link rel="stylesheet" href="../css/estilos.css">
     <link rel="stylesheet" href="../css/contacto.css">
-    <script src="../js/contacto.js"></script>
+
 </head>
 <body>
         <header>
-        <h1>Key Pad para Icom IC-7300</h1>
+        <h1>Contacto</h1>
         <nav aria-label="Secciones de la tienda">
             <a href="../index.html" >Inicio</a>
             <a href="producto.html" aria-current="page">Producto</a>
@@ -19,19 +19,29 @@
         </nav>
     </header>
     <main>
-  
-  </main>
+     <section id = "quienessomos">
+        <h2>¿Quiénes somos?</h2>
+        <p>Somos un grupo de radioaficionados que nos hemos unido para crear un accesorio que mejore la experiencia de uso del Icom IC-7300. Nuestro objetivo es ofrecer un producto de calidad que permita a los usuarios acceder a las funciones del transceptor de manera más cómoda y eficiente.</p>
+      </section>
+      <div class="osciloscopio-envoltorio">
+      <img src="../img/contacto/osciloscopio.jpg" class="img-base">
+      <img src="../img/contacto/pantalla-base.gif" class="pantalla" id="pantallaOsciloscopio">
+      <button class="btn-interactivo btn-1 Taylor" data-imagen="../img/contacto/Taylor.jpg" aria-label="Canal 1"></button>
+      <button class="btn-interactivo btn-2 Ruben" data-imagen="../img/contacto/Ruben.jpg" aria-label="Canal 2"></button>
+      <button class="btn-interactivo btn-3 Junxiang" data-imagen="../img/contacto/Junxiang.jpg" aria-label="Canal 3"></button>
+      <button class="btn-interactivo btn-4 Alejandro" data-imagen="../img/contacto/Alejandro.jpg" aria-label="Canal 4"></button>
+    </div>
+    </main>
   <footer>
    <h2>Suscríbete al newsletter</h2>
 
-  <form id="formNewsletter" novalidate>
+  <form id="formNewsletter">
     <input type="email" id="email" placeholder="tu@email.com" required>
     <button type="submit">Suscribirme</button>
   </form>
 
   <p id="mensaje"></p>
-
-  <script src="../js/contacto.js"></script>     
+  <script src="../js/contacto.js"></script>
   </footer>
 </body>
 </html>
