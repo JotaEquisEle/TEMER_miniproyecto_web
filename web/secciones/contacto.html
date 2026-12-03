@@ -3,45 +3,73 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Contacto</title>
+    <title>Contacto - Tienda Key Pad</title>
     <link rel="stylesheet" href="../css/estilos.css">
     <link rel="stylesheet" href="../css/contacto.css">
-
+    <script src="../js/contacto.js" defer></script>
+    <script src="../js/sitio.js" defer></script>
 </head>
-<body>
-        <header>
-        <h1>Contacto</h1>
-        <nav aria-label="Secciones de la tienda">
-            <a href="../index.html" >Inicio</a>
-            <a href="producto.html" aria-current="page">Producto</a>
-            <a href="contacto.html">Contacto</a>
-            <a href="pedido.html">Simular pedido</a>
-        </nav>
+<body data-pagina="contacto">
+    <header class="cabecera-sitio" id="cabecera-sitio">
+        <noscript>
+            <div class="limite contenido-cabecera">
+                <nav aria-label="Secciones de la tienda">
+                    <a href="../index.html">Inicio</a>
+                    <a href="producto.html">Producto</a>
+                    <a href="contacto.html" aria-current="page">Contacto</a>
+                    <a href="pedido.html">Simular pedido</a>
+                </nav>
+            </div>
+        </noscript>
     </header>
+
     <main>
-     <section id = "quienessomos">
-        <h2>¿Quiénes somos?</h2>
-        <p>Somos un grupo de radioaficionados que nos hemos unido para crear un accesorio que mejore la experiencia de uso del Icom IC-7300. Nuestro objetivo es ofrecer un producto de calidad que permita a los usuarios acceder a las funciones del transceptor de manera más cómoda y eficiente.</p>
-      </section>
-      <div class="osciloscopio-envoltorio">
-      <img src="../img/contacto/osciloscopio.jpg" class="img-base">
-      <img src="../img/contacto/pantalla-base.gif" class="pantalla" id="pantallaOsciloscopio">
-      <button class="btn-interactivo btn-1 Taylor" data-imagen="../img/contacto/Taylor.jpg" aria-label="Canal 1"></button>
-      <button class="btn-interactivo btn-2 Ruben" data-imagen="../img/contacto/Ruben.jpg" aria-label="Canal 2"></button>
-      <button class="btn-interactivo btn-3 Junxiang" data-imagen="../img/contacto/Junxiang.jpg" aria-label="Canal 3"></button>
-      <button class="btn-interactivo btn-4 Alejandro" data-imagen="../img/contacto/Alejandro.jpg" aria-label="Canal 4"></button>
-    </div>
+        <h1 class="intro-pagina">Contacto</h1>
+
+        <div class="contacto">
+            <div class="informacion-contacto">
+                <section class="panel" id="quienessomos">
+                    <h2>¿Quiénes somos?</h2>
+                    <p>
+                        Somos un grupo de radioaficionados. Hemos diseñado el Key Pad para
+                        acceder a las funciones del Icom IC-7300 de forma más cómoda,
+                        mediante pulsadores físicos.
+                    </p>
+                </section>
+
+                <section class="panel">
+                    <h2>Suscríbete al boletín</h2>
+                    <form id="formNewsletter">
+                        <label for="email">Correo electrónico</label>
+                        <div class="grupo-botones">
+                            <input type="email" id="email" placeholder="tu@email.com" required>
+                            <button class="boton-principal" type="submit">Suscribirme</button>
+                        </div>
+                    </form>
+                    <p id="mensaje" role="status"></p>
+                </section>
+            </div>
+
+            <figure class="panel osciloscopio">
+                <h2>El equipo</h2>
+                <p>Selecciona un canal en el osciloscopio para conocer a sus integrantes.</p>
+                <div class="osciloscopio-envoltorio">
+                    <img src="../img/contacto/Osciloscopio.jpg" class="img-base" alt="Osciloscopio de cuatro canales">
+                    <img src="../img/contacto/pantalla-base.gif" class="pantalla" id="pantallaOsciloscopio" alt="">
+                    <button type="button" class="btn-interactivo btn-1" data-imagen="../img/contacto/Taylor.jpg"
+                            data-nombre="Taylor" aria-label="Canal 1: Taylor" aria-pressed="false"></button>
+                    <button type="button" class="btn-interactivo btn-2" data-imagen="../img/contacto/Ruben.jpg"
+                            data-nombre="Rubén" aria-label="Canal 2: Rubén" aria-pressed="false"></button>
+                    <button type="button" class="btn-interactivo btn-3" data-imagen="../img/contacto/Junxiang.jpg"
+                            data-nombre="Junxiang" aria-label="Canal 3: Junxiang" aria-pressed="false"></button>
+                    <button type="button" class="btn-interactivo btn-4" data-imagen="../img/contacto/Alejandro.jpg"
+                            data-nombre="Alejandro" aria-label="Canal 4: Alejandro" aria-pressed="false"></button>
+                </div>
+                <figcaption id="canal-activo" aria-live="polite"></figcaption>
+            </figure>
+        </div>
     </main>
-  <footer>
-   <h2>Suscríbete al newsletter</h2>
 
-  <form id="formNewsletter">
-    <input type="email" id="email" placeholder="tu@email.com" required>
-    <button type="submit">Suscribirme</button>
-  </form>
-
-  <p id="mensaje"></p>
-  <script src="../js/contacto.js"></script>
-  </footer>
+    <footer class="pie-sitio" id="pie-sitio"></footer>
 </body>
 </html>

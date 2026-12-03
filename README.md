@@ -1,4 +1,4 @@
-# Miniproyecto web · Tienda Key Pad
+# Miniproyecto web - Tienda Key Pad
 
 El equipo desarrollará una tienda para presentar el Key Pad del Icom IC-7300 y sus accesorios y trabajar el ODS 10. El primer paso es asignar un nombre a cada una de las cuatro páginas en el [plan de trabajo](Plan_KeyPad_TEMER.md). Para editar la guía juntos, abrid `Plan_KeyPad_TEMER.docx` en la carpeta compartida de OneDrive.
 

@@ -3,28 +3,45 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Simular pedido · Tienda Key Pad</title>
+    <title>Simular pedido - Tienda Key Pad</title>
     <link rel="stylesheet" href="../css/estilos.css">
     <link rel="stylesheet" href="../css/pedido.css">
     <script src="../js/datos-producto.js" defer></script>
     <script src="../js/pedido.js" defer></script>
+    <script src="../js/sitio.js" defer></script>
 </head>
 
-<body>
+<body data-pagina="pedido">
+    <header class="cabecera-sitio" id="cabecera-sitio">
+        <noscript>
+            <div class="limite contenido-cabecera">
+                <nav aria-label="Secciones de la tienda">
+                    <a href="../index.html">Inicio</a>
+                    <a href="producto.html">Producto</a>
+                    <a href="contacto.html">Contacto</a>
+                    <a href="pedido.html" aria-current="page">Simular pedido</a>
+                </nav>
+            </div>
+        </noscript>
+    </header>
+
     <main>
-        <a href="../index.html">Volver a Inicio</a>
-        <h1>Simular pedido</h1>
-        <p>Arrastra un artículo al carrito o pulsa «Añadir». Los precios son orientativos.</p>
+        <div class="intro-pagina">
+            <h1>Simular pedido</h1>
+            <p>Usa el botón Añadir o arrastra los accesorios al carrito. Los precios son orientativos.</p>
+        </div>
+
+        <h2 id="titulo-articulos">Artículos</h2>
+        <div id="producto-destacado"></div>
 
         <div class="pedido">
-            <section aria-labelledby="titulo-articulos">
-                <h2 id="titulo-articulos">Artículos</h2>
+            <section class="catalogo-pedido" aria-label="Accesorios">
                 <div id="catalogo">
                     <p id="proximamente">Próximamente</p>
                 </div>
             </section>
 
-            <section class="carrito" id="carrito" aria-labelledby="titulo-carrito">
+            <section class="panel carrito" id="carrito" aria-labelledby="titulo-carrito">
                 <h2 id="titulo-carrito">Mi carrito</h2>
                 <div class="zona-suelta">
                     <img src="../img/pedido/icono_compra.png" width="64" height="64" alt="">
@@ -38,17 +55,72 @@
         </div>
 
         <template id="tarjeta">
-            <article class="articulo" draggable="true">
-                <img draggable="true" alt="">
-                <h3></h3>
-                <p class="precio"></p>
-                <button type="button">Añadir</button>
+            <article class="panel articulo">
+                <figure class="foto-articulo" hidden>
+                    <img draggable="false" alt="">
+                    <figcaption class="pie-foto" hidden></figcaption>
+                </figure>
+                <div class="datos-articulo">
+                    <h3></h3>
+                    <p class="descripcion-articulo" hidden></p>
+                    <div class="opciones-articulo" hidden></div>
+                    <div class="compra-articulo">
+                        <p class="precio" aria-live="polite"></p>
+                        <button class="boton-principal" type="button">Añadir</button>
+                    </div>
+                </div>
             </article>
+        </template>
+
+        <template id="opciones-montaje">
+            <fieldset aria-describedby="descripcion-montaje">
+                <legend>Elige la versión</legend>
+                <label class="opcion-version">
+                    <input type="radio" name="montaje" value="montado" checked>
+                    <span>Montado <strong class="precio-version"></strong></span>
+                </label>
+                <label class="opcion-version">
+                    <input type="radio" name="montaje" value="sin-componentes">
+                    <span>Placa sin componentes <strong class="precio-version"></strong></span>
+                </label>
+                <label class="opcion-version">
+                    <input type="radio" name="montaje" value="kit">
+                    <span>Kit para soldar <strong class="precio-version"></strong></span>
+                </label>
+                <p class="descripcion-montaje" id="descripcion-montaje" aria-live="polite"></p>
+            </fieldset>
+        </template>
+
+        <template id="opciones-carcasa">
+            <fieldset>
+                <legend>Color de la carcasa</legend>
+                <div class="opciones-breves">
+                    <label class="opcion-breve">
+                        <input type="radio" class="color-carcasa" value="negro" checked>
+                        <span><i class="muestra-color muestra-negro" aria-hidden="true"></i>Negro</span>
+                    </label>
+                    <label class="opcion-breve">
+                        <input type="radio" class="color-carcasa" value="blanco">
+                        <span><i class="muestra-color muestra-blanco" aria-hidden="true"></i>Blanco</span>
+                    </label>
+                    <label class="opcion-breve">
+                        <input type="radio" class="color-carcasa" value="azul">
+                        <span><i class="muestra-color muestra-azul" aria-hidden="true"></i>Azul</span>
+                    </label>
+                    <label class="opcion-breve">
+                        <input type="radio" class="color-carcasa" value="rojo">
+                        <span><i class="muestra-color muestra-rojo" aria-hidden="true"></i>Rojo</span>
+                    </label>
+                </div>
+            </fieldset>
         </template>
 
         <template id="linea-carrito">
             <li>
-                <strong class="nombre"></strong>
+                <div class="resumen-articulo">
+                    <strong class="nombre"></strong>
+                    <p class="variante" hidden></p>
+                </div>
                 <label>Unidades <input type="number" min="1" step="1" value="1" required></label>
                 <span class="subtotal"></span>
                 <button type="button">Quitar</button>
@@ -56,5 +128,6 @@
             </li>
         </template>
     </main>
+    <footer class="pie-sitio" id="pie-sitio"></footer>
 </body>
 </html>

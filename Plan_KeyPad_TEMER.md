@@ -13,7 +13,7 @@ El recorrido empieza en [Inicio](web/index.html). La portada ya enlaza con Produ
 
 ### Antes de escribir código
 
-1. Sustituid «Persona 1–4» por vuestros nombres en la tabla de ficheros del apartado 4. Cada fichero de código tiene un único responsable.
+1. Sustituid «Persona 1-4» por vuestros nombres en la tabla de ficheros del apartado 4. Cada fichero de código tiene un único responsable.
 2. Probad los tres enlaces de la portada y «Volver a Inicio» en cada sección con Tab y Enter. Acordad con la persona 1 el aspecto de los enlaces y de su foco.
 3. Las personas 2 y 4 usarán el mismo precio unitario de `web/js/datos-producto.js`. Comprobad que la ficha y el carrito muestran 192,39 € por una unidad.
 
@@ -23,18 +23,18 @@ Las cuatro páginas cargan primero `web/css/estilos.css` y después su propia ho
 
 ### Otras dos ideas de las prácticas que podéis elegir
 
-- **Producto · «¿Sirve para mi emisora?»** Adaptad la búsqueda por identificador de `buscarCamara` (P3). Si el visitante escribe «ic-7300», mostrad «Compatible con el Icom IC-7300». Para otro modelo, mostrad «Compatibilidad sin confirmar» y un enlace a Contacto.
-- **Pedido · Comparar presupuestos.** Adaptad el historial de revisiones de P3. «Guardar cálculo» añade una fila con hora, unidades e importe. Guardad un cálculo de una unidad y otro de dos: las dos filas deben conservar sus importes, 192,39 € y 384,78 €, aunque se edite el carrito.
+- **Producto - «¿Sirve para mi emisora?»** Adaptad la búsqueda por identificador de `buscarCamara` (P3). Si el visitante escribe «ic-7300», mostrad «Compatible con el Icom IC-7300». Para otro modelo, mostrad «Compatibilidad sin confirmar» y un enlace a Contacto.
+- **Pedido - Comparar presupuestos.** Adaptad el historial de revisiones de P3. «Guardar cálculo» añade una fila con hora, unidades e importe. Guardad un cálculo de una unidad y otro de dos: las dos filas deben conservar sus importes, 192,39 € y 384,78 €, aunque se edite el carrito.
 
 ## 2. Inicio y ficha del producto
 
-### Inicio · Persona 1
+### Inicio - Persona 1
 
 Presentad un caso concreto. Mientras la pantalla del IC-7300 muestra el espectro, una persona quiere activar una memoria de voz. El Key Pad le ofrece cuatro teclas de memoria al alcance de la mano. Desde Inicio se podrá consultar la ficha, abrir Contacto para preguntar por un equipo concreto o simular un pedido.
 
 Relacionad ese ejemplo con el **ODS 10, Reducción de las desigualdades**. El diseño busca facilitar el acceso a ciertos mandos físicos. La utilidad para personas con distintas necesidades queda pendiente de validación con usuarios. En la web sí podréis demostrar que se puede navegar con teclado y que los errores de los formularios se explican mediante texto además del color.
 
-### Producto · Persona 2
+### Producto - Persona 2
 
 | Dato de la ficha | Contenido que debe encontrar el visitante |
 | --- | --- |
@@ -48,11 +48,11 @@ Relacionad ese ejemplo con el **ODS 10, Reducción de las desigualdades**. El di
 
 Estas son las tres vistas originales en color. En `producto.html` preparad una sola imagen y tres botones, uno por vista. Al elegir «Tapa», por ejemplo, `producto.js` debe cargar `../img/producto/tapa.png`, actualizar el texto alternativo y el pie e indicar qué botón está seleccionado. Añadid a la ficha un enlace a `pedido.html`.
 
-Guardad el precio como **19 239 céntimos** en `web/js/datos-producto.js` y pasadlo a euros al mostrarlo. Los datos de la ficha proceden de la tabla 2.1 de la memoria de GTEPT, las vistas de las figuras 2.4–2.6 y el precio de la tabla 4.9.
+Guardad el precio como **19 239 céntimos** en `web/js/datos-producto.js` y pasadlo a euros al mostrarlo. Los datos de la ficha proceden de la tabla 2.1 de la memoria de GTEPT, las vistas de las figuras 2.4-2.6 y el precio de la tabla 4.9.
 
 ## 3. Contacto y simulador de pedido
 
-### Contacto · Persona 3
+### Contacto - Persona 3
 
 Pensad en alguien que quiere saber si su pedal sirve para el Key Pad. Pedid un correo de respuesta, un motivo y un mensaje. Como ya tenéis el correo, el teléfono puede ser opcional. Indicad que el envío es simulado y probadlo con datos ficticios.
 
@@ -68,7 +68,7 @@ Al pulsar «Revisar consulta», mostrad cada error junto a su campo y conservad 
 
 Probad tres casos: con `ana@` se pide corregir la dirección; con `ana@example.com` aparece «Suscripción registrada»; al repetir con `ANA@example.com` se muestra «Este correo ya está suscrito» y la lista sigue teniendo una sola entrada. El vector conserva las altas mientras la página está abierta. La ampliación opcional con `localStorage` permite repetir la prueba tras recargar en el mismo navegador. Usad correos ficticios para la simulación.
 
-### Simular pedido · Persona 4
+### Simular pedido - Persona 4
 
 El catálogo incluye el Key Pad (192,39 €), un cable jack de 3,5 mm (9,00 €), una funda (12,00 €), la carcasa superior (8,00 €) y la carcasa inferior (6,00 €). La última tarjeta muestra «Próximamente». Los precios de los accesorios son de simulación. Cada artículo tiene su propia línea de cantidades y subtotal. Las fotos y el icono del carrito se cargan desde el proyecto.
 
@@ -106,14 +106,14 @@ Como referencia, en **P2 Final** ya trabajasteis navegación, imágenes y formul
 
 ## 5. Integración, pruebas y entrega
 
-### Calendario propuesto · noviembre y diciembre de 2026
+### Calendario propuesto - noviembre y diciembre de 2026
 
 | Fechas | Resultado que revisará el grupo |
 | --- | --- |
-| 23–25 de noviembre | Asignar nombres, dibujar las páginas y acordar menú, precio, campos de contacto y pasos del pedido. |
-| 26 de noviembre–2 de diciembre | Cada responsable implementa su página y deja constancia de una prueba con resultado observable. |
-| 3–6 de diciembre | Integrar los cuatro recorridos. Intercambiar páginas para probarlas con ratón, teclado y ventana estrecha. |
-| 7–10 de diciembre | Corregir incidencias, redactar la relación de trabajo y la memoria, grabar el vídeo y probar el ZIP descomprimido. |
+| 23-25 de noviembre | Asignar nombres, dibujar las páginas y acordar menú, precio, campos de contacto y pasos del pedido. |
+| 26 de noviembre-2 de diciembre | Cada responsable implementa su página y deja constancia de una prueba con resultado observable. |
+| 3-6 de diciembre | Integrar los cuatro recorridos. Intercambiar páginas para probarlas con ratón, teclado y ventana estrecha. |
+| 7-10 de diciembre | Corregir incidencias, redactar la relación de trabajo y la memoria, grabar el vídeo y probar el ZIP descomprimido. |
 | 11 de diciembre | Entregar en PoliformaT y comprobar que quedan adjuntos los cuatro materiales. |
 
 ### Prueba conjunta
@@ -128,8 +128,8 @@ Como referencia, en **P2 Final** ya trabajasteis navegación, imágenes y formul
 | Pieza | Comprobación antes de subirla |
 | --- | --- |
 | Código en ZIP | Incluye HTML, CSS, JS e imágenes con sus rutas relativas. Se abre desde `index.html` tras descomprimirlo. |
-| Relación de trabajo · 1 hoja | Cada fichero tiene una persona responsable con nombre y figura la contribución real de cada integrante. |
-| Memoria · máximo 10 páginas | Explica las tecnologías y su finalidad, las cuatro páginas implementadas y su aportación al ODS elegido. |
-| Vídeo · 2–3 minutos, hasta 150 MB | Intervienen las cuatro personas y se ve el recorrido completo desde el punto de vista del visitante. |
+| Relación de trabajo - 1 hoja | Cada fichero tiene una persona responsable con nombre y figura la contribución real de cada integrante. |
+| Memoria - máximo 10 páginas | Explica las tecnologías y su finalidad, las cuatro páginas implementadas y su aportación al ODS elegido. |
+| Vídeo - 2-3 minutos, hasta 150 MB | Intervienen las cuatro personas y se ve el recorrido completo desde el punto de vista del visitante. |
 
 Para un vídeo de 2 min 30 s, podéis dedicar 25 s a Inicio y el ODS, 35 s a la ficha, 40 s a la consulta de contacto y 50 s al pedido y el cierre. Las condiciones oficiales están en el [enunciado](instrucciones/Miniproyecto-web-2026-27.pdf) y en las [instrucciones de entrega](instrucciones/instrucciones_entrega.md).

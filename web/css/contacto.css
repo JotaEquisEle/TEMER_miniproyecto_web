@@ -1,62 +1,99 @@
-body {
-  font-family: system-ui, sans-serif;
-  padding: 2rem;
+.contacto {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
 }
 
-input,
-button {
-  padding: .5rem;
-  font-size: 1rem;
+.informacion-contacto {
+    flex: 1;
+    min-width: 0;
 }
 
-
-body > footer {
-    padding-top: 1rem;
-    border-top: 1px solid #d1dce7;
+.informacion-contacto section + section {
+    margin-top: 1rem;
 }
 
-.osciloscopio-envoltorio{
-  position: relative;
-  width: 600px; 
-  display: inline-block;
-  width: 100%;
+.osciloscopio {
+    flex: 1.55;
+    min-width: 0;
+    margin: 0;
+}
+
+.osciloscopio-envoltorio {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.45rem;
 }
 
 .img-base {
-  display: block;
-  width: 100%;
-  height: auto;
+    display: block;
+    width: 100%;
 }
 
 .pantalla {
-  position: absolute;
-  top: 7.75%; 
-  left: 5.5%;
-  width: 61.7%;
-  height: 66%;
-  object-fit: fill; 
-  z-index: 10;
+    position: absolute;
+    top: 7.75%;
+    left: 5.5%;
+    width: 61.7%;
+    height: 66%;
+    object-fit: fill;
 }
 
 .btn-interactivo {
-  position: absolute;
-  background: rgba(255, 255, 255, 0); /* Totalmente transparentes */
-  border: 2px solid transparent;
-  border-radius: 8px;
-  cursor: pointer;
-  z-index: 20;
-  transition: all 0.2s;
+    position: absolute;
+    padding: 0;
+    border: 1px solid var(--superficie);
+    border-radius: 0.25rem;
+    background: transparent;
 }
 
-/* Efecto al pasar el ratón para saber dónde hacer clic */
-.btn-interactivo:hover {
-  background: rgba(255, 255, 255, 0.3);
-  border: 2px solid #fff;
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+.btn-interactivo:hover, .btn-interactivo:focus,
+.btn-interactivo[aria-pressed="true"], .btn-interactivo[aria-pressed="true"]:hover {
+    border-color: var(--superficie);
+    background: rgba(255, 255, 255, 0.3);
 }
 
-/* Posiciones de los botones (Calculadas según tu imagen) */
-.btn-1 { top: 46.5%; left: 74.4%; width: 4%;   height: 5.5%; }
-.btn-2 { top: 52.4%; left: 74.4%; width: 4%;   height: 5.5%; }
-.btn-3 { top: 58.3%; left: 74.4%; width: 4%;   height: 5.5%; }
-.btn-4 { top: 64.2%; left: 74.4%; width: 4%;   height: 5.5%; }
+.btn-interactivo:focus {
+    outline-color: var(--superficie);
+}
+
+/* Posiciones de los cuatro canales sobre la fotografía. */
+.btn-1, .btn-2, .btn-3, .btn-4 {
+    left: 74.4%;
+    width: 4%;
+    height: 5.5%;
+}
+
+.btn-1 { top: 46.5%; }
+.btn-2 { top: 52.4%; }
+.btn-3 { top: 58.3%; }
+.btn-4 { top: 64.2%; }
+
+#formNewsletter label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: bold;
+}
+
+#formNewsletter input {
+    flex: 1 1 11rem;
+}
+
+#mensaje {
+    margin: 0.65rem 0 0;
+    color: var(--acento);
+}
+
+#mensaje:empty, #canal-activo:empty {
+    margin: 0;
+}
+
+@media (max-width: 850px) {
+    .contacto {
+        display: block;
+    }
+
+    .osciloscopio {
+        margin-top: 1rem;
+    }
+}

@@ -1,16 +1,52 @@
-/* Base compartida. Reutilizad estas variables en los estilos de cada página. */
+/* Colores y medidas compartidos por las cuatro páginas. */
 :root {
-    --fondo: #ffffff;
-    --texto: #222222;
-    --azul: #173f68;
-    --fondo-suave: #edf3f8;
+    --fondo: #f7f7f3;
+    --superficie: #ffffff;
+    --fondo-suave: #edf1ee;
+    --texto: #222824;
+    --texto-secundario: #4f5b54;
+    --acento: #145e53;
+    --acento-oscuro: #104a42;
+    --fondo-punto: rgba(20, 94, 83, 0.35);
+    --borde: #d7dfd8;
+    --borde-campo: #77867d;
+    --error: #9c2921;
     --fuente: Arial, sans-serif;
     --tam-texto: 1rem;
-    --tam-titulo: 2rem;
+    --tam-titulo: 2.5rem;
     --tam-subtitulo: 1.5rem;
     --tam-titulo-menor: 1.125rem;
-    --radio: 0.375rem;
+    --radio: 0.625rem;
     --espacio: 1rem;
+    --margen-lateral: 1.5rem;
+    --ancho: 72rem;
+    --alto-cabecera: 4.625rem;
+}
+
+:root[data-tema="solar"] {
+    --fondo: #f8f2e7;
+    --superficie: #fffdf7;
+    --fondo-suave: #f3e7d2;
+    --texto: #30261c;
+    --texto-secundario: #645444;
+    --acento: #89501d;
+    --acento-oscuro: #693c15;
+    --fondo-punto: rgba(137, 80, 29, 0.35);
+    --borde: #dfd1bd;
+    --borde-campo: #8f7a65;
+}
+
+:root[data-tema="lavanda"] {
+    --fondo: #f5f2fa;
+    --superficie: #fefcff;
+    --fondo-suave: #ebe3f5;
+    --texto: #2e2539;
+    --texto-secundario: #5c506b;
+    --acento: #63417e;
+    --acento-oscuro: #4a2d62;
+    --fondo-punto: rgba(99, 65, 126, 0.35);
+    --borde: #dbd0e6;
+    --borde-campo: #897897;
 }
 
 * {
@@ -18,23 +54,32 @@
 }
 
 body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     margin: 0;
     background: var(--fondo);
     color: var(--texto);
     font-family: var(--fuente);
     font-size: var(--tam-texto);
-    line-height: 1.5;
+    line-height: 1.6;
+}
+
+.limite, main {
+    width: 100%;
+    max-width: var(--ancho);
+    margin: 0 auto;
+    padding: 0 var(--margen-lateral);
 }
 
 main {
-    max-width: 900px;
-    margin: 2rem auto;
-    padding: 0 var(--espacio);
+    flex: 1;
+    margin: 2.5rem auto 3.5rem;
 }
 
 h1, h2, h3 {
-    margin: 0 0 var(--espacio);
-    line-height: 1.2;
+    margin: 0 0 0.75rem;
+    line-height: 1.15;
 }
 
 h1 { font-size: var(--tam-titulo); }
@@ -45,42 +90,283 @@ p {
     margin: 0 0 var(--espacio);
 }
 
+main p {
+    max-width: 36rem;
+}
+
 a {
-    color: var(--azul);
-}
-
-input, select, textarea, button {
-    font: inherit;
-}
-
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-
-/* Los enlaces del menú y los botones de acción comparten forma y tamaño. */
-nav a, button, .boton {
-    display: inline-block;
-    padding: 0.55rem 1rem;
-    border: 1px solid var(--azul);
-    border-radius: var(--radio);
-    background: var(--fondo);
-    color: var(--azul);
-    text-decoration: none;
-    cursor: pointer;
-}
-
-nav a:hover, button:hover, .boton:hover {
-    background: var(--fondo-suave);
-}
-
-:focus-visible {
-    outline: 2px solid var(--azul);
-    outline-offset: 3px;
+    color: var(--acento);
 }
 
 img {
     max-width: 100%;
     height: auto;
+}
+
+figcaption {
+    margin-top: 0.65rem;
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+}
+
+[hidden] {
+    display: none;
+}
+
+/* Cabecera, navegación y pie de página. */
+.cabecera-sitio, .pie-sitio {
+    background: var(--superficie);
+}
+
+.cabecera-sitio {
+    position: sticky;
+    z-index: 10;
+    top: 0;
+    border-bottom: 1px solid var(--borde);
+}
+
+html {
+    scroll-padding-top: calc(var(--alto-cabecera) + 1rem);
+}
+
+.pie-sitio {
+    border-top: 1px solid var(--borde);
+}
+
+.contenido-cabecera, .contenido-pie {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+
+.contenido-cabecera {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.controles-cabecera {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 0.75rem;
+}
+
+.selector-tema {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.boton-tema.boton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+.boton-tema::-webkit-details-marker {
+    display: none;
+}
+
+.selector-tema[open] .boton-tema {
+    background: var(--fondo-suave);
+    border-color: var(--acento);
+}
+
+.opciones-tema {
+    position: absolute;
+    z-index: 5;
+    top: calc(100% + 0.35rem);
+    right: 0;
+    min-width: 10.5rem;
+    padding: 0.35rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: var(--superficie);
+}
+
+.opciones-tema button {
+    display: block;
+    width: 100%;
+    padding: 0.45rem 0.65rem;
+    border-color: transparent;
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.opciones-tema button + button {
+    margin-top: 0.25rem;
+}
+
+.marca {
+    display: block;
+    color: var(--texto);
+    line-height: 1.2;
+    text-decoration: none;
+}
+
+.marca strong {
+    display: block;
+    font-size: 1.15rem;
+}
+
+.marca span {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+}
+
+nav, .grupo-botones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+nav a, button, .boton {
+    display: inline-block;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid var(--borde-campo);
+    border-radius: 0.5rem;
+    background: var(--superficie);
+    color: var(--texto);
+    font: inherit;
+    font-weight: bold;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+nav a {
+    border-color: transparent;
+    background: transparent;
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+}
+
+nav a:hover, nav a[aria-current="page"] {
+    background: var(--fondo-suave);
+    color: var(--acento);
+}
+
+nav a[aria-current="page"] {
+    text-decoration: underline;
+}
+
+.contenido-pie {
+    padding-top: 1.65rem;
+    padding-bottom: 1.65rem;
+}
+
+.pie-sitio p {
+    margin-bottom: 0.2rem;
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+}
+
+.pie-sitio .marca-pie {
+    margin-bottom: 0.4rem;
+    color: var(--texto);
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+/* Paneles, botones y campos de formulario. */
+.intro-pagina {
+    margin-bottom: 2rem;
+}
+
+.intro-pagina p {
+    margin-bottom: 0;
+    color: var(--texto-secundario);
+}
+
+.panel {
+    padding: 1.5rem;
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    background: var(--superficie);
+}
+
+.panel p:last-child {
+    margin-bottom: 0;
+}
+
+button:hover, .boton:hover {
+    background: var(--fondo-suave);
+}
+
+.boton-principal, button[aria-pressed="true"] {
+    border-color: var(--acento);
+    background: var(--acento);
+    color: var(--superficie);
+}
+
+.boton-principal:hover, button[aria-pressed="true"]:hover {
+    border-color: var(--acento-oscuro);
+    background: var(--acento-oscuro);
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+input, select, textarea {
+    min-width: 0;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--borde-campo);
+    border-radius: 0.4rem;
+    background: var(--superficie);
+    color: var(--texto);
+    font: inherit;
+}
+
+:focus {
+    outline: 2px solid var(--acento);
+    outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+    :root {
+        --tam-titulo: 2.1rem;
+        --tam-subtitulo: 1.45rem;
+        --margen-lateral: 1rem;
+    }
+
+    main {
+        margin-top: 2rem;
+        margin-bottom: 2.75rem;
+    }
+
+    nav {
+        gap: 0.25rem;
+    }
+
+    .contenido-cabecera {
+        gap: 0.5rem;
+        padding-top: 0.65rem;
+        padding-bottom: 0.65rem;
+    }
+
+    .controles-cabecera {
+        width: 100%;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+
+    nav a {
+        padding-right: 0.55rem;
+        padding-left: 0.55rem;
+    }
+
+    .panel {
+        padding: 1.15rem;
+    }
 }

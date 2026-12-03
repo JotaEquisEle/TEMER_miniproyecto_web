@@ -66,8 +66,6 @@ const ventajaCaso = document.getElementById("ventaja-caso");
 const botonDistancia = document.getElementById("boton-distancia");
 const mensajeDistancia = document.getElementById("mensaje-distancia");
 
-const botonVolverArriba = document.getElementById("volver-arriba");
-
 let vistaFijada = false;
 let ratonEncima = false;
 
@@ -272,19 +270,7 @@ function mostrarErrorUbicacion(error) {
     botonDistancia.disabled = false;
 }
 
-// 7. Navegación dentro de la página.
-
-// Volver al inicio respetando la preferencia de movimiento reducido.
-function volverArriba() {
-    const movimientoReducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    window.scrollTo({
-        top: 0,
-        behavior: movimientoReducido ? "instant" : "smooth"
-    });
-}
-
-// 8. Eventos e inicialización.
+// 7. Eventos e inicialización.
 
 // El ratón abre la vista temporalmente; al salir vuelve a su estado anterior.
 vistaKeyPad.addEventListener("pointerenter", function (evento) {
@@ -325,7 +311,6 @@ for (const boton of botonesCaso) {
 }
 
 botonDistancia.addEventListener("click", obtenerUbicacion);
-botonVolverArriba.addEventListener("click", volverArriba);
 
 // Mostrar los controles interactivos cuando JavaScript está activo.
 botonMontaje.hidden = false;

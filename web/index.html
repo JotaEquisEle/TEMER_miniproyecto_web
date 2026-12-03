@@ -8,45 +8,35 @@
     <link rel="stylesheet" href="css/estilos.css">
     <link rel="stylesheet" href="css/index.css">
     <script src="js/index.js" defer></script>
+    <script src="js/sitio.js" defer></script>
 </head>
-<body>
-    <!-- Cabecera y navegación de la tienda. -->
-    <header class="cabecera-inicio">
-        <div class="marca">
-            <h1>Tienda Key Pad</h1>
-            <p>Mandos físicos para el Icom IC-7300.</p>
-        </div>
-
-        <nav aria-label="Secciones de la tienda">
-            <a href="index.html" aria-current="page">Inicio</a>
-            <a href="secciones/producto.html">Producto</a>
-            <a href="secciones/contacto.html">Contacto</a>
-            <a href="secciones/pedido.html">Simular pedido</a>
-        </nav>
+<body data-pagina="inicio">
+    <header class="cabecera-sitio" id="cabecera-sitio">
+        <noscript>
+            <div class="limite contenido-cabecera">
+                <nav aria-label="Secciones de la tienda">
+                    <a href="index.html" aria-current="page">Inicio</a>
+                    <a href="secciones/producto.html">Producto</a>
+                    <a href="secciones/contacto.html">Contacto</a>
+                    <a href="secciones/pedido.html">Simular pedido</a>
+                </nav>
+            </div>
+        </noscript>
     </header>
 
     <main>
         <!-- Presentación del accesorio. -->
         <section id="presentacion">
             <div class="texto-presentacion">
-                <p class="etiqueta-presentacion">
-                    Diseñado para radioaficionados
-                </p>
-
-                <h2>El control de tu emisora, al alcance de tu mano.</h2>
+                <h1>Tu emisora, al alcance de la mano.</h1>
 
                 <p>
-                    Descubre el Key Pad, un accesorio diseñado para el
-                    Icom IC-7300 que permite acceder a diferentes funciones
-                    del transceptor mediante siete pulsadores físicos.
+                    El Key Pad te da acceso a las memorias, la frecuencia y la
+                    transmisión mediante siete pulsadores físicos. Conéctalo
+                    entre la emisora y el micrófono.
                 </p>
 
-                <p>
-                    Se conecta entre la emisora y el micrófono, facilitando
-                    el acceso rápido a las funciones del equipo.
-                </p>
-
-                <div class="acciones-presentacion">
+                <div class="grupo-botones">
                     <a class="boton boton-principal"
                        href="secciones/producto.html">
                         Ver el producto
@@ -60,10 +50,6 @@
             </div>
 
             <figure class="montaje-keypad" id="montaje-keypad">
-                <p id="ayuda-montaje" hidden>
-                    Pasa el ratón por el Key Pad o pulsa el botón para ver sus piezas.
-                </p>
-
                 <!-- Cada pieza comparte el mismo tamaño, perspectiva y origen. -->
                 <div class="vista-keypad" id="vista-keypad" role="img"
                      aria-label="Key Pad montado: carcasa superior, placa electrónica y base"
@@ -85,6 +71,9 @@
                     </div>
                 </div>
 
+                <p id="ayuda-montaje" hidden>
+                    Pasa el ratón por el Key Pad o pulsa el botón para ver sus piezas.
+                </p>
                 <button id="alternar-montaje" type="button" aria-expanded="false"
                         aria-controls="vista-keypad informacion-piezas" hidden>Ver las piezas</button>
                 <div id="informacion-piezas" hidden>
@@ -107,8 +96,7 @@
             <h2>¿Por qué elegir nuestro Key Pad?</h2>
 
             <div class="lista-ventajas">
-                <article class="tarjeta-ventaja">
-                    <span class="icono-ventaja" aria-hidden="true">&#9889;</span>
+                <article class="panel tarjeta-ventaja">
                     <h3>Acceso rápido</h3>
                     <p>
                         Accede directamente a las funciones de tu emisora
@@ -116,8 +104,7 @@
                     </p>
                 </article>
 
-                <article class="tarjeta-ventaja">
-                    <span class="icono-ventaja" aria-hidden="true">&#127899;</span>
+                <article class="panel tarjeta-ventaja">
                     <h3>Control físico</h3>
                     <p>
                         Siete pulsadores físicos para controlar las memorias,
@@ -125,8 +112,7 @@
                     </p>
                 </article>
 
-                <article class="tarjeta-ventaja">
-                    <span class="icono-ventaja" aria-hidden="true">&#128268;</span>
+                <article class="panel tarjeta-ventaja">
                     <h3>Conexión sencilla</h3>
                     <p>
                         Se conecta entre la emisora y el micrófono
@@ -134,8 +120,7 @@
                     </p>
                 </article>
 
-                <article class="tarjeta-ventaja">
-                    <span class="icono-ventaja" aria-hidden="true">&#9855;</span>
+                <article class="panel tarjeta-ventaja">
                     <h3>Diseño inclusivo</h3>
                     <p>
                         Diseñado para facilitar el acceso a las funciones
@@ -149,7 +134,7 @@
         <section id="ejemplo-uso">
             <h2>Descubre cómo utilizar el Key Pad</h2>
 
-            <div class="selector-casos">
+            <div class="grupo-botones">
                 <button type="button" class="boton-caso"
                         data-caso="0" aria-pressed="true">
                     Concursos
@@ -166,7 +151,7 @@
                 </button>
             </div>
 
-            <article id="contenido-caso" aria-live="polite">
+            <article class="panel" id="contenido-caso" aria-live="polite">
                 <h3 id="titulo-caso">Concursos de radioafición</h3>
 
                 <p id="descripcion-caso">
@@ -189,16 +174,16 @@
         <section id="ods">
             <h2>Nuestro compromiso con la Agenda 2030</h2>
 
-            <p class="introduccion-ods">
+            <p class="introduccion-seccion">
                 Innovación tecnológica al servicio de una
                 radioafición más accesible.
             </p>
 
             <div class="lista-ods">
                 <!-- ODS 9 -->
-                <article class="tarjeta-ods ods-9">
+                <article class="panel tarjeta-ods">
                     <img src="img/index/ods_9.png"
-                         alt="ODS 9: Industria, innovación e infraestructura">
+                            alt="ODS 9: Industria, innovación e infraestructura">
 
                     <h3>Innovación tecnológica</h3>
 
@@ -216,17 +201,17 @@
                     </ul>
 
                     <a class="boton"
-                       href="https://www.un.org/sustainabledevelopment/es/infrastructure/"
-                       target="_blank"
-                       rel="noopener">
+                        href="https://www.un.org/sustainabledevelopment/es/infrastructure/"
+                        target="_blank"
+                        rel="noopener">
                         Más información
                     </a>
                 </article>
 
                 <!-- ODS 10 -->
-                <article class="tarjeta-ods ods-10">
+                <article class="panel tarjeta-ods">
                     <img src="img/index/ods_10.png"
-                         alt="ODS 10: Reducción de las desigualdades">
+                            alt="ODS 10: Reducción de las desigualdades">
 
                     <h3>Tecnología inclusiva</h3>
 
@@ -244,9 +229,9 @@
                     </ul>
 
                     <a class="boton"
-                       href="https://www.un.org/sustainabledevelopment/es/inequality/"
-                       target="_blank"
-                       rel="noopener">
+                        href="https://www.un.org/sustainabledevelopment/es/inequality/"
+                        target="_blank"
+                        rel="noopener">
                         Más información
                     </a>
                 </article>
@@ -257,10 +242,6 @@
         <section id="faq">
             <h2>Preguntas frecuentes</h2>
 
-            <p class="introduccion-faq">
-                Resolvemos tus dudas sobre el Key Pad.
-            </p>
-
             <div id="lista-faq"></div>
         </section>
 
@@ -268,7 +249,7 @@
         <section id="ubicacion">
             <h2>¿Dónde encontrarnos?</h2>
 
-            <p class="introduccion-ubicacion">
+            <p class="introduccion-seccion">
                 Escuela Técnica Superior de Ingeniería de
                 Telecomunicación (ETSIT) — UPV.
             </p>
@@ -287,7 +268,7 @@
                 46022 Valencia, España. Ubicación ficticia para el proyecto académico.
             </p>
 
-            <div class="calculadora-distancia">
+            <div class="panel">
                 <h3>¿A qué distancia estás de nosotros?</h3>
 
                 <p>
@@ -295,8 +276,8 @@
                     la distancia en línea recta hasta nuestra tienda.
                 </p>
 
-                <button type="button" id="boton-distancia">
-                    &#128205; Calcular mi distancia
+                <button class="boton-principal" type="button" id="boton-distancia">
+                    Calcular mi distancia
                 </button>
 
                 <div id="resultado-distancia" role="status" aria-live="polite">
@@ -306,29 +287,6 @@
         </section>
     </main>
 
-    <footer class="pie-inicio">
-        <div class="informacion-pie">
-            <h3>Key Pad</h3>
-
-            <p>Innovación tecnológica para radioaficionados.</p>
-
-            <p>
-                Proyecto académico de Programación Web
-                y Sistemas Inmersivos.
-            </p>
-
-            <p>
-                Universitat Politècnica de València
-                | Curso 2026-2027
-            </p>
-
-            <p>&copy; 2026 Key Pad. Proyecto académico.</p>
-        </div>
-
-        <button type="button" id="volver-arriba">
-            ↑ Volver arriba
-        </button>
-    </footer>
+    <footer class="pie-sitio" id="pie-sitio"></footer>
 </body>
 </html>
-

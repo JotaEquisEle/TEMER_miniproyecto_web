@@ -1,43 +1,39 @@
 const emails = [];
+const formulario = document.getElementById("formNewsletter");
+const mensaje = document.getElementById("mensaje");
 
-document
-  .getElementById("formNewsletter")
-  .addEventListener("submit", function (e) {
-    e.preventDefault();
+formulario.addEventListener("submit", function (evento) {
+    evento.preventDefault();
     const email = document.getElementById("email").value;
 
-    // Comprobar si el email ya está suscrito
     if (emails.includes(email)) {
-      alert("Ya esta usted suscrito.");
-      return;
+        mensaje.textContent = "Este correo ya está suscrito.";
+        return;
     }
 
-    // Crear y agregar nuevo email
     emails.push(email);
-    alert("¡Felicitaciones! Te has suscrito al newsletter.");
-  }
-);
-
-
-// Seleccionamos la imagen de la pantalla
-const pantalla = document.getElementById("pantallaOsciloscopio");
-// Seleccionamos todos los botones interactivos
-const botones = document.querySelectorAll(".btn-interactivo");
-
-botones.forEach((boton) => {
-  // Escuchamos el clic en cada botón
-  boton.addEventListener("click", function () {
-    // Obtenemos la ruta de la imagen del atributo data-imagen
-    const nuevaImagen = this.getAttribute("data-imagen");
-    
-    // Efecto de transición (parpadeo)
-    pantalla.style.opacity = "0";
-    
-    // Esperamos 300ms (lo que dura la transición en CSS) para cambiar la imagen
-    setTimeout(() => {
-      pantalla.src = nuevaImagen;
-      pantalla.style.opacity = "1";
-    }, 300);
-  });
+    mensaje.textContent = "Te has suscrito al boletín.";
 });
 
+const pantalla = document.getElementById("pantallaOsciloscopio");
+const canalActivo = document.getElementById("canal-activo");
+const botones = document.querySelectorAll(".btn-interactivo");
+const pantallaAlternativa = "../img/contacto/pantalla-base.jpg";
+
+pantalla.addEventListener("error", function () {
+    // Muestra la pantalla disponible si falta una foto del equipo.
+    if (pantalla.getAttribute("src") !== pantallaAlternativa) {
+        pantalla.src = pantallaAlternativa;
+    }
+});
+
+botones.forEach(function (boton) {
+    boton.addEventListener("click", function () {
+        botones.forEach(function (otroBoton) {
+            otroBoton.setAttribute("aria-pressed", String(otroBoton === boton));
+        });
+
+        canalActivo.textContent = boton.dataset.nombre;
+        pantalla.src = boton.dataset.imagen;
+    });
+});

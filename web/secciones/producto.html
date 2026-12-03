@@ -3,118 +3,118 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Producto</title>
+    <title>Producto - Tienda Key Pad</title>
     <link rel="stylesheet" href="../css/estilos.css">
     <link rel="stylesheet" href="../css/producto.css">
     <script src="../js/datos-producto.js" defer></script>
     <script src="../js/producto.js" defer></script>
+    <script src="../js/sitio.js" defer></script>
 </head>
 
-<body>
-    <header>
-        <h1>Key Pad para Icom IC-7300</h1>
-        <nav aria-label="Secciones de la tienda">
-            <a href="../index.html" >Inicio</a>
-            <a href="producto.html" aria-current="page">Producto</a>
-            <a href="contacto.html">Contacto</a>
-            <a href="pedido.html">Simular pedido</a>
-        </nav>
+<body data-pagina="producto">
+    <header class="cabecera-sitio" id="cabecera-sitio">
+        <noscript>
+            <div class="limite contenido-cabecera">
+                <nav aria-label="Secciones de la tienda">
+                    <a href="../index.html">Inicio</a>
+                    <a href="producto.html" aria-current="page">Producto</a>
+                    <a href="contacto.html">Contacto</a>
+                    <a href="pedido.html">Simular pedido</a>
+                </nav>
+            </div>
+        </noscript>
     </header>
 
-  <main>
+    <main>
+        <h1 class="intro-pagina">Key Pad para Icom IC-7300</h1>
 
-    <!-- BLOQUE 2: visor interactivo -->
-    <section class="visor">
-    <h2>Explora el Key Pad</h2>
-    <p class="ayuda">
-    Pasa el ratón por encima de los pulsadores o de los conectores y haz clic en uno
-    para ver qué función tiene.
-    </p>
+        <section class="panel visor">
+            <h2>Explora el Key Pad</h2>
+            <p class="ayuda">
+                Selecciona un pulsador o conector de la placa para ver qué función tiene.
+            </p>
 
-    <div class="vistas">
-        <button type="button" class="boton-vista" data-vista="montada" aria-pressed="true">
-          Vista montada
-        </button>
-        <button type="button" class="boton-vista" data-vista="desnuda" aria-pressed="false">
-          Placa desnuda
-        </button>
-    </div>
+            <div class="grupo-botones">
+                <button type="button" class="boton-vista" data-vista="montada" aria-pressed="true">
+                    Vista montada
+                </button>
+                <button type="button" class="boton-vista" data-vista="desnuda" aria-pressed="false">
+                    Placa desnuda
+                </button>
+            </div>
 
-    <figure class="escena">
-        <div class="placa" id="placa">
-            <img id="imagenPlaca"
-               src="../img/producto/ic7300keyboard-8P8C-key-frontal.png"
-               alt="Placa del Key Pad con los siete pulsadores montados">
-        </div>
-        <figcaption>Placa diseñada y fabricada por nosotros.</figcaption>
-    </figure>
+            <div class="detalle-visor">
+                <figure class="escena">
+                    <div class="placa" id="placa">
+                        <img id="imagenPlaca"
+                             src="../img/producto/ic7300keyboard-8P8C-key-frontal.png"
+                             alt="Placa del Key Pad con los siete pulsadores montados">
+                    </div>
+                    <figcaption>Placa diseñada y fabricada por nosotros.</figcaption>
+                </figure>
 
-    <div class="ficha" id="ficha" aria-live="polite">
-        <h3 id="fichaTitulo">Selecciona un pulsador o conector</h3>
-        <p id="fichaTexto">
-            Haz clic en cualquier pulsador o conector de la placa para ver su función.
-        </p>
-    </div>
-    </section>
-    <!-- BLOQUE 3: tabla de especificaciones -->
-        <section class="especificaciones">
-      <h2>Especificaciones técnicas</h2>
+                <div class="panel ficha" id="ficha" aria-live="polite">
+                    <h3 id="fichaTitulo">Selecciona un pulsador o conector</h3>
+                    <p id="fichaTexto">
+                        Haz clic en cualquier pulsador o conector de la placa para ver su función.
+                    </p>
+                </div>
+            </div>
+        </section>
 
-      <table class="tabla-especificaciones">
-        <caption>Características de la versión V0 de la placa.</caption>
-        <tbody>
-          <tr>
-            <th scope="row">Pulsadores</th>
-            <td>7 pulsadores táctiles: cuatro de memoria, subir, bajar y transmitir</td>
-          </tr>
-          <tr>
-            <th scope="row">Lectura de las teclas</th>
-            <td>Escalera resistiva sobre una única línea analógica</td>
-          </tr>
-          <tr>
-            <th scope="row">Conexión al equipo</th>
-            <td>Dos conectores modulares 8P8C: entrada desde el transceptor y salida al micrófono</td>
-          </tr>
-          <tr>
-            <th scope="row">Conectores auxiliares</th>
-            <td>Tres jacks de 3,5 mm: PTT, micrófono y auriculares</td>
-          </tr>
-          <tr>
-            <th scope="row">Alimentación</th>
-            <td>No necesita: el circuito es pasivo y se alimenta de la propia línea del micrófono</td>
-          </tr>
-          <tr>
-            <th scope="row">Dimensiones de la placa</th>
-            <td>95,25mm × 59,7 mm</td>
-          </tr>
-          <tr>
-            <th scope="row">Material de la caja</th>
-            <td>PLA, PETG o ABS, fabricada por impresión 3D</td>
-          </tr>
-          <tr>
-            <th scope="row">Compatibilidad</th>
-            <td>Diseñado y probado sobre Icom IC-7300</td>
-          </tr>
-        </tbody>
-      </table>
+        <section class="panel especificaciones">
+            <h2>Especificaciones técnicas</h2>
 
-      <p class="nota">
-        Las siete teclas comparten una sola línea analógica: cada una introduce
-        una resistencia distinta, de forma que el transceptor identifica cuál se
-        ha pulsado por la tensión que recibe. Es el mismo mecanismo con el que el
-        IC-7300 lee las teclas de subir y bajar de su micrófono original, así que
-        el Key Pad no necesita alimentación, ni microcontrolador, ni modificar el
-        equipo: solo convierte dos teclas en siete.
-      </p>
-    </section>
-    <!-- BLOQUE 4: ficha de compra -->
-    <!-- BLOQUE 5: ODS 10 -->
+            <table class="tabla-especificaciones">
+                <caption>Características de la versión V0 de la placa.</caption>
+                <tbody>
+                    <tr>
+                        <th scope="row">Pulsadores</th>
+                        <td>7 pulsadores táctiles: cuatro de memoria, subir, bajar y transmitir</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Lectura de las teclas</th>
+                        <td>Escalera resistiva sobre una única línea analógica</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Conexión al equipo</th>
+                        <td>Dos conectores modulares 8P8C: entrada desde el transceptor y salida al micrófono</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Conectores auxiliares</th>
+                        <td>Tres jacks de 3,5 mm: PTT, micrófono y auriculares</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Alimentación</th>
+                        <td>No necesita: el circuito es pasivo y se alimenta de la propia línea del micrófono</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Dimensiones de la placa</th>
+                        <td>95,25 mm × 59,7 mm</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Material de la caja</th>
+                        <td>PLA, PETG o ABS, fabricada por impresión 3D</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Compatibilidad</th>
+                        <td>Diseñado y probado sobre Icom IC-7300</td>
+                    </tr>
+                </tbody>
+            </table>
 
-  </main>
+            <p class="nota">
+                Las siete teclas comparten una sola línea analógica: cada una introduce
+                una resistencia distinta, de forma que el transceptor identifica cuál se
+                ha pulsado por la tensión que recibe. Es el mismo mecanismo con el que el
+                IC-7300 lee las teclas de subir y bajar de su micrófono original, así que
+                el Key Pad no necesita alimentación, ni microcontrolador, ni modificar el
+                equipo: solo convierte dos teclas en siete.
+            </p>
+        </section>
+    </main>
 
-  <footer>
-    <p>Proyecto académico · Programación Web y Sistemas Inmersivos · UPV, curso 2026-2027</p>
-  </footer>
+    <footer class="pie-sitio" id="pie-sitio"></footer>
 
 </body>
 </html>
