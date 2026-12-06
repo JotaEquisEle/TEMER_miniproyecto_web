@@ -1,11 +1,11 @@
 // Las dos vistas de la placa que se pueden alternar en el visor
 const vistas = {
     montada: {
-        imagen: "../img/producto/ic7300keyboard-8P8C-key-frontal.png",
+        imagen: "../../img/producto/ic7300keyboard-8P8C-key-frontal.png",
         alt: "Placa del Key Pad con los siete pulsadores montados"
     },
     desnuda: {
-        imagen: "../img/producto/ic7300keyboard-8P8C-key-sin-componentes.png",
+        imagen: "../../img/producto/ic7300keyboard-8P8C-key-sin-componentes.png",
         alt: "Placa del Key Pad sin componentes, con la serigrafía a la vista"
     }
 };

@@ -4,21 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Simular pedido - Key Pad</title>
-    <link rel="stylesheet" href="../css/estilos.css">
-    <link rel="stylesheet" href="../css/pedido.css">
-    <script src="../js/catalogo.js" defer></script>
-    <script src="../js/carrito.js" defer></script>
-    <script src="../js/boletin.js" defer></script>
+    <link rel="stylesheet" href="../../css/alejandro/estilos.css">
+    <link rel="stylesheet" href="../../css/junxiang/pedido.css">
+    <script src="../../js/junxiang/catalogo.js" defer></script>
+    <script src="../../js/junxiang/carrito.js" defer></script>
 </head>
 <body>
-    <header class="cabecera-sitio" id="cabecera-sitio">
-        <a class="marca" href="../index.html">Key Pad</a>
-        <nav class="menu-sitio" aria-label="Navegación principal">
-            <a href="../index.html">Inicio</a>
-            <a href="producto.html">Producto</a>
-            <a href="contacto.html">Contacto</a>
-            <a href="pedido.html" aria-current="page">Simular pedido</a>
-        </nav>
+    <header id="cabecera-sitio">
+        <iframe class="marco-cabecera" src="header.html#pedido" title="Navegación principal"></iframe>
     </header>
 
     <main>
@@ -31,7 +24,7 @@
             <div class="productos-pedido">
                 <article class="articulo" id="keypad" aria-labelledby="nombre-keypad">
                     <figure class="foto-articulo">
-                        <img src="../img/pedido/acabados/keypad-negro.webp" alt="Key Pad montado con carcasa negra">
+                        <img src="../../img/pedido/acabados/keypad-negro.webp" alt="Key Pad montado con carcasa negra">
                         <img class="detalle-carcasa" alt="" hidden>
                     </figure>
                     <div class="datos-articulo">
@@ -91,7 +84,7 @@
                     <div id="catalogo">
                         <article class="articulo" id="pedal" data-precio="1900" draggable="true">
                             <figure class="foto-articulo">
-                                <img src="../img/pedido/pedal-ptt.webp" alt="" draggable="false">
+                                <img src="../../img/pedido/pedal-ptt.webp" alt="" draggable="false">
                             </figure>
                             <div class="datos-articulo">
                                 <h3>Pedal PTT</h3>
@@ -103,7 +96,7 @@
                         </article>
                         <article class="articulo" id="microfono" data-precio="2900" draggable="true">
                             <figure class="foto-articulo">
-                                <img src="../img/pedido/microfono-externo.webp" alt="" draggable="false">
+                                <img src="../../img/pedido/microfono-externo.webp" alt="" draggable="false">
                             </figure>
                             <div class="datos-articulo">
                                 <h3>Micrófono externo</h3>
@@ -115,7 +108,7 @@
                         </article>
                         <article class="articulo" id="cable" data-precio="900" draggable="true">
                             <figure class="foto-articulo">
-                                <img src="../img/pedido/cable.jpg" alt="" draggable="false">
+                                <img src="../../img/pedido/cable.jpg" alt="" draggable="false">
                             </figure>
                             <div class="datos-articulo">
                                 <h3>Cable jack de 3,5 mm</h3>
@@ -127,7 +120,7 @@
                         </article>
                         <article class="articulo" id="funda" data-precio="1200" draggable="true">
                             <figure class="foto-articulo">
-                                <img src="../img/pedido/funda.jpg" alt="" draggable="false">
+                                <img src="../../img/pedido/funda.jpg" alt="" draggable="false">
                             </figure>
                             <div class="datos-articulo">
                                 <h3>Funda de transporte</h3>
@@ -139,7 +132,7 @@
                         </article>
                         <article class="articulo" id="carcasa-superior" data-precio="800" draggable="true">
                             <figure class="foto-articulo">
-                                <img src="../img/pedido/acabados/carcasa-superior-negro.webp" alt="" draggable="false">
+                                <img src="../../img/pedido/acabados/carcasa-superior-negro.webp" alt="" draggable="false">
                             </figure>
                             <div class="datos-articulo">
                                 <h3>Carcasa superior</h3>
@@ -174,7 +167,7 @@
                         </article>
                         <article class="articulo" id="carcasa-inferior" data-precio="600" draggable="true">
                             <figure class="foto-articulo">
-                                <img src="../img/pedido/acabados/carcasa-inferior-negro.webp" alt="" draggable="false">
+                                <img src="../../img/pedido/acabados/carcasa-inferior-negro.webp" alt="" draggable="false">
                             </figure>
                             <div class="datos-articulo">
                                 <h3>Carcasa inferior</h3>
@@ -226,53 +219,8 @@
 
     </main>
 
-    <footer class="pie-sitio" id="pie-sitio">
-        <div class="pie-suscripcion">
-            <div class="pie-identidad">
-                <a class="marca-pie" href="../index.html">Key Pad</a>
-                <p>Control físico para tu emisora<br>Icom IC-7300</p>
-            </div>
-            <section class="pie-boletin" aria-labelledby="titulo-boletin">
-                <h2 id="titulo-boletin">Suscríbete al boletín</h2>
-                <p>Recibe novedades sobre el Key Pad y el proyecto</p>
-                <form id="formNewsletter">
-                    <label for="email">Correo electrónico</label>
-                    <div class="campos-boletin">
-                        <input type="email" id="email" autocomplete="email" placeholder="nombre@correo.com" required>
-                        <button type="submit">Suscribirme</button>
-                    </div>
-                    <p id="mensaje" role="status">Suscripción de demostración</p>
-                </form>
-            </section>
-        </div>
-        <div class="pie-enlaces">
-            <nav class="pie-columna" aria-labelledby="titulo-nav-pie">
-                <h2 id="titulo-nav-pie">Navegación</h2>
-                <div class="menu-pie">
-                    <div>
-                        <a href="../index.html">Inicio</a>
-                        <a href="producto.html">Producto</a>
-                    </div>
-                    <div>
-                        <a href="contacto.html">Contacto</a>
-                        <a href="pedido.html" aria-current="page">Simular pedido</a>
-                    </div>
-                </div>
-            </nav>
-            <section class="pie-columna">
-                <h2>Ayuda</h2>
-                <a href="../index.html#casos-uso">Casos de uso</a>
-                <a href="../index.html#faq">Preguntas frecuentes</a>
-            </section>
-            <section class="pie-columna">
-                <h2>Ubicación</h2>
-                <strong>ETSIT — UPV</strong>
-                <p>Edificio 4D · Campus de Vera<br>46022 València, España</p>
-                <a href="../index.html#ubicacion">Ver ubicación ↗</a>
-            </section>
-        </div>
-        <p class="pie-creditos">Proyecto académico · Programación Web y Sistemas Inmersivos<br>
-            Universitat Politècnica de València · Curso 2026/2027</p>
+    <footer id="pie-sitio">
+        <iframe class="marco-pie" src="../alejandro/footer.html#pedido" title="Pie de página y boletín"></iframe>
     </footer>
 </body>
 </html>

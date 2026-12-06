@@ -10,6 +10,23 @@ La referencia visual es [Prueba 2 en Figma](https://www.figma.com/design/lc6k6cJ
 
 Conserva las interacciones del enunciado al modificar el diseño. Las preguntas frecuentes muestran y ocultan respuestas. La elección de canal cambia el estilo activo. El visor recoloca los puntos al cambiar de vista. El carrito permite arrastrar y soltar accesorios y ofrece también el botón Añadir. La suscripción al boletín y el pedido son simulaciones locales.
 
+En Inicio, mantén el despiece estático y reserva espacio para que las tarjetas de ventajas y los objetivos de la Agenda 2030 se puedan consultar sin desplazar el contenido de debajo.
+
+## Organización y responsables
+
+Cada fichero de código tiene un único responsable, tal como indican las [instrucciones de entrega](resources/instrucciones/instrucciones_entrega.md). Un mismo fichero puede utilizarse desde varias páginas. El reparto para la revisión y la defensa es el siguiente.
+
+| Responsable | HTML | JavaScript | CSS | Imágenes |
+| --- | --- | --- | --- | --- |
+| Taylor Rodríguez Cuellar | `index.html` | `index.js`, `ubicacion.js` | `index.css` | `img/index/` |
+| Ruben Verdeguer Asensio | `producto.html` | `producto.js`, `datos-producto.js` | `producto.css` | `img/producto/` |
+| Junxiang Lin | `pedido.html`, `header.html` | `catalogo.js`, `carrito.js`, `navegacion.js` | `pedido.css` | `img/pedido/` |
+| Alejandro Bataller Sastre | `contacto.html`, `footer.html` | `contacto.js`, `boletin.js` | `contacto.css`, `estilos.css` | `img/contacto/` |
+
+Conserva `web/index.html` como entrada de la entrega. Los demás HTML están en `web/secciones/`, los scripts en `web/js/` y las hojas de estilo en `web/css/`. En las tres carpetas, los archivos se agrupan por responsable. Los nombres de carpeta van en minúsculas y sin tildes.
+
+Las cuatro páginas cargan `header.html` y `footer.html` mediante dos `iframe` con rutas relativas. Edita el menú en `header.html` y el pie y su formulario en `footer.html`. Ambos usan `navegacion.js` para marcar la página activa. El formulario del pie usa además `boletin.js`.
+
 ## Fuentes obligatorias
 
 Usa [`resources/`](resources/) como única fuente de información para el contenido y la implementación de la web. Las rutas parten de la raíz del miniproyecto.
@@ -19,6 +36,8 @@ Usa [`resources/`](resources/) como única fuente de información para el conten
 | [`resources/Aplicaciones_web/`](resources/Aplicaciones_web/) | Temario obligatorio de HTML, CSS y JavaScript, con los ejemplos de clase. |
 | [`resources/instrucciones/`](resources/instrucciones/) | Enunciado oficial y requisitos de la asignatura y de la entrega. |
 | [`resources/Key_Pad_INFO.pdf`](resources/Key_Pad_INFO.pdf) | Documentación de referencia para describir el Key Pad, sus funciones, características y datos técnicos. |
+
+`resources/imagenes-de-trabajo/` guarda originales y versiones de diseño. Las imágenes que carga la web están en `web/img/`. Para preparar el ZIP, empaqueta el contenido de `web/`, conserva las subcarpetas y comprueba la navegación, el boletín y las imágenes que cambian al interactuar desde una copia descomprimida.
 
 ## Criterios para el código
 

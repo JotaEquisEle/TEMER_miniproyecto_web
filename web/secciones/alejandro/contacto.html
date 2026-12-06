@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contacto - Tienda Key Pad</title>
+    <link rel="stylesheet" href="../../css/alejandro/estilos.css">
+    <link rel="stylesheet" href="../../css/alejandro/contacto.css">
+    <script src="../../js/alejandro/contacto.js" defer></script>
+</head>
+<body>
+    <header id="cabecera-sitio">
+        <iframe class="marco-cabecera" src="../junxiang/header.html#contacto" title="Navegación principal"></iframe>
+    </header>
+
+    <main>
+        <section aria-labelledby="titulo-equipo">
+            <div class="entrada-equipo">
+                <h1 id="titulo-equipo">El equipo</h1>
+                <p>Selecciona un canal para conocer al equipo</p>
+            </div>
+
+            <div class="pestanas-equipo" role="tablist" aria-label="Canales del equipo">
+                <button type="button" role="tab" id="canal-1" data-canal="1" data-foto="Taylor.png"
+                        aria-controls="visor-equipo" aria-selected="true">Taylor</button>
+                <button type="button" role="tab" id="canal-2" data-canal="2" data-foto="Ruben.png"
+                        aria-controls="visor-equipo" aria-selected="false" tabindex="-1">Rubén</button>
+                <button type="button" role="tab" id="canal-3" data-canal="3" data-foto="Junxiang.png"
+                        aria-controls="visor-equipo" aria-selected="false" tabindex="-1">Junxiang</button>
+                <button type="button" role="tab" id="canal-4" data-canal="4" data-foto="Alejandro.png"
+                        aria-controls="visor-equipo" aria-selected="false" tabindex="-1">Alejandro</button>
+            </div>
+
+            <div class="visor-equipo" role="tabpanel" id="visor-equipo" aria-labelledby="canal-1">
+                <div class="osciloscopio">
+                    <img class="osciloscopio-base" src="../../img/contacto/Osciloscopio.jpg"
+                         width="1900" height="1127" alt="Osciloscopio de cuatro canales">
+                    <div class="pantalla-equipo">
+                        <div class="identidad-equipo" aria-live="polite" aria-atomic="true">
+                            <span id="numero-equipo">Canal 01</span>
+                            <strong id="nombre-equipo">Taylor</strong>
+                        </div>
+                        <img id="foto-equipo" src="../../img/contacto/Taylor.png" alt="">
+                    </div>
+                    <button class="boton-osciloscopio" type="button" data-canal="1"
+                            aria-label="Canal 1, Taylor" aria-pressed="true"></button>
+                    <button class="boton-osciloscopio" type="button" data-canal="2"
+                            aria-label="Canal 2, Rubén" aria-pressed="false"></button>
+                    <button class="boton-osciloscopio" type="button" data-canal="3"
+                            aria-label="Canal 3, Junxiang" aria-pressed="false"></button>
+                    <button class="boton-osciloscopio" type="button" data-canal="4"
+                            aria-label="Canal 4, Alejandro" aria-pressed="false"></button>
+                </div>
+            </div>
+        </section>
+
+        <p id="quienessomos" class="presentacion-equipo">
+            Somos un grupo de radioaficionados. Hemos diseñado el Key Pad para acceder a las funciones
+            del Icom IC-7300 de forma más cómoda, mediante pulsadores físicos.
+        </p>
+    </main>
+
+    <footer id="pie-sitio">
+        <iframe class="marco-pie" src="footer.html#contacto" title="Pie de página y boletín"></iframe>
+    </footer>
+</body>
+</html>

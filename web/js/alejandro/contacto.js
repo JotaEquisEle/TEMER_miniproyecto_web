@@ -21,7 +21,7 @@ function seleccionarCanal(numero) {
     visorEquipo.setAttribute("aria-labelledby", seleccion.id);
     numeroEquipo.textContent = "Canal 0" + numero;
     nombreEquipo.textContent = seleccion.textContent;
-    fotoEquipo.src = "../img/contacto/" + seleccion.dataset.foto;
+    fotoEquipo.src = "../../img/contacto/" + seleccion.dataset.foto;
 }
 
 function pulsarCanal(evento) {

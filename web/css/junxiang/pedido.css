@@ -299,8 +299,8 @@
 
 .contenido-carrito {
     position: sticky;
-    top: 0;
-    max-height: 100vh;
+    top: 4.5rem;
+    max-height: calc(100vh - 4.5rem);
     overflow: auto;
     padding: 3.75rem 9% 2rem;
 }

@@ -7,6 +7,13 @@ main > section:last-child {
     border-bottom: 0;
 }
 
+/* El enlace del pie deja la sección justo debajo de la cabecera. */
+.ancla-pie {
+    display: block;
+    position: relative;
+    top: -4.5rem;
+}
+
 main h1, main h2, main h3 {
     margin: 0;
 }
@@ -193,7 +200,7 @@ main h2 {
 }
 
 /* Cuatro ventajas, cada una con su fotografía. */
-#ventajas > h2, #faq > h2 {
+#ventajas > h2, .faq > h2 {
     padding: 51px 3.3333% 38px;
 }
 
@@ -261,7 +268,7 @@ main h2 {
 }
 
 /* La foto cambia con el caso abierto. */
-#casos-uso, #ods, #ubicacion {
+.casos-uso, #ods, .ubicacion {
     display: flex;
 }
 

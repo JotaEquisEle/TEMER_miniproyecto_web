@@ -50,11 +50,11 @@ function leerConfiguracion(tarjeta) {
     if (color) {
         configuracion.clave += "-" + color.value;
         configuracion.detalles.push(colores[color.value]);
-        configuracion.foto = "../img/pedido/acabados/" + tarjeta.id + "-" + color.value + ".webp";
+        configuracion.foto = "../../img/pedido/acabados/" + tarjeta.id + "-" + color.value + ".webp";
 
         if (montaje && montaje.value !== "montado") {
-            configuracion.foto = "../img/producto/ic7300keyboard-8P8C-key-sin-componentes.png";
-            configuracion.fotoCarcasa = "../img/pedido/acabados/carcasa-superior-" + color.value + ".webp";
+            configuracion.foto = "../../img/producto/ic7300keyboard-8P8C-key-sin-componentes.png";
+            configuracion.fotoCarcasa = "../../img/pedido/acabados/carcasa-superior-" + color.value + ".webp";
         }
     }
 

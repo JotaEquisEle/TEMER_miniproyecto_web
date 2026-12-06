@@ -91,6 +91,27 @@ summary:focus-visible {
     display: none !important;
 }
 
+.marco-cabecera, .marco-pie {
+    display: block;
+    width: 100%;
+    border: 0;
+}
+
+#cabecera-sitio {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #f2f2f2;
+}
+
+.marco-cabecera {
+    height: 4.5rem;
+}
+
+.marco-pie {
+    height: 35rem;
+}
+
 /* La marca ocupa la mitad de la cabecera y el menú, cuatro celdas iguales. */
 .cabecera-sitio {
     display: flex;

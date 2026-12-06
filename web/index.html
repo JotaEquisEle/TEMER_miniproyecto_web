@@ -4,21 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Inicio · Key Pad para Icom IC-7300</title>
-    <link rel="stylesheet" href="css/estilos.css">
-    <link rel="stylesheet" href="css/index.css">
-    <script src="js/boletin.js" defer></script>
-    <script src="js/index.js" defer></script>
-    <script src="js/ubicacion.js" defer></script>
+    <link rel="stylesheet" href="css/alejandro/estilos.css">
+    <link rel="stylesheet" href="css/taylor/index.css">
+    <script src="js/taylor/index.js" defer></script>
+    <script src="js/taylor/ubicacion.js" defer></script>
 </head>
 <body>
-    <header class="cabecera-sitio" id="cabecera-sitio">
-        <a class="marca" href="index.html">Key Pad</a>
-        <nav class="menu-sitio" aria-label="Navegación principal">
-            <a href="index.html" aria-current="page">Inicio</a>
-            <a href="secciones/producto.html">Producto</a>
-            <a href="secciones/contacto.html">Contacto</a>
-            <a href="secciones/pedido.html">Simular pedido</a>
-        </nav>
+    <header id="cabecera-sitio">
+        <iframe class="marco-cabecera" src="secciones/junxiang/header.html#inicio" title="Navegación principal"></iframe>
     </header>
 
     <main>
@@ -31,8 +24,8 @@
             <p class="nota-portada nota-funciones">El Key Pad te da acceso a las memorias, la frecuencia y la transmisión mediante siete pulsadores físicos.</p>
             <p class="nota-portada nota-conexion">Conéctalo entre la emisora y el micrófono. Funciona sin requerir alimentación externa.</p>
             <div class="acciones-portada">
-                <a class="boton" href="secciones/pedido.html">Ir a la tienda</a>
-                <a class="boton" href="secciones/producto.html">Ver el producto</a>
+                <a class="boton" href="secciones/junxiang/pedido.html">Ir a la tienda</a>
+                <a class="boton" href="secciones/ruben/producto.html">Ver el producto</a>
             </div>
         </section>
 
@@ -98,7 +91,8 @@
             </div>
         </section>
 
-        <section id="casos-uso" aria-labelledby="titulo-casos">
+        <span class="ancla-pie" id="casos-uso"></span>
+        <section class="casos-uso" aria-labelledby="titulo-casos">
             <div class="foto-caso">
                 <img id="foto-caso" src="img/pedido/acabados/keypad-azul.webp" alt="Key Pad azul preparado para su uso">
             </div>
@@ -158,7 +152,8 @@
             </div>
         </section>
 
-        <section id="ubicacion">
+        <span class="ancla-pie" id="ubicacion"></span>
+        <section class="ubicacion">
             <div class="datos-ubicacion">
                 <h2>¿Dónde encontrarnos?</h2>
                 <p><strong>Escuela Técnica Superior de Ingeniería de Telecomunicación (ETSIT) — UPV</strong></p>
@@ -179,7 +174,8 @@
             </div>
         </section>
 
-        <section id="faq">
+        <span class="ancla-pie" id="faq"></span>
+        <section class="faq">
             <h2>Preguntas frecuentes</h2>
             <div id="lista-faq">
                 <article class="elemento-faq">
@@ -209,53 +205,8 @@
             </div>
         </section>
     </main>
-    <footer class="pie-sitio" id="pie-sitio">
-        <div class="pie-suscripcion">
-            <div class="pie-identidad">
-                <a class="marca-pie" href="index.html">Key Pad</a>
-                <p>Control físico para tu emisora<br>Icom IC-7300</p>
-            </div>
-            <section class="pie-boletin" aria-labelledby="titulo-boletin">
-                <h2 id="titulo-boletin">Suscríbete al boletín</h2>
-                <p>Recibe novedades sobre el Key Pad y el proyecto</p>
-                <form id="formNewsletter">
-                    <label for="email">Correo electrónico</label>
-                    <div class="campos-boletin">
-                        <input type="email" id="email" autocomplete="email" placeholder="nombre@correo.com" required>
-                        <button type="submit">Suscribirme</button>
-                    </div>
-                    <p id="mensaje" role="status">Suscripción de demostración</p>
-                </form>
-            </section>
-        </div>
-        <div class="pie-enlaces">
-            <nav class="pie-columna" aria-labelledby="titulo-nav-pie">
-                <h2 id="titulo-nav-pie">Navegación</h2>
-                <div class="menu-pie">
-                    <div>
-                        <a href="index.html" aria-current="page">Inicio</a>
-                        <a href="secciones/producto.html">Producto</a>
-                    </div>
-                    <div>
-                        <a href="secciones/contacto.html">Contacto</a>
-                        <a href="secciones/pedido.html">Simular pedido</a>
-                    </div>
-                </div>
-            </nav>
-            <section class="pie-columna">
-                <h2>Ayuda</h2>
-                <a href="index.html#casos-uso">Casos de uso</a>
-                <a href="index.html#faq">Preguntas frecuentes</a>
-            </section>
-            <section class="pie-columna">
-                <h2>Ubicación</h2>
-                <strong>ETSIT — UPV</strong>
-                <p>Edificio 4D · Campus de Vera<br>46022 València, España</p>
-                <a href="index.html#ubicacion">Ver ubicación ↗</a>
-            </section>
-        </div>
-        <p class="pie-creditos">Proyecto académico · Programación Web y Sistemas Inmersivos<br>
-            Universitat Politècnica de València · Curso 2026/2027</p>
+    <footer id="pie-sitio">
+        <iframe class="marco-pie" src="secciones/alejandro/footer.html#inicio" title="Pie de página y boletín"></iframe>
     </footer>
 </body>
 </html>
