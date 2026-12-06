@@ -1,99 +1,145 @@
-.contacto {
-    display: flex;
-    align-items: flex-start;
-    gap: 1.5rem;
+.entrada-equipo {
+    padding: 3.5rem 3.3333% 1.5rem;
 }
 
-.informacion-contacto {
+.entrada-equipo h1 {
+    margin: 0 0 0.65rem;
+    font-size: 4.5rem;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: -0.045em;
+}
+
+.entrada-equipo p {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.pestanas-equipo {
+    display: flex;
+    border-top: 1px solid #cdcdcd;
+    border-bottom: 1px solid #cdcdcd;
+}
+
+.pestanas-equipo button {
     flex: 1;
     min-width: 0;
+    padding: 1.1rem 3.3333%;
+    border: 0;
+    border-right: 1px solid #cdcdcd;
+    background: transparent;
+    color: #141414;
+    font: bold 1.4rem Arial, sans-serif;
+    text-align: left;
+    text-transform: none;
+    letter-spacing: normal;
 }
 
-.informacion-contacto section + section {
-    margin-top: 1rem;
+.pestanas-equipo button:last-child {
+    border-right: 0;
+}
+
+.pestanas-equipo button:hover {
+    background: #e2e2e2;
+}
+
+.pestanas-equipo button[aria-selected="true"] {
+    background: #101010;
+    color: white;
+}
+
+.pestanas-equipo button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -5px;
+}
+
+.visor-equipo {
+    padding: 2rem 0;
 }
 
 .osciloscopio {
-    flex: 1.55;
-    min-width: 0;
-    margin: 0;
-}
-
-.osciloscopio-envoltorio {
     position: relative;
-    overflow: hidden;
-    border-radius: 0.45rem;
+    width: 75%;
+    max-width: 1080px;
+    margin: 0 auto;
 }
 
-.img-base {
+.osciloscopio-base {
     display: block;
     width: 100%;
+    height: auto;
 }
 
-.pantalla {
+/* Medidas de la pantalla dentro de la fotografía del instrumento. */
+.pantalla-equipo {
     position: absolute;
     top: 7.75%;
     left: 5.5%;
     width: 61.7%;
     height: 66%;
-    object-fit: fill;
+    display: flex;
+    overflow: hidden;
+    background: #080808;
+    color: white;
 }
 
-.btn-interactivo {
+.identidad-equipo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.85rem;
+    width: 40%;
+    padding: 0 4%;
+    text-transform: uppercase;
+}
+
+.identidad-equipo span {
+    font: 1rem "IBM Plex Mono", "Courier New", monospace;
+}
+
+.identidad-equipo strong {
+    font-size: 1.8rem;
+    line-height: 1.05;
+}
+
+.pantalla-equipo img {
+    display: block;
+    width: 60%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Las teclas 1–4 ocupan estas posiciones sobre la imagen del osciloscopio. */
+.osciloscopio .boton-osciloscopio {
     position: absolute;
+    left: 74%;
+    width: 4.6%;
+    height: 5.7%;
+    min-height: 0;
+    min-width: 0;
     padding: 0;
-    border: 1px solid var(--superficie);
-    border-radius: 0.25rem;
+    border: 1px solid transparent;
     background: transparent;
 }
 
-.btn-interactivo:hover, .btn-interactivo:focus,
-.btn-interactivo[aria-pressed="true"], .btn-interactivo[aria-pressed="true"]:hover {
-    border-color: var(--superficie);
-    background: rgba(255, 255, 255, 0.3);
+.osciloscopio .boton-osciloscopio:hover,
+.osciloscopio .boton-osciloscopio:focus-visible {
+    outline: 2px solid #111;
+    outline-offset: 1px;
+    background: rgba(255, 255, 255, 0.2);
 }
 
-.btn-interactivo:focus {
-    outline-color: var(--superficie);
-}
+.boton-osciloscopio[data-canal="1"] { top: 46%; }
+.boton-osciloscopio[data-canal="2"] { top: 52%; }
+.boton-osciloscopio[data-canal="3"] { top: 58%; }
+.boton-osciloscopio[data-canal="4"] { top: 64%; }
 
-/* Posiciones de los cuatro canales sobre la fotografía. */
-.btn-1, .btn-2, .btn-3, .btn-4 {
-    left: 74.4%;
-    width: 4%;
-    height: 5.5%;
-}
-
-.btn-1 { top: 46.5%; }
-.btn-2 { top: 52.4%; }
-.btn-3 { top: 58.3%; }
-.btn-4 { top: 64.2%; }
-
-#formNewsletter label {
-    display: block;
-    margin-bottom: 0.35rem;
-    font-weight: bold;
-}
-
-#formNewsletter input {
-    flex: 1 1 11rem;
-}
-
-#mensaje {
-    margin: 0.65rem 0 0;
-    color: var(--acento);
-}
-
-#mensaje:empty, #canal-activo:empty {
+.presentacion-equipo {
+    max-width: none;
     margin: 0;
-}
-
-@media (max-width: 850px) {
-    .contacto {
-        display: block;
-    }
-
-    .osciloscopio {
-        margin-top: 1rem;
-    }
+    padding: 3rem 3.3333%;
+    border-top: 1px solid #cdcdcd;
+    font-size: 1.875rem;
+    line-height: 1.45;
 }

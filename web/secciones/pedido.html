@@ -3,131 +3,276 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Simular pedido - Tienda Key Pad</title>
+    <title>Simular pedido - Key Pad</title>
     <link rel="stylesheet" href="../css/estilos.css">
     <link rel="stylesheet" href="../css/pedido.css">
-    <script src="../js/datos-producto.js" defer></script>
-    <script src="../js/pedido.js" defer></script>
-    <script src="../js/sitio.js" defer></script>
+    <script src="../js/catalogo.js" defer></script>
+    <script src="../js/carrito.js" defer></script>
+    <script src="../js/boletin.js" defer></script>
 </head>
-
-<body data-pagina="pedido">
+<body>
     <header class="cabecera-sitio" id="cabecera-sitio">
-        <noscript>
-            <div class="limite contenido-cabecera">
-                <nav aria-label="Secciones de la tienda">
-                    <a href="../index.html">Inicio</a>
-                    <a href="producto.html">Producto</a>
-                    <a href="contacto.html">Contacto</a>
-                    <a href="pedido.html" aria-current="page">Simular pedido</a>
-                </nav>
-            </div>
-        </noscript>
+        <a class="marca" href="../index.html">Key Pad</a>
+        <nav class="menu-sitio" aria-label="Navegación principal">
+            <a href="../index.html">Inicio</a>
+            <a href="producto.html">Producto</a>
+            <a href="contacto.html">Contacto</a>
+            <a href="pedido.html" aria-current="page">Simular pedido</a>
+        </nav>
     </header>
 
     <main>
-        <div class="intro-pagina">
+        <div class="cabecera-pedido">
             <h1>Simular pedido</h1>
-            <p>Usa el botón Añadir o arrastra los accesorios al carrito. Los precios son orientativos.</p>
+            <p>Configura el Key Pad y añade los accesorios que necesites<br>Los precios son orientativos</p>
         </div>
-
-        <h2 id="titulo-articulos">Artículos</h2>
-        <div id="producto-destacado"></div>
 
         <div class="pedido">
-            <section class="catalogo-pedido" aria-label="Accesorios">
-                <div id="catalogo">
-                    <p id="proximamente">Próximamente</p>
-                </div>
-            </section>
+            <div class="productos-pedido">
+                <article class="articulo" id="keypad" aria-labelledby="nombre-keypad">
+                    <figure class="foto-articulo">
+                        <img src="../img/pedido/acabados/keypad-negro.webp" alt="Key Pad montado con carcasa negra">
+                        <img class="detalle-carcasa" alt="" hidden>
+                    </figure>
+                    <div class="datos-articulo">
+                        <p class="compatibilidad">Compatible con Icom IC-7300</p>
+                        <h2 id="nombre-keypad">Key Pad</h2>
+                        <div class="opciones-articulo">
+                            <fieldset aria-describedby="descripcion-montaje">
+                                <legend>Elige la versión</legend>
+                                <label class="opcion-version">
+                                    <input type="radio" name="montaje" value="montado" checked>
+                                    <span>Montado</span><strong class="precio-version"></strong>
+                                </label>
+                                <label class="opcion-version">
+                                    <input type="radio" name="montaje" value="sin-componentes">
+                                    <span>Placa sin componentes</span><strong class="precio-version"></strong>
+                                </label>
+                                <label class="opcion-version">
+                                    <input type="radio" name="montaje" value="kit">
+                                    <span>Kit para soldar</span><strong class="precio-version"></strong>
+                                </label>
+                                <p id="descripcion-montaje" aria-live="polite"></p>
+                            </fieldset>
+                            <fieldset class="selector-colores">
+                                <legend>Color de la carcasa</legend>
+                                <div class="opciones-breves">
+                                    <label class="opcion-breve" title="Negro">
+                                        <input type="radio" name="keypad-color" class="color-carcasa" value="negro" checked>
+                                        <span><i class="muestra-color muestra-negro" aria-hidden="true"></i><span class="nombre-color">Negro</span></span>
+                                    </label>
+                                    <label class="opcion-breve" title="Blanco">
+                                        <input type="radio" name="keypad-color" class="color-carcasa" value="blanco">
+                                        <span><i class="muestra-color muestra-blanco" aria-hidden="true"></i><span class="nombre-color">Blanco</span></span>
+                                    </label>
+                                    <label class="opcion-breve" title="Azul">
+                                        <input type="radio" name="keypad-color" class="color-carcasa" value="azul">
+                                        <span><i class="muestra-color muestra-azul" aria-hidden="true"></i><span class="nombre-color">Azul</span></span>
+                                    </label>
+                                    <label class="opcion-breve" title="Rojo">
+                                        <input type="radio" name="keypad-color" class="color-carcasa" value="rojo">
+                                        <span><i class="muestra-color muestra-rojo" aria-hidden="true"></i><span class="nombre-color">Rojo</span></span>
+                                    </label>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="compra-articulo">
+                            <p class="precio" aria-live="polite"></p>
+                            <button type="button">Añadir al carrito</button>
+                        </div>
+                    </div>
+                </article>
 
-            <section class="panel carrito" id="carrito" aria-labelledby="titulo-carrito">
-                <h2 id="titulo-carrito">Mi carrito</h2>
-                <div class="zona-suelta">
-                    <img src="../img/pedido/icono_compra.png" width="64" height="64" alt="">
-                    <span>Suelta aquí tu artículo</span>
+                <section class="catalogo-pedido" aria-labelledby="titulo-accesorios">
+                    <div class="cabecera-accesorios">
+                        <h2 id="titulo-accesorios">Accesorios</h2>
+                        <p>Añade un artículo o arrástralo al carrito</p>
+                    </div>
+                    <div id="catalogo">
+                        <article class="articulo" id="pedal" data-precio="1900" draggable="true">
+                            <figure class="foto-articulo">
+                                <img src="../img/pedido/pedal-ptt.webp" alt="" draggable="false">
+                            </figure>
+                            <div class="datos-articulo">
+                                <h3>Pedal PTT</h3>
+                                <div class="compra-articulo">
+                                    <p class="precio"></p>
+                                    <button type="button">Añadir</button>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="articulo" id="microfono" data-precio="2900" draggable="true">
+                            <figure class="foto-articulo">
+                                <img src="../img/pedido/microfono-externo.webp" alt="" draggable="false">
+                            </figure>
+                            <div class="datos-articulo">
+                                <h3>Micrófono externo</h3>
+                                <div class="compra-articulo">
+                                    <p class="precio"></p>
+                                    <button type="button">Añadir</button>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="articulo" id="cable" data-precio="900" draggable="true">
+                            <figure class="foto-articulo">
+                                <img src="../img/pedido/cable.jpg" alt="" draggable="false">
+                            </figure>
+                            <div class="datos-articulo">
+                                <h3>Cable jack de 3,5 mm</h3>
+                                <div class="compra-articulo">
+                                    <p class="precio"></p>
+                                    <button type="button">Añadir</button>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="articulo" id="funda" data-precio="1200" draggable="true">
+                            <figure class="foto-articulo">
+                                <img src="../img/pedido/funda.jpg" alt="" draggable="false">
+                            </figure>
+                            <div class="datos-articulo">
+                                <h3>Funda de transporte</h3>
+                                <div class="compra-articulo">
+                                    <p class="precio"></p>
+                                    <button type="button">Añadir</button>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="articulo" id="carcasa-superior" data-precio="800" draggable="true">
+                            <figure class="foto-articulo">
+                                <img src="../img/pedido/acabados/carcasa-superior-negro.webp" alt="" draggable="false">
+                            </figure>
+                            <div class="datos-articulo">
+                                <h3>Carcasa superior</h3>
+                                <div class="opciones-articulo">
+                                    <fieldset class="selector-colores">
+                                        <legend>Color de la carcasa</legend>
+                                        <div class="opciones-breves">
+                                            <label class="opcion-breve" title="Negro">
+                                                <input type="radio" name="carcasa-superior-color" class="color-carcasa" value="negro" checked>
+                                                <span><i class="muestra-color muestra-negro" aria-hidden="true"></i><span class="nombre-color">Negro</span></span>
+                                            </label>
+                                            <label class="opcion-breve" title="Blanco">
+                                                <input type="radio" name="carcasa-superior-color" class="color-carcasa" value="blanco">
+                                                <span><i class="muestra-color muestra-blanco" aria-hidden="true"></i><span class="nombre-color">Blanco</span></span>
+                                            </label>
+                                            <label class="opcion-breve" title="Azul">
+                                                <input type="radio" name="carcasa-superior-color" class="color-carcasa" value="azul">
+                                                <span><i class="muestra-color muestra-azul" aria-hidden="true"></i><span class="nombre-color">Azul</span></span>
+                                            </label>
+                                            <label class="opcion-breve" title="Rojo">
+                                                <input type="radio" name="carcasa-superior-color" class="color-carcasa" value="rojo">
+                                                <span><i class="muestra-color muestra-rojo" aria-hidden="true"></i><span class="nombre-color">Rojo</span></span>
+                                            </label>
+                                        </div>
+                                    </fieldset>
+                                </div>
+                                <div class="compra-articulo">
+                                    <p class="precio"></p>
+                                    <button type="button">Añadir</button>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="articulo" id="carcasa-inferior" data-precio="600" draggable="true">
+                            <figure class="foto-articulo">
+                                <img src="../img/pedido/acabados/carcasa-inferior-negro.webp" alt="" draggable="false">
+                            </figure>
+                            <div class="datos-articulo">
+                                <h3>Carcasa inferior</h3>
+                                <div class="opciones-articulo">
+                                    <fieldset class="selector-colores">
+                                        <legend>Color de la carcasa</legend>
+                                        <div class="opciones-breves">
+                                            <label class="opcion-breve" title="Negro">
+                                                <input type="radio" name="carcasa-inferior-color" class="color-carcasa" value="negro" checked>
+                                                <span><i class="muestra-color muestra-negro" aria-hidden="true"></i><span class="nombre-color">Negro</span></span>
+                                            </label>
+                                            <label class="opcion-breve" title="Blanco">
+                                                <input type="radio" name="carcasa-inferior-color" class="color-carcasa" value="blanco">
+                                                <span><i class="muestra-color muestra-blanco" aria-hidden="true"></i><span class="nombre-color">Blanco</span></span>
+                                            </label>
+                                            <label class="opcion-breve" title="Azul">
+                                                <input type="radio" name="carcasa-inferior-color" class="color-carcasa" value="azul">
+                                                <span><i class="muestra-color muestra-azul" aria-hidden="true"></i><span class="nombre-color">Azul</span></span>
+                                            </label>
+                                            <label class="opcion-breve" title="Rojo">
+                                                <input type="radio" name="carcasa-inferior-color" class="color-carcasa" value="rojo">
+                                                <span><i class="muestra-color muestra-rojo" aria-hidden="true"></i><span class="nombre-color">Rojo</span></span>
+                                            </label>
+                                        </div>
+                                    </fieldset>
+                                </div>
+                                <div class="compra-articulo">
+                                    <p class="precio"></p>
+                                    <button type="button">Añadir</button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+                <noscript><p>Activa JavaScript para simular el pedido.</p></noscript>
+            </div>
+
+            <aside class="carrito" id="carrito" aria-labelledby="titulo-carrito" tabindex="-1">
+                <div class="contenido-carrito">
+                    <h2 id="titulo-carrito">Mi carrito</h2>
+                    <p id="vacio">El carrito está vacío</p>
+                    <ul id="lineas"></ul>
+                    <div class="zona-suelta">Suelta aquí los accesorios</div>
+                    <p class="importe" aria-live="polite">Total <strong id="total">0,00 €</strong></p>
+                    <button id="reiniciar" type="button" disabled>Vaciar carrito</button>
                 </div>
-                <p id="vacio">El carrito está vacío.</p>
-                <ul id="lineas"></ul>
-                <p class="importe" aria-live="polite">Total <strong id="total">0,00 €</strong></p>
-                <button id="reiniciar" type="button" disabled>Vaciar carrito</button>
-            </section>
+            </aside>
         </div>
 
-        <template id="tarjeta">
-            <article class="panel articulo">
-                <figure class="foto-articulo" hidden>
-                    <img draggable="false" alt="">
-                    <figcaption class="pie-foto" hidden></figcaption>
-                </figure>
-                <div class="datos-articulo">
-                    <h3></h3>
-                    <p class="descripcion-articulo" hidden></p>
-                    <div class="opciones-articulo" hidden></div>
-                    <div class="compra-articulo">
-                        <p class="precio" aria-live="polite"></p>
-                        <button class="boton-principal" type="button">Añadir</button>
+    </main>
+
+    <footer class="pie-sitio" id="pie-sitio">
+        <div class="pie-suscripcion">
+            <div class="pie-identidad">
+                <a class="marca-pie" href="../index.html">Key Pad</a>
+                <p>Control físico para tu emisora<br>Icom IC-7300</p>
+            </div>
+            <section class="pie-boletin" aria-labelledby="titulo-boletin">
+                <h2 id="titulo-boletin">Suscríbete al boletín</h2>
+                <p>Recibe novedades sobre el Key Pad y el proyecto</p>
+                <form id="formNewsletter">
+                    <label for="email">Correo electrónico</label>
+                    <div class="campos-boletin">
+                        <input type="email" id="email" autocomplete="email" placeholder="nombre@correo.com" required>
+                        <button type="submit">Suscribirme</button>
+                    </div>
+                    <p id="mensaje" role="status">Suscripción de demostración</p>
+                </form>
+            </section>
+        </div>
+        <div class="pie-enlaces">
+            <nav class="pie-columna" aria-labelledby="titulo-nav-pie">
+                <h2 id="titulo-nav-pie">Navegación</h2>
+                <div class="menu-pie">
+                    <div>
+                        <a href="../index.html">Inicio</a>
+                        <a href="producto.html">Producto</a>
+                    </div>
+                    <div>
+                        <a href="contacto.html">Contacto</a>
+                        <a href="pedido.html" aria-current="page">Simular pedido</a>
                     </div>
                 </div>
-            </article>
-        </template>
-
-        <template id="opciones-montaje">
-            <fieldset aria-describedby="descripcion-montaje">
-                <legend>Elige la versión</legend>
-                <label class="opcion-version">
-                    <input type="radio" name="montaje" value="montado" checked>
-                    <span>Montado <strong class="precio-version"></strong></span>
-                </label>
-                <label class="opcion-version">
-                    <input type="radio" name="montaje" value="sin-componentes">
-                    <span>Placa sin componentes <strong class="precio-version"></strong></span>
-                </label>
-                <label class="opcion-version">
-                    <input type="radio" name="montaje" value="kit">
-                    <span>Kit para soldar <strong class="precio-version"></strong></span>
-                </label>
-                <p class="descripcion-montaje" id="descripcion-montaje" aria-live="polite"></p>
-            </fieldset>
-        </template>
-
-        <template id="opciones-carcasa">
-            <fieldset>
-                <legend>Color de la carcasa</legend>
-                <div class="opciones-breves">
-                    <label class="opcion-breve">
-                        <input type="radio" class="color-carcasa" value="negro" checked>
-                        <span><i class="muestra-color muestra-negro" aria-hidden="true"></i>Negro</span>
-                    </label>
-                    <label class="opcion-breve">
-                        <input type="radio" class="color-carcasa" value="blanco">
-                        <span><i class="muestra-color muestra-blanco" aria-hidden="true"></i>Blanco</span>
-                    </label>
-                    <label class="opcion-breve">
-                        <input type="radio" class="color-carcasa" value="azul">
-                        <span><i class="muestra-color muestra-azul" aria-hidden="true"></i>Azul</span>
-                    </label>
-                    <label class="opcion-breve">
-                        <input type="radio" class="color-carcasa" value="rojo">
-                        <span><i class="muestra-color muestra-rojo" aria-hidden="true"></i>Rojo</span>
-                    </label>
-                </div>
-            </fieldset>
-        </template>
-
-        <template id="linea-carrito">
-            <li>
-                <div class="resumen-articulo">
-                    <strong class="nombre"></strong>
-                    <p class="variante" hidden></p>
-                </div>
-                <label>Unidades <input type="number" min="1" step="1" value="1" required></label>
-                <span class="subtotal"></span>
-                <button type="button">Quitar</button>
-                <span class="error" hidden>Introduce un número entero positivo.</span>
-            </li>
-        </template>
-    </main>
-    <footer class="pie-sitio" id="pie-sitio"></footer>
+            </nav>
+            <section class="pie-columna">
+                <h2>Ayuda</h2>
+                <a href="../index.html#casos-uso">Casos de uso</a>
+                <a href="../index.html#faq">Preguntas frecuentes</a>
+            </section>
+            <section class="pie-columna">
+                <h2>Ubicación</h2>
+                <strong>ETSIT — UPV</strong>
+                <p>Edificio 4D · Campus de Vera<br>46022 València, España</p>
+                <a href="../index.html#ubicacion">Ver ubicación ↗</a>
+            </section>
+        </div>
+        <p class="pie-creditos">Proyecto académico · Programación Web y Sistemas Inmersivos<br>
+            Universitat Politècnica de València · Curso 2026/2027</p>
+    </footer>
 </body>
 </html>

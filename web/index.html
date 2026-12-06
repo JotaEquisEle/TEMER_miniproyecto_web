@@ -1,292 +1,261 @@
 <!doctype html>
 <html lang="es">
-
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tienda Key Pad</title>
+    <title>Inicio · Key Pad para Icom IC-7300</title>
     <link rel="stylesheet" href="css/estilos.css">
     <link rel="stylesheet" href="css/index.css">
+    <script src="js/boletin.js" defer></script>
     <script src="js/index.js" defer></script>
-    <script src="js/sitio.js" defer></script>
+    <script src="js/ubicacion.js" defer></script>
 </head>
-<body data-pagina="inicio">
+<body>
     <header class="cabecera-sitio" id="cabecera-sitio">
-        <noscript>
-            <div class="limite contenido-cabecera">
-                <nav aria-label="Secciones de la tienda">
-                    <a href="index.html" aria-current="page">Inicio</a>
-                    <a href="secciones/producto.html">Producto</a>
-                    <a href="secciones/contacto.html">Contacto</a>
-                    <a href="secciones/pedido.html">Simular pedido</a>
-                </nav>
-            </div>
-        </noscript>
+        <a class="marca" href="index.html">Key Pad</a>
+        <nav class="menu-sitio" aria-label="Navegación principal">
+            <a href="index.html" aria-current="page">Inicio</a>
+            <a href="secciones/producto.html">Producto</a>
+            <a href="secciones/contacto.html">Contacto</a>
+            <a href="secciones/pedido.html">Simular pedido</a>
+        </nav>
     </header>
 
     <main>
-        <!-- Presentación del accesorio. -->
-        <section id="presentacion">
-            <div class="texto-presentacion">
-                <h1>Tu emisora, al alcance de la mano.</h1>
-
-                <p>
-                    El Key Pad te da acceso a las memorias, la frecuencia y la
-                    transmisión mediante siete pulsadores físicos. Conéctalo
-                    entre la emisora y el micrófono.
-                </p>
-
-                <div class="grupo-botones">
-                    <a class="boton boton-principal"
-                       href="secciones/producto.html">
-                        Ver el producto
-                    </a>
-
-                    <a class="boton"
-                       href="secciones/pedido.html">
-                        Simular pedido
-                    </a>
-                </div>
+        <section id="presentacion" aria-labelledby="titular-inicio">
+            <div class="titular-portada">
+                <p class="etiqueta-inicio">Key Pad para Icom IC-7300</p>
+                <h1 id="titular-inicio">Tu emisora,<br>a un toque</h1>
             </div>
-
-            <figure class="montaje-keypad" id="montaje-keypad">
-                <!-- Cada pieza comparte el mismo tamaño, perspectiva y origen. -->
-                <div class="vista-keypad" id="vista-keypad" role="img"
-                     aria-label="Key Pad montado: carcasa superior, placa electrónica y base"
-                     aria-describedby="descripcion-montaje">
-                    <div class="capa capa-base" aria-hidden="true">
-                        <img class="pieza" src="img/index/keypad-base.svg"
-                             width="800" height="520" alt="" draggable="false">
-                        <span class="nombre-capa">Base</span>
-                    </div>
-                    <div class="capa capa-placa" aria-hidden="true">
-                        <img class="pieza" src="img/index/keypad-pcb.svg"
-                             width="800" height="520" alt="" draggable="false">
-                        <span class="nombre-capa">PCB</span>
-                    </div>
-                    <div class="capa capa-tapa" aria-hidden="true">
-                        <img class="pieza" src="img/index/keypad-tapa.svg"
-                             width="800" height="520" alt="" draggable="false">
-                        <span class="nombre-capa">Tapa</span>
-                    </div>
-                </div>
-
-                <p id="ayuda-montaje" hidden>
-                    Pasa el ratón por el Key Pad o pulsa el botón para ver sus piezas.
-                </p>
-                <button id="alternar-montaje" type="button" aria-expanded="false"
-                        aria-controls="vista-keypad informacion-piezas" hidden>Ver las piezas</button>
-                <div id="informacion-piezas" hidden>
-                    <p><strong>Tapa:</strong> protege el circuito y permite
-                        acceder a los siete pulsadores.</p>
-                    <p><strong>PCB:</strong> contiene el circuito electrónico
-                        encargado de seleccionar las funciones.</p>
-                    <p><strong>Base:</strong> proporciona soporte y protección
-                        al conjunto.</p>
-                </div>
-                <figcaption id="descripcion-montaje">
-                    Ilustración del montaje: carcasa superior,
-                    placa electrónica (PCB) y base.
-                </figcaption>
-            </figure>
+            <img class="modelo-portada" src="img/producto/keypad-montado.png" alt="Key Pad montado con carcasa azul y siete pulsadores">
+            <p class="nota-portada nota-funciones">El Key Pad te da acceso a las memorias, la frecuencia y la transmisión mediante siete pulsadores físicos.</p>
+            <p class="nota-portada nota-conexion">Conéctalo entre la emisora y el micrófono. Funciona sin requerir alimentación externa.</p>
+            <div class="acciones-portada">
+                <a class="boton" href="secciones/pedido.html">Ir a la tienda</a>
+                <a class="boton" href="secciones/producto.html">Ver el producto</a>
+            </div>
         </section>
 
-        <!-- Principales ventajas del Key Pad. -->
+        <section id="despiece" aria-labelledby="titular-despiece">
+            <div class="cabecera-despiece">
+                <p class="etiqueta-inicio">Vista explosionada</p>
+                <h2 id="titular-despiece">Tres piezas, un solo control</h2>
+            </div>
+            <div class="diagrama-despiece">
+                <div class="capas-despiece" role="img" aria-label="Despiece del Key Pad con la tapa arriba, la placa en el centro y la base abajo">
+                    <img class="capa-base" src="img/index/base-cad.webp" alt="" width="800" height="520">
+                    <img class="capa-placa" src="img/index/placa-cad.webp" alt="" width="800" height="520">
+                    <img class="capa-tapa" src="img/index/tapa-cad.webp" alt="" width="800" height="520">
+                </div>
+                <div id="informacion-piezas">
+                    <div class="rotulo-pieza rotulo-tapa">
+                        <h3>Tapa superior</h3>
+                        <p>Protege el circuito y permite acceder a los siete pulsadores.</p>
+                    </div>
+                    <div class="rotulo-pieza rotulo-placa">
+                        <h3>Placa electrónica (PCB)</h3>
+                        <p>Contiene el circuito electrónico encargado de seleccionar las funciones.</p>
+                    </div>
+                    <div class="rotulo-pieza rotulo-base">
+                        <h3>Base</h3>
+                        <p>Proporciona soporte y protección al conjunto.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section id="ventajas">
             <h2>¿Por qué elegir nuestro Key Pad?</h2>
-
             <div class="lista-ventajas">
-                <article class="panel tarjeta-ventaja">
-                    <h3>Acceso rápido</h3>
-                    <p>
-                        Accede directamente a las funciones de tu emisora
-                        sin navegar por los menús de la pantalla.
-                    </p>
-                </article>
-
-                <article class="panel tarjeta-ventaja">
-                    <h3>Control físico</h3>
-                    <p>
-                        Siete pulsadores físicos para controlar las memorias,
-                        la frecuencia y la transmisión.
-                    </p>
-                </article>
-
-                <article class="panel tarjeta-ventaja">
-                    <h3>Conexión sencilla</h3>
-                    <p>
-                        Se conecta entre la emisora y el micrófono
-                        sin necesidad de alimentación externa.
-                    </p>
-                </article>
-
-                <article class="panel tarjeta-ventaja">
-                    <h3>Diseño inclusivo</h3>
-                    <p>
-                        Diseñado para facilitar el acceso a las funciones
-                        de la emisora mediante mandos físicos.
-                    </p>
-                </article>
-            </div>
-        </section>
-
-        <!-- Casos de uso interactivos del Key Pad. -->
-        <section id="ejemplo-uso">
-            <h2>Descubre cómo utilizar el Key Pad</h2>
-
-            <div class="grupo-botones">
-                <button type="button" class="boton-caso"
-                        data-caso="0" aria-pressed="true">
-                    Concursos
-                </button>
-
-                <button type="button" class="boton-caso"
-                        data-caso="1" aria-pressed="false">
-                    Uso cotidiano
-                </button>
-
-                <button type="button" class="boton-caso"
-                        data-caso="2" aria-pressed="false">
-                    Accesibilidad
-                </button>
-            </div>
-
-            <article class="panel" id="contenido-caso" aria-live="polite">
-                <h3 id="titulo-caso">Concursos de radioafición</h3>
-
-                <p id="descripcion-caso">
-                    Durante un concurso, cada segundo cuenta.
-                    El Key Pad permite activar las memorias de voz,
-                    CW o RTTY sin abandonar la visualización
-                    del espectro de la emisora.
-                </p>
-
-                <p>
-                    <strong>Ventaja principal:</strong>
-                    <span id="ventaja-caso">
-                        Agilidad durante los contactos.
+                <button type="button" class="tarjeta-ventaja" aria-expanded="false" aria-controls="imagen-ventaja-1">
+                    <strong>Acceso rápido</strong>
+                    <span>Accede directamente a las funciones de tu emisora sin navegar por los menús de la pantalla.</span>
+                    <span class="foto-ventaja">
+                        <img id="imagen-ventaja-1" src="img/pedido/acabados/keypad-azul.webp" alt="Vista frontal del Key Pad azul" loading="lazy" hidden>
                     </span>
-                </p>
-            </article>
+                </button>
+                <button type="button" class="tarjeta-ventaja" aria-expanded="false" aria-controls="imagen-ventaja-2">
+                    <strong>Control físico</strong>
+                    <span>Siete pulsadores físicos para controlar las memorias, la frecuencia y la transmisión.</span>
+                    <span class="foto-ventaja">
+                        <img id="imagen-ventaja-2" src="img/index/placa-cad.webp" alt="Pulsadores de la placa electrónica" loading="lazy" hidden>
+                    </span>
+                </button>
+                <button type="button" class="tarjeta-ventaja" aria-expanded="false" aria-controls="imagen-ventaja-3">
+                    <strong>Conexión sencilla</strong>
+                    <span>Se conecta entre la emisora y el micrófono sin necesidad de alimentación externa.</span>
+                    <span class="foto-ventaja">
+                        <img id="imagen-ventaja-3" src="img/index/keypad-puertos-modulares.webp" alt="Conectores del Key Pad" loading="lazy" hidden>
+                    </span>
+                </button>
+                <button type="button" class="tarjeta-ventaja" aria-expanded="false" aria-controls="imagen-ventaja-4">
+                    <strong>Diseño inclusivo</strong>
+                    <span>Diseñado para facilitar el acceso a las funciones de la emisora mediante mandos físicos.</span>
+                    <span class="foto-ventaja">
+                        <img id="imagen-ventaja-4" src="img/index/keypad-superior.webp" alt="Distribución de los siete pulsadores" loading="lazy" hidden>
+                    </span>
+                </button>
+            </div>
         </section>
 
-        <!-- Contribución a los Objetivos de Desarrollo Sostenible. -->
+        <section id="casos-uso" aria-labelledby="titulo-casos">
+            <div class="foto-caso">
+                <img id="foto-caso" src="img/pedido/acabados/keypad-azul.webp" alt="Key Pad azul preparado para su uso">
+            </div>
+            <div class="lista-casos">
+                <h2 id="titulo-casos">Descubre cómo utilizar el Key Pad</h2>
+                <div class="caso">
+                    <h3><button class="boton-caso" type="button" aria-controls="caso-concursos" aria-expanded="true" data-imagen="img/pedido/acabados/keypad-azul.webp" data-descripcion="Key Pad azul preparado para su uso">Concursos de radioafición</button></h3>
+                    <div id="caso-concursos" class="texto-caso">
+                        <p>Cada segundo cuenta. El Key Pad permite activar las memorias de voz, CW o RTTY sin abandonar la visualización del espectro de la emisora.</p>
+                        <strong>Agilidad durante los contactos</strong>
+                    </div>
+                </div>
+                <div class="caso">
+                    <h3><button class="boton-caso" type="button" aria-controls="caso-cotidiano" aria-expanded="false" data-imagen="img/index/keypad-puertos-modulares.webp" data-descripcion="Key Pad visto desde sus conectores">Uso cotidiano</button></h3>
+                    <div id="caso-cotidiano" class="texto-caso" hidden>
+                        <p>Controla la frecuencia, activa la transmisión y accede a las memorias del IC-7300 mediante pulsadores físicos.</p>
+                        <strong>Mayor comodidad de operación</strong>
+                    </div>
+                </div>
+                <div class="caso">
+                    <h3><button class="boton-caso" type="button" aria-controls="caso-accesibilidad" aria-expanded="false" data-imagen="img/index/keypad-superior.webp" data-descripcion="Pulsadores físicos del Key Pad vistos desde arriba">Accesibilidad</button></h3>
+                    <div id="caso-accesibilidad" class="texto-caso" hidden>
+                        <p>Los pulsadores físicos buscan facilitar el acceso a determinadas funciones sin depender exclusivamente de la pantalla táctil.</p>
+                        <strong>Menor dependencia de la interfaz táctil</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section id="ods">
             <h2>Nuestro compromiso con la Agenda 2030</h2>
-
-            <p class="introduccion-seccion">
-                Innovación tecnológica al servicio de una
-                radioafición más accesible.
-            </p>
-
-            <div class="lista-ods">
-                <!-- ODS 9 -->
-                <article class="panel tarjeta-ods">
-                    <img src="img/index/ods_9.png"
-                            alt="ODS 9: Industria, innovación e infraestructura">
-
-                    <h3>Innovación tecnológica</h3>
-
-                    <p>
-                        El desarrollo del Key Pad representa una solución
-                        tecnológica orientada a mejorar la interacción
-                        entre los radioaficionados y sus equipos de
-                        radiocomunicaciones.
-                    </p>
-
-                    <ul>
-                        <li>Diseño y desarrollo electrónico.</li>
-                        <li>Innovación tecnológica.</li>
-                        <li>Mejora de los sistemas de radiocomunicación.</li>
-                    </ul>
-
-                    <a class="boton"
-                        href="https://www.un.org/sustainabledevelopment/es/infrastructure/"
-                        target="_blank"
-                        rel="noopener">
-                        Más información
-                    </a>
+            <div class="objetivos">
+                <article class="objetivo">
+                    <h3><button class="boton-objetivo" type="button" aria-controls="detalle-ods-9" aria-expanded="false"><img src="img/index/ods_9.png" alt="ODS 9"><strong>Innovación tecnológica</strong></button></h3>
+                    <div class="contenido-objetivo" id="detalle-ods-9" hidden>
+                        <p>El diseño electrónico del Key Pad mejora la interacción entre los radioaficionados y sus equipos de radiocomunicación.</p>
+                        <ul>
+                            <li>Diseño y desarrollo electrónico.</li>
+                            <li>Innovación tecnológica.</li>
+                            <li>Mejora de los sistemas de radiocomunicación.</li>
+                        </ul>
+                        <a href="https://www.un.org/sustainabledevelopment/es/infrastructure/">Más sobre el ODS 9</a>
+                    </div>
                 </article>
-
-                <!-- ODS 10 -->
-                <article class="panel tarjeta-ods">
-                    <img src="img/index/ods_10.png"
-                            alt="ODS 10: Reducción de las desigualdades">
-
-                    <h3>Tecnología inclusiva</h3>
-
-                    <p>
-                        El Key Pad busca reducir las barreras de acceso
-                        a determinadas funciones de las emisoras,
-                        especialmente para personas con discapacidad
-                        visual, mediante el uso de pulsadores físicos.
-                    </p>
-
-                    <ul>
-                        <li>Mejora de la accesibilidad.</li>
-                        <li>Mayor autonomía de uso.</li>
-                        <li>Inclusión en la radioafición.</li>
-                    </ul>
-
-                    <a class="boton"
-                        href="https://www.un.org/sustainabledevelopment/es/inequality/"
-                        target="_blank"
-                        rel="noopener">
-                        Más información
-                    </a>
+                <article class="objetivo">
+                    <h3><button class="boton-objetivo" type="button" aria-controls="detalle-ods-10" aria-expanded="false"><img src="img/index/ods_10.png" alt="ODS 10"><strong>Tecnología inclusiva</strong></button></h3>
+                    <div class="contenido-objetivo" id="detalle-ods-10" hidden>
+                        <p>Los pulsadores físicos buscan reducir las barreras de acceso a la emisora, especialmente para personas con discapacidad visual.</p>
+                        <ul>
+                            <li>Mejora de la accesibilidad.</li>
+                            <li>Mayor autonomía de uso.</li>
+                            <li>Inclusión en la radioafición.</li>
+                        </ul>
+                        <a href="https://www.un.org/sustainabledevelopment/es/inequality/">Más sobre el ODS 10</a>
+                    </div>
                 </article>
             </div>
         </section>
 
-        <!-- Preguntas frecuentes sobre el Key Pad. -->
+        <section id="ubicacion">
+            <div class="datos-ubicacion">
+                <h2>¿Dónde encontrarnos?</h2>
+                <p><strong>Escuela Técnica Superior de Ingeniería de Telecomunicación (ETSIT) — UPV</strong></p>
+                <p>Edificio 4D · Campus de Vera<br>46022 València, España</p>
+                <p class="aclaracion-ubicacion">Ubicación ficticia para el proyecto académico</p>
+                <div class="distancia">
+                    <h3>¿A qué distancia estás de nosotros?</h3>
+                    <p>Permite el acceso a tu ubicación para calcular la distancia en línea recta hasta nuestra tienda.</p>
+                    <button id="boton-distancia" type="button">Calcular mi distancia</button>
+                    <p id="mensaje-distancia" role="status"></p>
+                </div>
+            </div>
+            <div class="mapa-tienda">
+                <a class="enlace-mapa" href="https://www.openstreetmap.org/way/23389286" aria-label="Ver el edificio 4D en OpenStreetMap">
+                    <img src="img/index/campus-4d.svg" width="944" height="653" alt="Plano del campus de Vera con el edificio 4D en azul oscuro, junto al 4P, al 4G y a la avenida dels Tarongers" loading="lazy">
+                </a>
+                <a class="credito-mapa" href="https://www.openstreetmap.org/copyright">© Colaboradores de OpenStreetMap</a>
+            </div>
+        </section>
+
         <section id="faq">
             <h2>Preguntas frecuentes</h2>
-
-            <div id="lista-faq"></div>
-        </section>
-
-        <!-- Ubicación y distancia hasta la tienda. -->
-        <section id="ubicacion">
-            <h2>¿Dónde encontrarnos?</h2>
-
-            <p class="introduccion-seccion">
-                Escuela Técnica Superior de Ingeniería de
-                Telecomunicación (ETSIT) — UPV.
-            </p>
-
-            <div class="mapa-tienda">
-                <iframe
-                    src="https://www.openstreetmap.org/export/embed.html?bbox=-0.34457%2C39.47811%2C-0.34057%2C39.48111&amp;layer=mapnik&amp;marker=39.47961%2C-0.34257"
-                    title="Mapa de ubicación de la tienda Key Pad"
-                    loading="lazy">
-                </iframe>
-            </div>
-
-            <p class="direccion-tienda">
-                Edificio 4D, Campus de Vera,
-                Universitat Politècnica de València,
-                46022 Valencia, España. Ubicación ficticia para el proyecto académico.
-            </p>
-
-            <div class="panel">
-                <h3>¿A qué distancia estás de nosotros?</h3>
-
-                <p>
-                    Permite el acceso a tu ubicación para calcular
-                    la distancia en línea recta hasta nuestra tienda.
-                </p>
-
-                <button class="boton-principal" type="button" id="boton-distancia">
-                    Calcular mi distancia
-                </button>
-
-                <div id="resultado-distancia" role="status" aria-live="polite">
-                    <p id="mensaje-distancia"></p>
-                </div>
+            <div id="lista-faq">
+                <article class="elemento-faq">
+                    <button class="pregunta-faq" type="button" aria-expanded="false" aria-controls="respuesta-faq-0">¿Con qué emisoras es compatible el Key Pad?</button>
+                    <p class="respuesta-faq" id="respuesta-faq-0" hidden>El Key Pad está diseñado para el Icom IC-7300. La compatibilidad con otros modelos requiere una validación adicional.</p>
+                </article>
+                <article class="elemento-faq">
+                    <button class="pregunta-faq" type="button" aria-expanded="false" aria-controls="respuesta-faq-1">¿Necesita alimentación externa?</button>
+                    <p class="respuesta-faq" id="respuesta-faq-1" hidden>No. El dispositivo está diseñado para funcionar mediante la conexión con la emisora.</p>
+                </article>
+                <article class="elemento-faq">
+                    <button class="pregunta-faq" type="button" aria-expanded="false" aria-controls="respuesta-faq-2">¿Es necesario modificar la emisora?</button>
+                    <p class="respuesta-faq" id="respuesta-faq-2" hidden>No. El Key Pad se conecta entre la emisora y el micrófono sin modificar internamente el equipo.</p>
+                </article>
+                <article class="elemento-faq">
+                    <button class="pregunta-faq" type="button" aria-expanded="false" aria-controls="respuesta-faq-3">¿Puedo seguir utilizando mi micrófono?</button>
+                    <p class="respuesta-faq" id="respuesta-faq-3" hidden>Sí. El dispositivo permite mantener conectado el micrófono de la emisora.</p>
+                </article>
+                <article class="elemento-faq">
+                    <button class="pregunta-faq" type="button" aria-expanded="false" aria-controls="respuesta-faq-4">¿Necesito instalar algún programa?</button>
+                    <p class="respuesta-faq" id="respuesta-faq-4" hidden>No. El dispositivo está diseñado para funcionar sin necesidad de un ordenador ni de software adicional.</p>
+                </article>
+                <article class="elemento-faq">
+                    <button class="pregunta-faq" type="button" aria-expanded="false" aria-controls="respuesta-faq-5">¿Está diseñado para personas con discapacidad visual?</button>
+                    <p class="respuesta-faq" id="respuesta-faq-5" hidden>Uno de sus objetivos es facilitar el acceso a determinadas funciones mediante pulsadores físicos. Su utilidad deberá validarse con usuarios.</p>
+                </article>
             </div>
         </section>
     </main>
-
-    <footer class="pie-sitio" id="pie-sitio"></footer>
+    <footer class="pie-sitio" id="pie-sitio">
+        <div class="pie-suscripcion">
+            <div class="pie-identidad">
+                <a class="marca-pie" href="index.html">Key Pad</a>
+                <p>Control físico para tu emisora<br>Icom IC-7300</p>
+            </div>
+            <section class="pie-boletin" aria-labelledby="titulo-boletin">
+                <h2 id="titulo-boletin">Suscríbete al boletín</h2>
+                <p>Recibe novedades sobre el Key Pad y el proyecto</p>
+                <form id="formNewsletter">
+                    <label for="email">Correo electrónico</label>
+                    <div class="campos-boletin">
+                        <input type="email" id="email" autocomplete="email" placeholder="nombre@correo.com" required>
+                        <button type="submit">Suscribirme</button>
+                    </div>
+                    <p id="mensaje" role="status">Suscripción de demostración</p>
+                </form>
+            </section>
+        </div>
+        <div class="pie-enlaces">
+            <nav class="pie-columna" aria-labelledby="titulo-nav-pie">
+                <h2 id="titulo-nav-pie">Navegación</h2>
+                <div class="menu-pie">
+                    <div>
+                        <a href="index.html" aria-current="page">Inicio</a>
+                        <a href="secciones/producto.html">Producto</a>
+                    </div>
+                    <div>
+                        <a href="secciones/contacto.html">Contacto</a>
+                        <a href="secciones/pedido.html">Simular pedido</a>
+                    </div>
+                </div>
+            </nav>
+            <section class="pie-columna">
+                <h2>Ayuda</h2>
+                <a href="index.html#casos-uso">Casos de uso</a>
+                <a href="index.html#faq">Preguntas frecuentes</a>
+            </section>
+            <section class="pie-columna">
+                <h2>Ubicación</h2>
+                <strong>ETSIT — UPV</strong>
+                <p>Edificio 4D · Campus de Vera<br>46022 València, España</p>
+                <a href="index.html#ubicacion">Ver ubicación ↗</a>
+            </section>
+        </div>
+        <p class="pie-creditos">Proyecto académico · Programación Web y Sistemas Inmersivos<br>
+            Universitat Politècnica de València · Curso 2026/2027</p>
+    </footer>
 </body>
 </html>

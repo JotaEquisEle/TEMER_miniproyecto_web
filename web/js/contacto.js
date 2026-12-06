@@ -1,39 +1,66 @@
-const emails = [];
-const formulario = document.getElementById("formNewsletter");
-const mensaje = document.getElementById("mensaje");
+const pestanasEquipo = document.querySelectorAll(".pestanas-equipo button");
+const teclasOsciloscopio = document.querySelectorAll(".boton-osciloscopio");
+const visorEquipo = document.getElementById("visor-equipo");
+const fotoEquipo = document.getElementById("foto-equipo");
+const numeroEquipo = document.getElementById("numero-equipo");
+const nombreEquipo = document.getElementById("nombre-equipo");
 
-formulario.addEventListener("submit", function (evento) {
+function seleccionarCanal(numero) {
+    const seleccion = document.getElementById("canal-" + numero);
+
+    for (const pestana of pestanasEquipo) {
+        const activa = pestana === seleccion;
+        pestana.setAttribute("aria-selected", String(activa));
+        pestana.tabIndex = activa ? 0 : -1;
+    }
+
+    for (const tecla of teclasOsciloscopio) {
+        tecla.setAttribute("aria-pressed", String(tecla.dataset.canal === numero));
+    }
+
+    visorEquipo.setAttribute("aria-labelledby", seleccion.id);
+    numeroEquipo.textContent = "Canal 0" + numero;
+    nombreEquipo.textContent = seleccion.textContent;
+    fotoEquipo.src = "../img/contacto/" + seleccion.dataset.foto;
+}
+
+function pulsarCanal(evento) {
+    seleccionarCanal(evento.currentTarget.dataset.canal);
+}
+
+// Las flechas recorren las pestañas. Tab lleva a los botones del instrumento.
+function recorrerCanales(evento) {
+    let indice = Number(evento.currentTarget.dataset.canal) - 1;
+    const ultima = pestanasEquipo.length - 1;
+
+    switch (evento.key) {
+        case "ArrowRight":
+            indice = indice === ultima ? 0 : indice + 1;
+            break;
+        case "ArrowLeft":
+            indice = indice === 0 ? ultima : indice - 1;
+            break;
+        case "Home":
+            indice = 0;
+            break;
+        case "End":
+            indice = ultima;
+            break;
+        default:
+            return;
+    }
+
     evento.preventDefault();
-    const email = document.getElementById("email").value;
+    const siguiente = pestanasEquipo[indice];
+    seleccionarCanal(siguiente.dataset.canal);
+    siguiente.focus();
+}
 
-    if (emails.includes(email)) {
-        mensaje.textContent = "Este correo ya está suscrito.";
-        return;
-    }
+for (const pestana of pestanasEquipo) {
+    pestana.addEventListener("click", pulsarCanal);
+    pestana.addEventListener("keydown", recorrerCanales);
+}
 
-    emails.push(email);
-    mensaje.textContent = "Te has suscrito al boletín.";
-});
-
-const pantalla = document.getElementById("pantallaOsciloscopio");
-const canalActivo = document.getElementById("canal-activo");
-const botones = document.querySelectorAll(".btn-interactivo");
-const pantallaAlternativa = "../img/contacto/pantalla-base.jpg";
-
-pantalla.addEventListener("error", function () {
-    // Muestra la pantalla disponible si falta una foto del equipo.
-    if (pantalla.getAttribute("src") !== pantallaAlternativa) {
-        pantalla.src = pantallaAlternativa;
-    }
-});
-
-botones.forEach(function (boton) {
-    boton.addEventListener("click", function () {
-        botones.forEach(function (otroBoton) {
-            otroBoton.setAttribute("aria-pressed", String(otroBoton === boton));
-        });
-
-        canalActivo.textContent = boton.dataset.nombre;
-        pantalla.src = boton.dataset.imagen;
-    });
-});
+for (const tecla of teclasOsciloscopio) {
+    tecla.addEventListener("click", pulsarCanal);
+}

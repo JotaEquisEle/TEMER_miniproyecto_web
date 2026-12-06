@@ -1,291 +1,490 @@
-/* Presentación de Inicio. */
-#presentacion {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
+/* Las bandas de Inicio comparten los bordes y márgenes de la cabecera. */
+main > section {
+    border-bottom: 1px solid #cdcdcd;
 }
 
-.texto-presentacion {
-    flex: 1;
+main > section:last-child {
+    border-bottom: 0;
 }
 
-.texto-presentacion h1 {
-    max-width: 11em;
-    font-size: 3rem;
-}
-
-.texto-presentacion > p {
-    max-width: 28rem;
-    color: var(--texto-secundario);
-}
-
-.texto-presentacion .grupo-botones {
-    margin-top: 1.5rem;
-}
-
-main section + section {
-    margin-top: 2.75rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--borde);
-}
-
-.introduccion-seccion {
-    margin-bottom: 1.25rem;
-    color: var(--texto-secundario);
-}
-
-/* Las piezas conservan la misma perspectiva y el mismo origen. */
-.montaje-keypad {
-    flex: 1.15;
-    min-width: 0;
+main h1, main h2, main h3 {
     margin: 0;
-    padding: 1rem;
-    border: 1px solid var(--borde);
-    border-radius: var(--radio);
-    background: var(--superficie);
-    text-align: center;
 }
 
-.vista-keypad {
+main h2 {
+    font-size: 44px;
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+}
+
+.etiqueta-inicio, .rotulo-pieza h3 {
+    margin: 0 0 0.9rem;
+    font-family: "IBM Plex Mono", "Courier New", monospace;
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* Portada y anotaciones sobre la vista montada. */
+#presentacion {
     position: relative;
-    width: 100%;
-    aspect-ratio: 10 / 9;
-    overflow: hidden;
-    border-radius: 0.5rem;
-    background: var(--fondo-suave);
+    min-height: 36rem;
+    aspect-ratio: 100 / 60.5;
 }
 
-.capa {
+.titular-portada {
     position: absolute;
-    top: 19%;
-    left: 11%;
-    width: 74%;
+    top: 8%;
+    left: 3.3333%;
+    z-index: 1;
+}
+
+.titular-portada h1 {
+    font-size: 64px;
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+}
+
+.capas-despiece {
+    position: absolute;
     aspect-ratio: 800 / 520;
-    pointer-events: none;
-    transition: transform 0.8s ease-in-out;
 }
 
-.pieza {
-    display: block;
-    width: 100%;
-}
-
-.capa-base { z-index: 1; }
-.capa-placa { z-index: 2; }
-.capa-tapa { z-index: 3; }
-
-.nombre-capa {
+.modelo-portada {
     position: absolute;
-    top: 48%;
-    left: 93%;
-    width: 22%;
-    color: var(--texto-secundario);
-    font-size: 0.875rem;
-    font-weight: bold;
-    text-align: left;
-    opacity: 0;
-    transition: opacity 300ms ease-in-out;
+    display: block;
+    width: 44%;
+    left: 28%;
+    top: 26%;
 }
 
-.montaje-keypad.abierto .capa-tapa {
-    transform: translateY(-52%);
+.capas-despiece img {
+    display: block;
+    position: absolute;
+    width: 100%;
+    height: 100%;
 }
 
-.montaje-keypad.abierto .capa-base {
-    transform: translateY(52%);
+.nota-portada, .rotulo-pieza {
+    position: absolute;
+    padding: 17px;
+    border: 1px solid #cdcdcd;
+    background: #f2f2f2;
 }
 
-.montaje-keypad.abierto .nombre-capa {
-    opacity: 1;
+.nota-portada {
+    width: 29%;
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.5;
 }
 
-#ayuda-montaje {
-    margin: 0.75rem 0 0.5rem;
-    color: var(--texto-secundario);
-    font-size: 0.9rem;
+.nota-funciones {
+    right: 10%;
+    top: 19.5%;
 }
 
-#informacion-piezas {
-    margin: 0.75rem 0 0;
-    padding: 0.75rem 1rem;
-    border-radius: 0.4rem;
-    background: var(--fondo-suave);
-    text-align: left;
-    font-size: 0.9rem;
+.nota-conexion {
+    left: 10%;
+    bottom: 15.5%;
 }
 
-#informacion-piezas p {
-    margin-bottom: 0.4rem;
-}
-
-#informacion-piezas p:last-child {
-    margin-bottom: 0;
-}
-
-/* Ventajas y Objetivos de Desarrollo Sostenible. */
-.lista-ventajas, .lista-ods {
+.acciones-portada {
+    position: absolute;
+    right: 3.3333%;
+    bottom: 9.5%;
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--espacio);
-    margin-top: 1.25rem;
+    gap: 14px;
+}
+
+.acciones-portada .boton {
+    min-width: 170px;
+}
+
+.acciones-portada .boton + .boton {
+    border-color: #cdcdcd;
+}
+
+/* Las piezas comparten origen, escala y perspectiva. */
+.cabecera-despiece {
+    padding: 64px 3.3333% 0;
+}
+
+.cabecera-despiece h2 {
+    font-size: 49px;
+}
+
+.diagrama-despiece {
+    position: relative;
+    aspect-ratio: 100 / 64;
+}
+
+.capas-despiece {
+    left: 27%;
+    top: 50%;
+    width: 46%;
+    transform: translateY(-50%);
+}
+
+.capa-tapa {
+    transform: translateY(-57%);
+}
+
+.capa-base {
+    transform: translateY(57%);
+}
+
+.rotulo-pieza {
+    width: 23%;
+    transform: translateY(-50%);
+}
+
+.rotulo-pieza h3 {
+    margin-bottom: 0.65rem;
+    font-size: 14px;
+}
+
+.rotulo-pieza p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.rotulo-tapa, .rotulo-base {
+    right: 1.7%;
+}
+
+.rotulo-tapa {
+    top: 23%;
+}
+
+.rotulo-placa {
+    top: 50%;
+    left: 1.7%;
+}
+
+.rotulo-base {
+    /* La esquina derecha de la base queda a esta distancia del centro del despiece. */
+    top: 83.83%;
+}
+
+.rotulo-pieza::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 30.4%;
+    border-top: 1px solid #cdcdcd;
+}
+
+.rotulo-tapa::before, .rotulo-base::before {
+    right: 100%;
+}
+
+.rotulo-base::before {
+    width: 35%;
+}
+
+.rotulo-placa::before {
+    left: 100%;
+}
+
+/* Cuatro ventajas, cada una con su fotografía. */
+#ventajas > h2, #faq > h2 {
+    padding: 51px 3.3333% 38px;
+}
+
+.lista-ventajas {
+    display: flex;
+    border-top: 1px solid #cdcdcd;
 }
 
 .tarjeta-ventaja {
-    flex: 1 1 13rem;
-}
-
-.tarjeta-ventaja h3, .tarjeta-ods h3 {
-    margin-bottom: 0.5rem;
-}
-
-.tarjeta-ventaja p, .tarjeta-ods p, .tarjeta-ods ul {
-    margin-bottom: 0;
-    color: var(--texto-secundario);
-}
-
-.tarjeta-ods {
-    flex: 1 1 23rem;
     display: flex;
+    flex: 1 1 25%;
     flex-direction: column;
-    align-items: flex-start;
-}
-
-.tarjeta-ods img {
-    width: 5rem;
-    margin-bottom: 1rem;
-    border-radius: 0.4rem;
-}
-
-.tarjeta-ods ul {
-    padding-left: 1.2rem;
-    margin-bottom: 1rem;
-}
-
-.tarjeta-ods .boton {
-    margin-top: auto;
-}
-
-/* Casos de uso y preguntas frecuentes. */
-#contenido-caso {
-    margin-top: var(--espacio);
-}
-
-#lista-faq {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-}
-
-.elemento-faq {
-    overflow: hidden;
-    border: 1px solid var(--borde);
-    border-radius: var(--radio);
-    background: var(--superficie);
-}
-
-.pregunta-faq {
-    display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 1rem;
-    width: 100%;
-    padding: 0.85rem 1.15rem;
+    justify-content: center;
+    gap: 0.75rem;
+    min-width: 0;
+    min-height: 237px;
+    padding: 26px;
     border: 0;
-    border-radius: 0;
-    color: var(--texto);
-    text-align: left;
+    border-right: 1px solid #cdcdcd;
+    background: transparent;
+    font: inherit;
+    text-align: center;
+    text-transform: none;
 }
 
-.pregunta-faq[aria-expanded="true"] {
-    background: var(--fondo-suave);
+.tarjeta-ventaja:last-child {
+    border-right: 0;
 }
 
-.pregunta-faq::after {
-    content: "+";
-    color: var(--acento);
-    font-size: 1.3rem;
+.tarjeta-ventaja strong, .boton-caso, .objetivo strong, .distancia h3 {
+    font-size: 22px;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
 }
 
-.pregunta-faq[aria-expanded="true"]::after {
-    content: "−";
+.tarjeta-ventaja span, .texto-caso, .contenido-objetivo, .datos-ubicacion p {
+    font-size: 17px;
+    line-height: 1.48;
 }
 
-.pregunta-faq:focus {
+/* La foto tiene su sitio reservado incluso antes de pasar el puntero. */
+.foto-ventaja {
+    display: block;
+    width: 100%;
+    height: 102px;
+    min-height: 4.5rem;
+}
+
+.foto-ventaja img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.tarjeta-ventaja[aria-expanded="true"] {
+    background: #e8e8e8;
+    color: #101010;
+}
+
+.tarjeta-ventaja:focus-visible, .boton-caso:focus-visible, .pregunta-faq:focus-visible, .boton-objetivo:focus-visible {
     outline-offset: -3px;
 }
 
-.respuesta-faq {
-    padding: 0.85rem 1.15rem;
-    margin: 0;
+/* La foto cambia con el caso abierto. */
+#casos-uso, #ods, #ubicacion {
+    display: flex;
 }
 
-/* Ubicación y distancia a la tienda. */
-.mapa-tienda {
-    overflow: hidden;
-    border: 1px solid var(--borde);
-    border-radius: var(--radio);
+.foto-caso {
+    position: relative;
+    width: 42.6%;
+    aspect-ratio: 1;
+    border-right: 1px solid #cdcdcd;
+    background: #e8e9e9;
 }
 
-.mapa-tienda iframe {
+.foto-caso img {
+    position: absolute;
     display: block;
     width: 100%;
-    height: 350px;
+    height: 100%;
+    object-fit: cover;
+}
+
+.lista-casos {
+    width: 57.4%;
+    padding: 54px 32px 23px 58px;
+}
+
+.lista-casos h2 {
+    max-width: 12.5em;
+    margin-bottom: 40px;
+}
+
+.caso {
+    border-top: 1px solid #cdcdcd;
+}
+
+.boton-caso, .pregunta-faq {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
     border: 0;
+    background: transparent;
+    color: #101010;
+    font-family: inherit;
+    font-weight: 600;
+    text-align: left;
 }
 
-.direccion-tienda {
-    margin-top: 0.65rem;
-    color: var(--texto-secundario);
-    font-size: 0.9rem;
+.boton-caso {
+    padding: 21px 0;
 }
 
-#boton-distancia:disabled {
-    cursor: wait;
+.boton-caso::after, .pregunta-faq::after {
+    content: "+";
+    flex-shrink: 0;
+    font: 1.15rem "IBM Plex Mono", "Courier New", monospace;
 }
 
-#mensaje-distancia {
-    margin: 0.65rem 0 0;
-    color: var(--acento);
-    font-weight: bold;
+.boton-caso[aria-expanded="true"]::after, .pregunta-faq[aria-expanded="true"]::after {
+    content: "−";
 }
 
-#mensaje-distancia:empty {
+.texto-caso {
+    padding: 0 19px 26px 0;
+}
+
+.texto-caso p {
+    margin: 0 0 14px;
+}
+
+/* Objetivos de Desarrollo Sostenible. */
+#ods {
+    position: relative;
+}
+
+#ods > h2 {
+    display: flex;
+    align-items: center;
+    width: 50%;
+    padding: 40px 3.3333%;
+    border-right: 1px solid #cdcdcd;
+}
+
+.objetivos {
+    width: 50%;
+}
+
+.objetivo + .objetivo {
+    border-top: 1px solid #cdcdcd;
+}
+
+.boton-objetivo {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    width: 100%;
+    padding: 26px 42px;
+    border: 0;
+    background: transparent;
+    color: #101010;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.boton-objetivo:hover, .boton-objetivo[aria-expanded="true"] {
+    background: #e9e9e9;
+}
+
+.objetivo img {
+    width: 67px;
+    height: 67px;
+}
+
+.contenido-objetivo {
+    /* Los dos objetivos comparten el espacio del título de la sección. */
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 50%;
+    overflow-y: auto;
+    padding: 15px 3.3333%;
+    border-right: 1px solid #cdcdcd;
+    background: #f2f2f2;
+}
+
+.contenido-objetivo p {
+    margin: 0.7rem 0;
+}
+
+.contenido-objetivo ul {
+    margin: 0 0 0.75rem;
+    padding-left: 1.15rem;
+}
+
+/* Plano local y distancia. */
+.datos-ubicacion {
+    width: 34.3%;
+    padding: 55px 42px 36px;
+}
+
+.datos-ubicacion h2, .distancia h3 {
+    margin-bottom: 19px;
+}
+
+.datos-ubicacion p {
+    margin: 0 0 13px;
+}
+
+.datos-ubicacion .aclaracion-ubicacion {
+    font-size: 13px;
+}
+
+.distancia {
+    margin-top: 19px;
+    padding-top: 20px;
+    border-top: 1px solid #cdcdcd;
+}
+
+.distancia button {
+    margin-top: 19px;
+}
+
+#mensaje-distancia:not(:empty) {
+    margin: 1rem 0 0;
+}
+
+.mapa-tienda {
+    position: relative;
+    flex: 1;
+    border-left: 1px solid #cdcdcd;
+    background: #dde6ed;
+    color: #141414;
+}
+
+.enlace-mapa {
+    position: absolute;
+    inset: 0;
+}
+
+.mapa-tienda img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.credito-mapa {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 0.2rem 0.5rem;
+    background: #fafafa;
+    font: 0.7rem Arial, sans-serif;
+}
+
+/* Preguntas en dos columnas que siguen el orden de lectura por filas. */
+#lista-faq {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.elemento-faq {
+    width: 50%;
+    border-top: 1px solid #cdcdcd;
+}
+
+.elemento-faq:nth-child(odd) {
+    border-right: 1px solid #cdcdcd;
+}
+
+.pregunta-faq {
+    min-height: 61px;
+    padding: 14px 3.3333%;
+    padding-right: 32px;
+    padding-left: 64px;
+    font-size: 16px;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.respuesta-faq {
     margin: 0;
-}
-
-@media (max-width: 850px) {
-    .texto-presentacion h1 {
-        font-size: var(--tam-titulo);
-    }
-}
-
-@media (max-width: 640px) {
-    #presentacion {
-        display: block;
-    }
-
-    .montaje-keypad {
-        margin-top: 1.5rem;
-    }
-
-    main section + section {
-        margin-top: 2.25rem;
-        padding-top: 1.65rem;
-    }
-
-    .mapa-tienda iframe {
-        height: 250px;
-    }
-}
-
-@media (max-width: 420px) {
-    .nombre-capa {
-        font-size: 0.75rem;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .capa, .nombre-capa {
-        transition: none;
-    }
+    padding: 0 51px 23px 64px;
+    font-size: 16px;
 }

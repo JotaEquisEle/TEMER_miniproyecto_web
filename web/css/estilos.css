@@ -1,101 +1,50 @@
-/* Colores y medidas compartidos por las cuatro páginas. */
-:root {
-    --fondo: #f7f7f3;
-    --superficie: #ffffff;
-    --fondo-suave: #edf1ee;
-    --texto: #222824;
-    --texto-secundario: #4f5b54;
-    --acento: #145e53;
-    --acento-oscuro: #104a42;
-    --fondo-punto: rgba(20, 94, 83, 0.35);
-    --borde: #d7dfd8;
-    --borde-campo: #77867d;
-    --error: #9c2921;
-    --fuente: Arial, sans-serif;
-    --tam-texto: 1rem;
-    --tam-titulo: 2.5rem;
-    --tam-subtitulo: 1.5rem;
-    --tam-titulo-menor: 1.125rem;
-    --radio: 0.625rem;
-    --espacio: 1rem;
-    --margen-lateral: 1.5rem;
-    --ancho: 72rem;
-    --alto-cabecera: 4.625rem;
-}
-
-:root[data-tema="solar"] {
-    --fondo: #f8f2e7;
-    --superficie: #fffdf7;
-    --fondo-suave: #f3e7d2;
-    --texto: #30261c;
-    --texto-secundario: #645444;
-    --acento: #89501d;
-    --acento-oscuro: #693c15;
-    --fondo-punto: rgba(137, 80, 29, 0.35);
-    --borde: #dfd1bd;
-    --borde-campo: #8f7a65;
-}
-
-:root[data-tema="lavanda"] {
-    --fondo: #f5f2fa;
-    --superficie: #fefcff;
-    --fondo-suave: #ebe3f5;
-    --texto: #2e2539;
-    --texto-secundario: #5c506b;
-    --acento: #63417e;
-    --acento-oscuro: #4a2d62;
-    --fondo-punto: rgba(99, 65, 126, 0.35);
-    --borde: #dbd0e6;
-    --borde-campo: #897897;
-}
-
+/* Colores y tipografía de las cuatro páginas de la tienda. */
 * {
     box-sizing: border-box;
 }
 
 body {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
+    min-width: 1200px;
     margin: 0;
-    background: var(--fondo);
-    color: var(--texto);
-    font-family: var(--fuente);
-    font-size: var(--tam-texto);
-    line-height: 1.6;
-}
-
-.limite, main {
-    width: 100%;
-    max-width: var(--ancho);
-    margin: 0 auto;
-    padding: 0 var(--margen-lateral);
+    background: #f2f2f2;
+    color: #101010;
+    font: 1.125rem/1.45 "IBM Plex Sans", Arial, Helvetica, sans-serif;
 }
 
 main {
-    flex: 1;
-    margin: 2.5rem auto 3.5rem;
+    width: 100%;
+    margin: 0;
+}
+
+h1, h2, h3, p, figure {
+    margin: 0;
 }
 
 h1, h2, h3 {
-    margin: 0 0 0.75rem;
-    line-height: 1.15;
+    font-family: Archivo, Arial, Helvetica, sans-serif;
+    line-height: 1.08;
 }
 
-h1 { font-size: var(--tam-titulo); }
-h2 { font-size: var(--tam-subtitulo); }
-h3 { font-size: var(--tam-titulo-menor); }
-
-p {
-    margin: 0 0 var(--espacio);
+h1, h2 {
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
 }
 
-main p {
-    max-width: 36rem;
+h1 {
+    font-size: 4.5rem;
+}
+
+h2 {
+    font-size: 2.75rem;
+}
+
+h3 {
+    font-size: 1.45rem;
 }
 
 a {
-    color: var(--acento);
+    color: inherit;
 }
 
 img {
@@ -103,270 +52,217 @@ img {
     height: auto;
 }
 
-figcaption {
-    margin-top: 0.65rem;
-    color: var(--texto-secundario);
-    font-size: 0.9rem;
-}
-
-[hidden] {
-    display: none;
-}
-
-/* Cabecera, navegación y pie de página. */
-.cabecera-sitio, .pie-sitio {
-    background: var(--superficie);
-}
-
-.cabecera-sitio {
-    position: sticky;
-    z-index: 10;
-    top: 0;
-    border-bottom: 1px solid var(--borde);
-}
-
-html {
-    scroll-padding-top: calc(var(--alto-cabecera) + 1rem);
-}
-
-.pie-sitio {
-    border-top: 1px solid var(--borde);
-}
-
-.contenido-cabecera, .contenido-pie {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1.25rem;
-}
-
-.contenido-cabecera {
-    padding-top: 1rem;
-    padding-bottom: 1rem;
-}
-
-.controles-cabecera {
-    display: flex;
-    align-items: center;
-    min-width: 0;
-    gap: 0.75rem;
-}
-
-.selector-tema {
-    position: relative;
-    flex-shrink: 0;
-}
-
-.boton-tema.boton {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    padding: 0;
-    list-style: none;
-}
-
-.boton-tema::-webkit-details-marker {
-    display: none;
-}
-
-.selector-tema[open] .boton-tema {
-    background: var(--fondo-suave);
-    border-color: var(--acento);
-}
-
-.opciones-tema {
-    position: absolute;
-    z-index: 5;
-    top: calc(100% + 0.35rem);
-    right: 0;
-    min-width: 10.5rem;
-    padding: 0.35rem;
-    border: 1px solid var(--borde);
-    border-radius: var(--radio);
-    background: var(--superficie);
-}
-
-.opciones-tema button {
-    display: block;
-    width: 100%;
-    padding: 0.45rem 0.65rem;
-    border-color: transparent;
-    text-align: left;
-    font-size: 0.9rem;
-}
-
-.opciones-tema button + button {
-    margin-top: 0.25rem;
-}
-
-.marca {
-    display: block;
-    color: var(--texto);
-    line-height: 1.2;
-    text-decoration: none;
-}
-
-.marca strong {
-    display: block;
-    font-size: 1.15rem;
-}
-
-.marca span {
-    display: block;
-    margin-top: 0.2rem;
-    color: var(--texto-secundario);
-    font-size: 0.9rem;
-}
-
-nav, .grupo-botones {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-nav a, button, .boton {
-    display: inline-block;
-    padding: 0.55rem 0.9rem;
-    border: 1px solid var(--borde-campo);
-    border-radius: 0.5rem;
-    background: var(--superficie);
-    color: var(--texto);
+button, input, select {
     font: inherit;
-    font-weight: bold;
-    line-height: 1.4;
+    color: inherit;
+}
+
+button, .boton {
+    display: inline-block;
+    padding: 0.85rem 1.4rem;
+    border: 1px solid #929292;
+    border-radius: 0;
+    background: transparent;
+    color: #101010;
+    font: 600 0.95rem/1.3 "IBM Plex Mono", "Courier New", monospace;
     text-align: center;
+    text-transform: uppercase;
     text-decoration: none;
     cursor: pointer;
 }
 
-nav a {
-    border-color: transparent;
-    background: transparent;
-    color: var(--texto-secundario);
-    font-size: 0.9rem;
-}
-
-nav a:hover, nav a[aria-current="page"] {
-    background: var(--fondo-suave);
-    color: var(--acento);
-}
-
-nav a[aria-current="page"] {
-    text-decoration: underline;
-}
-
-.contenido-pie {
-    padding-top: 1.65rem;
-    padding-bottom: 1.65rem;
-}
-
-.pie-sitio p {
-    margin-bottom: 0.2rem;
-    color: var(--texto-secundario);
-    font-size: 0.9rem;
-}
-
-.pie-sitio .marca-pie {
-    margin-bottom: 0.4rem;
-    color: var(--texto);
-    font-size: 1rem;
-    font-weight: bold;
-}
-
-/* Paneles, botones y campos de formulario. */
-.intro-pagina {
-    margin-bottom: 2rem;
-}
-
-.intro-pagina p {
-    margin-bottom: 0;
-    color: var(--texto-secundario);
-}
-
-.panel {
-    padding: 1.5rem;
-    border: 1px solid var(--borde);
-    border-radius: var(--radio);
-    background: var(--superficie);
-}
-
-.panel p:last-child {
-    margin-bottom: 0;
-}
-
 button:hover, .boton:hover {
-    background: var(--fondo-suave);
-}
-
-.boton-principal, button[aria-pressed="true"] {
-    border-color: var(--acento);
-    background: var(--acento);
-    color: var(--superficie);
-}
-
-.boton-principal:hover, button[aria-pressed="true"]:hover {
-    border-color: var(--acento-oscuro);
-    background: var(--acento-oscuro);
+    background: #e7e7e7;
+    border-color: #101010;
 }
 
 button:disabled {
-    opacity: 0.55;
+    opacity: 0.45;
     cursor: default;
 }
 
-input, select, textarea {
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+summary:focus-visible {
+    outline: 3px solid #006c91;
+    outline-offset: -3px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* La marca ocupa la mitad de la cabecera y el menú, cuatro celdas iguales. */
+.cabecera-sitio {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid #cdcdcd;
+}
+
+.marca, .marca-pie {
+    color: #101010;
+    font-family: Archivo, Arial, Helvetica, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    padding: 0.75rem 3.3333%;
+    font-size: 1.5rem;
+}
+
+.menu-sitio {
+    display: flex;
+    width: 50%;
+}
+
+.menu-sitio a {
+    display: flex;
+    align-items: center;
+    width: 25%;
+    min-height: 4.4375rem;
+    padding: 0.65rem 1rem;
+    border-left: 1px solid #cdcdcd;
+    font: 600 0.98rem/1.25 "IBM Plex Mono", "Courier New", monospace;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.menu-sitio a:hover {
+    background: #e7e7e7;
+}
+
+.menu-sitio a[aria-current="page"] {
+    background: #101010;
+    color: white;
+}
+
+/* Identidad, boletín y enlaces del pie común. */
+.pie-sitio {
+    border-top: 1px solid #cdcdcd;
+}
+
+.pie-suscripcion, .pie-enlaces {
+    display: flex;
+}
+
+.pie-identidad, .pie-boletin, .pie-columna {
+    padding: 1.8rem 3.3333%;
+}
+
+.pie-identidad, .pie-columna {
+    width: 33.3333%;
+}
+
+.pie-identidad {
+    padding-top: 2.6rem;
+    border-right: 1px solid #cdcdcd;
+}
+
+.marca-pie {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    font-size: 4.625rem;
+    line-height: 1.08;
+}
+
+.pie-identidad p, .pie-boletin > p {
+    font-size: 1.32rem;
+    line-height: 1.36;
+}
+
+.pie-boletin {
+    flex: 1;
     min-width: 0;
-    padding: 0.5rem 0.65rem;
-    border: 1px solid var(--borde-campo);
-    border-radius: 0.4rem;
-    background: var(--superficie);
-    color: var(--texto);
-    font: inherit;
 }
 
-:focus {
-    outline: 2px solid var(--acento);
-    outline-offset: 3px;
+.pie-boletin h2 {
+    margin-bottom: 0.25rem;
+    font-size: 2.55rem;
 }
 
-@media (max-width: 640px) {
-    :root {
-        --tam-titulo: 2.1rem;
-        --tam-subtitulo: 1.45rem;
-        --margen-lateral: 1rem;
-    }
+.pie-boletin form {
+    max-width: 41.625rem;
+    margin-top: 1.15rem;
+}
 
-    main {
-        margin-top: 2rem;
-        margin-bottom: 2.75rem;
-    }
+.pie-boletin label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
 
-    nav {
-        gap: 0.25rem;
-    }
+.campos-boletin {
+    display: flex;
+    gap: 0.75rem;
+}
 
-    .contenido-cabecera {
-        gap: 0.5rem;
-        padding-top: 0.65rem;
-        padding-bottom: 0.65rem;
-    }
+.campos-boletin input {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+    padding: 0.75rem 1rem;
+    border: 1px solid #cdcdcd;
+    border-radius: 0;
+    background: transparent;
+}
 
-    .controles-cabecera {
-        width: 100%;
-        justify-content: space-between;
-        align-items: flex-start;
-    }
+.campos-boletin button {
+    min-width: 28%;
+    border: 2px solid #101010;
+}
 
-    nav a {
-        padding-right: 0.55rem;
-        padding-left: 0.55rem;
-    }
+.campos-boletin button:hover {
+    background: #101010;
+    color: white;
+}
 
-    .panel {
-        padding: 1.15rem;
-    }
+.pie-boletin [role="status"] {
+    min-height: 1.4em;
+    margin-top: 0.4rem;
+    color: #484848;
+    font-size: 1rem;
+}
+
+.pie-enlaces, .pie-creditos {
+    border-top: 1px solid #cdcdcd;
+}
+
+.pie-columna + .pie-columna {
+    border-left: 1px solid #cdcdcd;
+}
+
+.pie-columna h2 {
+    margin-bottom: 1.15rem;
+    font: 600 1rem/1.35 "IBM Plex Mono", "Courier New", monospace;
+    letter-spacing: 0;
+}
+
+.pie-columna a {
+    display: block;
+    width: fit-content;
+    padding: 0.12rem 0;
+    text-decoration: none;
+}
+
+.pie-columna a:hover {
+    text-decoration: underline;
+}
+
+.menu-pie {
+    display: flex;
+}
+
+.menu-pie > div {
+    width: 50%;
+}
+
+.pie-creditos {
+    padding: 1.15rem 3.3333%;
+    font-size: 1rem;
 }
