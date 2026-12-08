@@ -444,25 +444,14 @@ main h2 {
     color: #141414;
 }
 
-.enlace-mapa {
+.mapa-tienda iframe {
     position: absolute;
-    inset: 0;
-}
-
-.mapa-tienda img {
+    top: 0;
+    left: 0;
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-}
-
-.credito-mapa {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    padding: 0.2rem 0.5rem;
-    background: #fafafa;
-    font: 0.7rem Arial, sans-serif;
+    border: 0;
 }
 
 /* Preguntas en dos columnas que siguen el orden de lectura por filas. */
