@@ -31,19 +31,30 @@
             <h2>Explora el Key Pad</h2>
             <p>Selecciona un pulsador o conector para ver su función.</p>
 
-            <div class="vistas-placa" role="group" aria-label="Vista de la placa">
-                <button type="button" class="boton-vista" data-vista="montada" aria-pressed="true">Vista montada</button>
-                <button type="button" class="boton-vista" data-vista="desnuda" aria-pressed="false">Placa desnuda</button>
+            <div class="grupo-botones">
+                <button type="button" class="boton-vista" data-vista="montada" aria-pressed="true">
+                    Vista montada
+                </button>
+                <button type="button" class="boton-vista" data-vista="desnuda" aria-pressed="false">
+                    Placa desnuda
+                </button>
             </div>
-            <div class="ventana-placa">
-                <div class="placa" id="placa">
-                    <img id="imagenPlaca" src="../../img/producto/ic7300keyboard-8P8C-key-frontal.png"
-                         alt="Placa del Key Pad con los siete pulsadores montados">
+
+            <div class="detalle-visor">
+                <figure class="escena">
+                    <div class="marco-placa">
+                        <div class="placa" id="placa">
+                            <img id="imagenPlaca" src="../../img/producto/ic7300keyboard-8P8C-key-frontal.png"
+                                 alt="Placa del Key Pad con los siete pulsadores montados">
+                        </div>
+                    </div>
+                    <figcaption>Placa diseñada y fabricada por nosotros.</figcaption>
+                </figure>
+
+                <div class="ficha-punto" aria-live="polite" aria-atomic="true">
+                    <h3 id="fichaTitulo">Selecciona un pulsador o conector</h3>
+                    <p id="fichaTexto">Haz clic en cualquier pulsador o conector de la placa para ver su función.</p>
                 </div>
-            </div>
-            <div class="ficha-punto" aria-live="polite" aria-atomic="true">
-                <h3 id="fichaTitulo"></h3>
-                <p id="fichaTexto"></p>
             </div>
         </section>
 
@@ -54,7 +65,7 @@
                 <tbody>
                     <tr>
                         <th scope="row">Pulsadores</th>
-                        <td>Siete pulsadores físicos. Cuatro de memoria y tres de control (subir, bajar y transmitir).</td>
+                        <td>Siete pulsadores físicos. Cuatro de memoria y tres de control.</td>
                     </tr>
                     <tr>
                         <th scope="row">Lectura de las memorias</th>
@@ -77,6 +88,10 @@
                         <td>Las cuatro primeras de voz, CW o RTTY, según el modo seleccionado.</td>
                     </tr>
                     <tr>
+                        <th scope="row">Dimensiones de la placa</th>
+                        <td>95,25 mm × 59,7 mm</td>
+                    </tr>
+                    <tr>
                         <th scope="row">Material de la caja</th>
                         <td>PLA. Base y tapa desmontables fabricadas por impresión 3D.</td>
                     </tr>
@@ -95,7 +110,7 @@
     </main>
 
     <footer id="pie-sitio">
-        <iframe class="marco-pie" src="../alejandro/footer.html#producto" title="Pie de página y boletín"></iframe>
+        <iframe class="marco-pie" src="../alejandro/footer.html" title="Pie de página y boletín"></iframe>
     </footer>
 
 </body>

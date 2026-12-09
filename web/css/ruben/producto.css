@@ -1,10 +1,23 @@
+/* Página de producto. La base común está en estilos.css. */
+:root {
+    --linea: #cdcdcd;
+    --tinta: #101010;
+    --panel: #e9e9e9;
+    --mono: "IBM Plex Mono", "Courier New", monospace;
+    --radio: 6px;
+}
+
+
+/* Secciones */
 .producto-portada,
 .visor,
 .especificaciones {
     padding: 54px 3.3333%;
-    border-bottom: 1px solid #cdcdcd;
+    border-bottom: 1px solid var(--linea);
 }
 
+
+/* Portada */
 .producto-portada {
     display: flex;
     align-items: center;
@@ -18,7 +31,7 @@
 
 .producto-compatibilidad {
     margin: 0 0 1.8rem;
-    font: bold 0.875rem "IBM Plex Mono", "Courier New", monospace;
+    font: bold 0.875rem var(--mono);
     text-transform: uppercase;
 }
 
@@ -45,6 +58,8 @@
     object-fit: contain;
 }
 
+
+/* Encabezados y entradillas */
 .visor h2,
 .especificaciones h2 {
     margin: 0 0 0.5rem;
@@ -62,32 +77,52 @@
     line-height: 1.45;
 }
 
-.vistas-placa {
+
+/* Botones de vista */
+.grupo-botones {
     display: flex;
+    gap: 0.6rem;
     margin-top: 2rem;
 }
 
-.vistas-placa button {
-    padding: 1.2rem 1rem;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
+.boton-vista {
+    border-radius: var(--radio);
 }
 
-.vistas-placa button[aria-pressed="true"] {
-    background: #101010;
+.boton-vista[aria-pressed="true"] {
+    border-color: var(--tinta);
+    background: var(--tinta);
     color: #fff;
 }
 
-.vistas-placa button[aria-pressed="false"]:hover {
-    text-decoration: underline;
+
+/* Visor: dos columnas */
+.detalle-visor {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
 }
 
-/* La foto y sus puntos se escalan juntos, incluso al recortar sus márgenes. */
-.ventana-placa {
+.escena {
+    flex: 2;
+    min-width: 0;
+    margin: 0;
+    padding: 1rem;
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    background: var(--panel);
+    text-align: center;
+}
+
+.escena figcaption {
+    margin-top: 0.8rem;
+    font-size: 1rem;
+}
+
+.marco-placa {
     position: relative;
-    height: 0;
-    padding-bottom: 43%;
+    aspect-ratio: 100 / 65;
     overflow: hidden;
 }
 
@@ -95,12 +130,12 @@
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 144%;
+    width: 180%;
     transform: translate(-50%, -50%);
 }
 
 .placa-desnuda {
-    width: 126%;
+    width: 160%;
 }
 
 .placa img {
@@ -109,79 +144,80 @@
     height: auto;
 }
 
-.placa .punto {
-    position: absolute;
-    transform: translate(-50%, -50%);
-    width: 2.5rem;
-    height: 2.5rem;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: #111;
-}
-
-/* El botón tiene más superficie que el círculo para facilitar la selección. */
-.punto::before {
-    content: "";
-    display: block;
-    width: 42%;
-    height: 42%;
-    margin: auto;
-    border: 2px solid #111;
-    border-radius: 50%;
-    background: #f7f7f7;
-}
-
-.punto:hover::before,
-.punto:focus::before,
-.punto[aria-pressed="true"]::before {
-    background: #111;
-    border-color: #fff;
-    outline: 1px solid #111;
-}
-
-.etiqueta {
-    position: absolute;
-    z-index: 1;
-    bottom: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    padding: 0.35rem 0.5rem;
-    background: #111;
-    color: #fff;
-    font: normal 0.8rem "IBM Plex Mono", "Courier New", monospace;
-    text-transform: none;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-}
-
-.punto:hover,
-.punto:focus {
-    z-index: 1;
-}
-
-.punto:hover .etiqueta,
-.punto:focus .etiqueta {
-    opacity: 1;
+.ficha-punto {
+    flex: 1;
+    min-width: 0;
+    padding: 1.2rem;
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    background: var(--panel);
 }
 
 .ficha-punto h3 {
-    margin: 1rem 0 0.3rem;
-    font-size: 1.2rem;
+    margin: 0 0 0.5rem;
 }
 
 .ficha-punto p {
     margin: 0;
-    max-width: none;
 }
 
-.ficha-punto h3:empty,
-.ficha-punto p:empty {
-    display: none;
+
+/* Puntos sobre la placa */
+.punto {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 6%;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    background: transparent;
 }
 
+.punto-conector {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radio);
+    border-style: dashed;
+}
+
+.punto:hover,
+.punto:focus-visible,
+.punto.activo {
+    border-color: var(--tinta);
+    background: rgba(16, 16, 16, 0.4);
+}
+
+.punto:hover,
+.punto:focus-visible {
+    z-index: 1;
+}
+
+
+/* Etiqueta emergente */
+.etiqueta {
+    position: absolute;
+    z-index: 1;
+    bottom: calc(100% + 0.35rem);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.3rem 0.5rem;
+    border-radius: var(--radio);
+    background: var(--tinta);
+    color: #fff;
+    font: normal 0.8rem var(--mono);
+    text-transform: none;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms ease-in-out;
+}
+
+.punto:hover .etiqueta,
+.punto:focus-visible .etiqueta {
+    opacity: 1;
+}
+
+/* Tabla de especificaciones */
 .tabla-especificaciones {
     width: 100%;
     border-collapse: collapse;
@@ -195,7 +231,7 @@
 .tabla-especificaciones th,
 .tabla-especificaciones td {
     padding: 0.9rem 1rem;
-    border-top: 1px solid #cdcdcd;
+    border-top: 1px solid var(--linea);
     text-align: left;
     vertical-align: top;
 }
@@ -205,12 +241,11 @@
 }
 
 .tabla-especificaciones tr:last-child {
-    border-bottom: 1px solid #cdcdcd;
+    border-bottom: 1px solid var(--linea);
 }
 
 .especificaciones .producto-lectura {
-    max-width: none;
     margin: 54px 0 0;
-    font-size: 26px;
+    font-size: 20px;
     line-height: 1.4;
 }
