@@ -19,11 +19,24 @@ function seleccionarCanal(numero) {
     }
 
     visorEquipo.setAttribute("aria-labelledby", seleccion.id);
-    numeroEquipo.textContent = "Canal 0" + numero;
+    numeroEquipo.textContent = Texto_canal(numero);
     nombreEquipo.textContent = seleccion.textContent;
     fotoEquipo.src = "../../img/contacto/" + seleccion.dataset.foto;
 }
-
+function Texto_canal(numero) {
+    switch (numero) {
+        case "1":
+            return "VHF(30-300 MHz)";
+        case "2":
+            return "UHF(300-3000 MHz)";
+        case "3":
+            return "SHF(3-30 GHz)";
+        case "4":
+            return "EHF(30-300 GHz)";
+        default:
+            return "statico";
+    }
+}
 function pulsarCanal(evento) {
     seleccionarCanal(evento.currentTarget.dataset.canal);
 }

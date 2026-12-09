@@ -114,8 +114,8 @@
 .osciloscopio .boton-osciloscopio {
     position: absolute;
     left: 74%;
-    width: 4.6%;
-    height: 5.7%;
+    width: 3.4%;
+    height: 3.7%;
     min-height: 0;
     min-width: 0;
     padding: 0;
@@ -130,10 +130,10 @@
     background: rgba(255, 255, 255, 0.2);
 }
 
-.boton-osciloscopio[data-canal="1"] { top: 46%; }
-.boton-osciloscopio[data-canal="2"] { top: 52%; }
-.boton-osciloscopio[data-canal="3"] { top: 58%; }
-.boton-osciloscopio[data-canal="4"] { top: 64%; }
+.boton-osciloscopio[data-canal="1"] { top: 44%; }
+.boton-osciloscopio[data-canal="2"] { top: 49%; }
+.boton-osciloscopio[data-canal="3"] { top: 54%; }
+.boton-osciloscopio[data-canal="4"] { top: 59%; }
 
 .presentacion-equipo {
     max-width: none;
