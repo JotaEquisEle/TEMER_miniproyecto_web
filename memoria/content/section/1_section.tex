@@ -54,7 +54,7 @@ Antes de programar la tienda del Key Pad, un teclado para una emisora de radio, 
 \subsection{Cabecera y pie de página}
 \label{subsec:html}
 
-Como en la práctica 1, enlazamos las páginas con una barra de navegación. Donde con \texttt{main} para el contenido de cada página y usamos dos marcos \texttt{iframe} para compartir la cabecera (\texttt{header.html}) y el pie (\texttt{footer.html}) en toda la tienda.
+Como en la práctica 1, enlazamos las páginas utilizando una barra de navegación. Donde con \texttt{main} para el contenido de cada página, y usamos dos marcos \texttt{iframe} para compartir la cabecera (\texttt{header.html}) y el pie (\texttt{footer.html}) en todas las paginas de la web, sin necesidad de copiar el codigo en todas las demás paginas.
 
 \captura{menu}{El fondo oscuro indica la página actual que nos situamos.}{menu}
 
@@ -62,7 +62,7 @@ Como en la práctica 1, enlazamos las páginas con una barra de navegación. Don
 
 El elemento \texttt{nav} agrupa los enlaces de la \autoref{fig:menu}. Desde la carpeta de \texttt{header.html}, la ruta \mbox{\texttt{../../index.html}} sube dos niveles hasta llegar a Inicio. Con \texttt{target="\_parent"} abrimos el enlace en la ventana que contiene el marco.
 
-La \autoref{tab:menu} muestra cómo combinamos HTML, JavaScript y CSS para indicar qué página está abierta sin duplicar la cabecera.
+La \autoref{tab:menu} muestra cómo combinamos HTML, JavaScript y CSS para indicar qué página está abierta sin necesidad deduplicar la cabecera.
 
 \begin{table}[H]
     \centering\small
@@ -73,9 +73,9 @@ La \autoref{tab:menu} muestra cómo combinamos HTML, JavaScript y CSS para indic
         \midrule
         HTML & La cabecera se carga con \texttt{header.html\#inicio}. El enlace a Inicio tiene el identificador \texttt{menu-inicio}. \\
         \addlinespace[2pt]
-        JavaScript & \texttt{navegacion.js} lee el fragmento \texttt{\#inicio}, busca ese enlace y le asigna el atributo \texttt{aria-current="page"}. \\
+        JavaScript & \texttt{navegacion.js} lee el fragmento \texttt{\#inicio}, llama a ese enlace y le asigna el atributo \texttt{aria-current="page"}. \\
         \addlinespace[2pt]
-        CSS & Un selector de atributo aplica fondo oscuro y texto blanco al enlace marcado. Los demás conservan el estilo común. \\
+        CSS & Utilizando un selector de atributo se le aplica a la página actual un fondo negro y letras blancas, y a las demás páginas un estilo común, fondo blanco y letras negras. \\
         \bottomrule
     \end{tabular}
     \caption{Cómo se destaca la página de Inicio en el menú.}
@@ -84,7 +84,7 @@ La \autoref{tab:menu} muestra cómo combinamos HTML, JavaScript y CSS para indic
 
 \subsubsection{Formulario del boletín}
 
-El pie reúne los enlaces a las páginas, las preguntas frecuentes y la ubicación. También incluye el formulario de la \autoref{fig:boletin}. Los atributos \texttt{required} y \texttt{type="email"} permiten comprobar que el campo contiene una dirección con formato de correo.
+El footer reúne los enlaces a las páginas, las preguntas frecuentes y la ubicación. También incluye el formulario de la \autoref{fig:boletin}. Los atributos \texttt{required} y \texttt{type = "$email$"}  permiten comprobar que el campo contiene una dirección con formato de correo.
 
 \captura[.61]{boletin}{Aviso al introducir dos veces el mismo correo.}{boletin}
 

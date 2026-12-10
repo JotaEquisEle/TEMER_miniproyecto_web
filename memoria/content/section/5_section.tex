@@ -2,7 +2,7 @@
 \section{Simular pedido}
 \label{sec:pedido}
 
-En esta página elegimos la versión del Key Pad, añadimos accesorios y calculamos el total en el navegador. La compra es una simulación local.
+En esta página elegimos la versión del Key Pad, añadimos accesorios y calculamos el total en el navegador. La compra es una simulación local, puesto que, no sabemos implementar un portal de compras seguro con los conocimientos de la asignatura.
 
 \subsection{Configuración del Key Pad}
 \label{subsec:datos}
@@ -21,7 +21,7 @@ Con \texttt{input:checked + span} resaltamos el texto junto al botón marcado. A
 
 En \texttt{datos.js} guardamos las tres versiones en un vector de objetos. Cada objeto reúne el identificador, el nombre, el precio y la ruta de la foto.
 
-En la práctica 3 usamos \mbox{\texttt{buscarCamara}} para localizar una cámara por su identificador. En \texttt{catalogo.js} reutilizamos esa idea. La función \mbox{\texttt{leerConfiguracion}} recorre el vector con un bucle \texttt{for...of} hasta encontrar la versión elegida.
+La función \mbox{\texttt{leerConfiguracion}} recorre el vector con un bucle \texttt{for...of} hasta encontrar la versión elegida.
 
 \subsection{Distribución del catálogo con Flexbox}
 \label{subsec:css}
@@ -34,7 +34,7 @@ Asignamos a cada tarjeta un tercio de la fila. Con \texttt{box-sizing: border-bo
 \subsection{Arrastre de accesorios y cálculo del total}
 \label{subsec:arrastre}
 
-En la segunda sesión de la práctica 5 movíamos cartas entre tapetes. Aquí enviamos al carrito el identificador del accesorio y conservamos su tarjeta en el catálogo para poder añadir más unidades.
+Aquí enviamos al carrito el identificador del accesorio y conservamos su tarjeta en el catálogo para poder añadir más unidades.
 
 Activamos \texttt{draggable} en las seis tarjetas y lo desactivamos en sus imágenes para arrastrar el accesorio completo (\autoref{tab:arrastre}).
 

@@ -7,7 +7,7 @@ En \emph{Contacto} presentamos al equipo mediante un osciloscopio de cuatro cana
 \subsection{Selección de canal y cambio de estilo}
 \label{subsec:canal}
 
-La tecla 3 y la pestaña de Junxiang comparten el atributo \texttt{data-canal="3"}. Al pulsar cualquiera de ellas, \texttt{contacto.js} lee ese valor y llama a \texttt{seleccionarCanal}. Así actualizamos el nombre, la banda de frecuencias y la foto de la \autoref{fig:canal} desde una misma función.
+La tecla 3 y la pestaña de Junxiang comparten el atributo \texttt{data-canal="3"}. Al pulsar cualquiera de ellas, \texttt{contacto.js} lee ese valor y llama a \texttt{seleccionarCanal}, dentro de la cual se llama a la función\textit{recorrercanal} que asocia el botn pulsado con una banda de frecuencia establecida usando un simple switch. Así actualizamos el nombre, la banda de frecuencias y la foto de la \autoref{fig:canal} desde una misma función.
 
 \captura[.77]{contacto}{La tecla 3 y la pestaña de Junxiang muestran el mismo canal.}{canal}
 
@@ -22,4 +22,4 @@ Damos al contenedor \texttt{position: relative} y situamos la pantalla y las tec
 
 \subsection{Navegación con el teclado}
 
-Gestionamos las pulsaciones con el evento \texttt{keydown}. Las flechas izquierda y derecha recorren las pestañas, y las teclas \emph{Inicio} y \emph{Fin} saltan a los extremos. Con \texttt{focus()} movemos el foco a la pestaña elegida y con \texttt{:focus-visible} resaltamos su contorno. Así podemos consultar las cuatro fichas sin usar el ratón.
+Gestionamos las pulsaciones con el evento \texttt{keydown}. Las flechas izquierda y derecha recorren las pestañas, y las teclas \emph{Inicio} y \emph{Fin} saltan a los extremos. Con \texttt{focus()} movemos el foco a la pestaña elegida y con \texttt{:focus-visible} resaltamos su contorno. Así podemos consultar las cuatro fichas sin usar el ratón. Los botones se encuentran en la misma posición que los botones enumerados de la fotografia, y si no se diesen cuenta ser proporcionan arriba.

@@ -15,7 +15,7 @@ El visor de la \autoref{fig:vistas} permite localizar los siete pulsadores y los
     \label{fig:vistas}
 \end{figure}
 
-El navegador representa el HTML como un árbol, el modelo de objetos del documento (DOM). En la primera sesión de la práctica 5 creamos las cartas del solitario a partir de sus datos. Aquí usamos el mismo método para crear un botón por componente con \texttt{createElement} e insertarlo en el visor con \texttt{appendChild}. Al pulsarlo, actualizamos la ficha mediante \texttt{textContent}.
+ En la primera sesión de la práctica 5 creamos las cartas del solitario a partir de sus datos. Aquí usamos el mismo método para crear un botón por componente con \texttt{createElement} e insertarlo en el visor con \texttt{appendChild}. Al pulsarlo, actualizamos la ficha mediante \texttt{textContent}.
 
 Las fotos tienen encuadres distintos. En \texttt{datos-producto.js} guardamos dos pares de coordenadas por componente, uno por vista. En el \autoref{lst:puntos}, \texttt{forEach} recorre los doce botones y actualiza su posición en porcentajes del ancho y del alto de la imagen.
 

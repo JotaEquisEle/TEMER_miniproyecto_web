@@ -41,7 +41,7 @@ function pulsarCanal(evento) {
     seleccionarCanal(evento.currentTarget.dataset.canal);
 }
 
-// Las flechas recorren las pestañas. Tab lleva a los botones del instrumento.
+
 function recorrerCanales(evento) {
     let indice = Number(evento.currentTarget.dataset.canal) - 1;
     const ultima = pestanasEquipo.length - 1;
