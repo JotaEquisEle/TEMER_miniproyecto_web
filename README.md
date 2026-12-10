@@ -19,10 +19,11 @@ La página de inicio de Taylor, `web/index.html`, está en la raíz de la entreg
 
 | Si queréis cambiar… | Abrid… |
 | --- | --- |
-| Un texto, un enlace o un artículo del catálogo | `web/index.html` o el HTML correspondiente en `web/secciones/`. |
+| Un texto o un enlace de una página | `web/index.html` o el HTML correspondiente en `web/secciones/`. |
+| Un accesorio o una versión del Key Pad | [datos.js](web/js/junxiang/datos.js) contiene los nombres, fotos, opciones y precios. El campo `precioCentimos` se escribe en céntimos enteros, por ejemplo `1900` para 19,00 €. |
 | El menú principal o el pie de las cuatro páginas | [header.html](web/secciones/junxiang/header.html) para la cabecera y [footer.html](web/secciones/alejandro/footer.html) para el pie y el boletín. |
-| El aspecto de todas las páginas o de una concreta | `web/css/alejandro/estilos.css` para los estilos comunes y la hoja de la página en la carpeta de su responsable para los estilos propios. |
-| Lo que ocurre al pulsar un control | El fichero de la carpeta de su responsable en `web/js/`. En Pedido, `catalogo.js` lee la opción elegida y `carrito.js` añade al carrito esa configuración. |
+| El aspecto de todas las páginas o de una concreta | `web/css/alejandro/estilos.css` para los estilos comunes y `web/css/junxiang/pedido.css` para Pedido. Para Inicio, Producto o Contacto, consultad la hoja en la carpeta de su responsable. |
+| Lo que ocurre al pulsar un control | El fichero de la carpeta de su responsable en `web/js/`. En Pedido, `catalogo.js` muestra los datos de cada artículo y actualiza la tarjeta al elegir una opción. `carrito.js` añade al carrito la configuración elegida. |
 | Una imagen | `web/img/` contiene las imágenes que se muestran, agrupadas por página. Las cuatro variantes de color están en `img/pedido/acabados/`. Los originales y las versiones anteriores se conservan fuera de la entrega en `resources/imagenes-de-trabajo/`. |
 
 ## Reparto propuesto para revisar, corregir y defender
@@ -34,7 +35,7 @@ Cada persona revisa, corrige y defiende una página completa. Junxiang se encarg
 | Taylor · Inicio | `index.html`, `css/taylor/index.css`, `js/taylor/index.js`, `js/taylor/ubicacion.js` y el plano `img/index/campus-4d.svg` | Revisar el despiece, los ODS, las preguntas frecuentes y el mapa. Probar qué ocurre al aceptar y al denegar el permiso de ubicación. | Relacionar el Key Pad con un ODS, abrir una pregunta y explicar cómo se obtiene la distancia al edificio 4D. |
 | Rubén · Producto | `secciones/ruben/producto.html`, `css/ruben/producto.css`, `js/ruben/producto.js`, `js/ruben/datos-producto.js` | Contrastar la tabla y los doce puntos del visor con la documentación del Key Pad. Comprobar el nombre, la función y la posición de cada punto en ambas vistas. | Seleccionar un pulsador, cambiar de placa montada a desnuda y explicar cómo se recoloca el punto sobre la imagen. |
 | Alejandro · Contacto y pie de página | `secciones/alejandro/contacto.html`, `css/alejandro/contacto.css`, `js/alejandro/contacto.js`, `secciones/alejandro/footer.html`, `css/alejandro/estilos.css` y `js/alejandro/boletin.js` | Revisar las fotos y los cuatro canales. En el pie, comprobar los enlaces desde Inicio y desde las páginas de `secciones/`. Probar un correo válido y repetirlo en la misma página. | Cambiar de canal en el osciloscopio y usar el boletín para explicar cómo el formulario reconoce un correo repetido. |
-| Junxiang · Simular pedido y cabecera | `secciones/junxiang/pedido.html`, `css/junxiang/pedido.css`, `js/junxiang/catalogo.js`, `js/junxiang/carrito.js`, `secciones/junxiang/header.html` y `js/junxiang/navegacion.js` | Comprobar las tres versiones, los cuatro colores, los precios y las cantidades. Verificar que dos unidades del mismo acabado se agrupan y dos acabados distintos quedan separados. | Elegir un montaje y un color, arrastrar un accesorio al carrito y cambiar las unidades para explicar el total. |
+| Junxiang · Simular pedido y cabecera | `secciones/junxiang/pedido.html`, `css/junxiang/pedido.css`, `js/junxiang/datos.js`, `js/junxiang/catalogo.js`, `js/junxiang/carrito.js`, `secciones/junxiang/header.html` y `js/junxiang/navegacion.js` | Comprobar las tres versiones, los cuatro colores, los precios y las cantidades. Verificar que dos unidades del mismo acabado se agrupan y dos acabados distintos quedan separados. | Elegir un montaje y un color, arrastrar un accesorio al carrito y cambiar las unidades para explicar el total. |
 
 Cada página incluye dos `iframe` con rutas relativas. El fragmento de la ruta (por ejemplo, `header.html#pedido`) indica qué enlace debe marcarse como activo. Los enlaces de los marcos usan `_parent` para abrir su destino en la página completa.
 

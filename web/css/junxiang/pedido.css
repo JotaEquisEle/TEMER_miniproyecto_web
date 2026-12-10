@@ -1,99 +1,42 @@
-/* La franja del carrito acompaña al configurador y al catálogo. */
-.cabecera-pedido,
-.cabecera-accesorios {
-    padding: 3rem 3.3333%;
-    border-bottom: 1px solid #ccc;
-}
+/* Estructura de la página */
 
-.cabecera-pedido h1,
-.pedido h2 {
-    margin: 0 0 0.6rem;
-    color: #101010;
-    text-transform: uppercase;
-    line-height: 1.05;
-    letter-spacing: -0.035em;
-}
-
-.cabecera-pedido h1 { font-size: 4.25rem; }
-.cabecera-pedido p,
-.cabecera-accesorios p { margin: 0; }
-
-.cabecera-pedido p { font-size: 1.25rem; }
-
+/* Productos y carrito en dos columnas. */
 .pedido {
     display: flex;
-    align-items: stretch;
 }
 
-.productos-pedido {
-    width: 73.33%;
-    min-width: 0;
+
+/* Elementos compartidos */
+
+.articulo img,
+#articulos-seleccionados img {
+    background-color: #d8dfe3;
 }
 
-.pedido .articulo {
-    margin: 0;
-    background: transparent;
-}
-
-.foto-articulo {
-    margin: 0;
-    text-align: center;
-}
-
-.foto-articulo img {
+.articulo img {
     display: block;
-    margin: 0 auto;
-    max-width: 100%;
     object-fit: contain;
 }
 
-#keypad {
-    display: flex;
-    align-items: center;
-    gap: 5%;
-    padding: 3.25rem 4.54%;
-    border-bottom: 1px solid #ccc;
-}
-
-#keypad .foto-articulo {
-    flex: 0 1 40%;
-    min-width: 0;
-    position: relative;
-}
-
-#keypad .foto-articulo > img:first-child {
-    width: 100%;
-    aspect-ratio: 1;
-}
-
-#keypad .detalle-carcasa {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    width: 32%;
-    border: 1px solid #ccc;
-    background: #f2f2f2;
-}
-
-#keypad .datos-articulo {
-    flex: 1;
-    min-width: 0;
-}
-
-.compatibilidad,
-.pedido .precio-version,
-#catalogo .precio,
-.pedido button {
+.precio-version,
+.importe strong,
+#articulos-seleccionados .subtotal {
     font-family: "IBM Plex Mono", "Courier New", monospace;
 }
 
-.compatibilidad {
-    margin: 0 0 0.75rem;
-    font-size: 0.8rem;
-    text-transform: uppercase;
+.compra-articulo {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
 }
 
-#keypad h2 { font-size: 3.15rem; }
+.pedido .precio {
+    font-family: "IBM Plex Mono Precios", "IBM Plex Mono", monospace;
+    font-size: 1.1rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
 
 .pedido fieldset {
     min-width: 0;
@@ -109,56 +52,28 @@
     font-weight: bold;
 }
 
-.opcion-version {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    padding: 0.4rem 0;
-    border-top: 1px solid #ccc;
-    cursor: pointer;
-}
-
-.opcion-version:last-of-type { border-bottom: 1px solid #ccc; }
-
-.opcion-version input {
-    width: 1rem;
-    height: 1rem;
-    margin: 0;
-    padding: 0;
-    accent-color: #111;
-}
-
-.opcion-version input:checked + span { font-weight: bold; }
-
-.precio-version {
-    margin-left: auto;
-    font-size: 1rem;
-    white-space: nowrap;
-}
-
-#descripcion-montaje { margin: 0.8rem 0 0; }
-
+/* Selector de color del Key Pad y de las carcasas. */
 .opciones-breves {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
 }
 
-.opcion-breve { position: relative; }
+.opcion-breve {
+    position: relative;
+}
 
 .opcion-breve > input {
     position: absolute;
     width: 1px;
     height: 1px;
     margin: 0;
-    padding: 0;
     opacity: 0;
 }
 
 .opcion-breve > span {
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: 0.45rem;
     padding: 0.5rem 0.8rem;
     border: 1px solid #bdbdbd;
@@ -176,65 +91,112 @@
     outline-offset: 2px;
 }
 
-.muestra-color {
-    display: inline-block;
+.negro {
+    background: #181818;
+}
+
+.blanco {
+    background: white;
+}
+
+.azul {
+    background: #26699a;
+}
+
+.rojo {
+    background: #ad3434;
+}
+
+
+/* Botones del pedido */
+
+/* Estilo común de «Añadir al carrito», «Añadir», «Vaciar carrito» y «Quitar». */
+.pedido button {
+    border: 1px solid #292929;
+    padding: 0.75rem 1.35rem;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+/* «Vaciar carrito» está desactivado cuando el carrito está vacío. */
+.pedido button:disabled {
+    border-color: #aaa;
+    color: #777;
+}
+
+/* «Quitar» lleva menos espacio interior para caber en la fila del artículo. */
+#articulos-seleccionados button {
+    padding: 0.35rem 0.6rem;
+}
+
+
+/* Configurador del Key Pad */
+
+#key-pad {
+    display: flex;
+    align-items: center;
+    gap: 5%;
+    padding: 3.25rem 4.54%;
+    border-bottom: 1px solid #ccc;
+}
+
+#key-pad figure {
+    flex: 0 1 40%;
+    min-width: 0;
+}
+
+#key-pad img {
+    width: 100%;
+    aspect-ratio: 1;
+}
+
+.opcion-version {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.4rem 0;
+    border-top: 1px solid #ccc;
+    cursor: pointer;
+}
+
+.opcion-version:last-of-type {
+    border-bottom: 1px solid #ccc;
+}
+
+.opcion-version input {
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    accent-color: #111;
+}
+
+.opcion-version input:checked + span {
+    font-weight: bold;
+}
+
+.precio-version {
+    margin-left: auto;
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+#key-pad .elegir-carcasa-color {
     width: 0.85rem;
     height: 0.85rem;
     border: 1px solid #bdbdbd;
 }
 
-.muestra-negro { background: #181818; }
-.muestra-blanco { background: white; }
-.muestra-azul { background: #26699a; }
-.muestra-rojo { background: #ad3434; }
-
-.compra-articulo {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-}
-
-#keypad .compra-articulo {
+#key-pad .compra-articulo {
     justify-content: space-between;
     margin-top: 1.6rem;
     padding-top: 1.25rem;
     border-top: 1px solid #ccc;
 }
 
-.pedido .precio {
-    margin: 0;
-    font-weight: bold;
-    white-space: nowrap;
-}
+/* Catálogo de accesorios */
 
-#keypad .precio {
-    font-size: 2.15rem;
-    letter-spacing: -0.04em;
-}
-
-.pedido button {
-    border: 1px solid #292929;
-    padding: 0.75rem 1.35rem;
-    font-size: 0.85rem;
-    line-height: 1.4;
-    text-transform: uppercase;
-}
-
-.pedido button:disabled {
-    border-color: #aaa;
-    color: #777;
-}
-
-.cabecera-accesorios { padding: 2.5rem 4.54%; }
-.cabecera-accesorios h2 { font-size: 2.5rem; }
-
-#catalogo {
-    display: flex;
-    flex-wrap: wrap;
-}
-
-#catalogo .articulo {
+/* Tres accesorios por fila. */
+#accesorio .articulo {
     display: flex;
     flex-direction: column;
     width: 33.3333%;
@@ -245,33 +207,34 @@
     cursor: grab;
 }
 
-#catalogo .articulo:nth-child(3n) { border-right: 0; }
+#accesorio .articulo:nth-child(3n) {
+    border-right: 0;
+}
 
-#catalogo .foto-articulo img {
+#accesorio img {
     width: 100%;
     height: 9rem;
     margin-bottom: 1.1rem;
 }
 
-#catalogo .datos-articulo {
+#accesorio .datos-articulo {
     display: flex;
     flex-direction: column;
     flex: 1;
 }
 
-#catalogo h3 {
+#accesorio h3 {
     margin: 0 0 0.45rem;
     font-size: 1.28rem;
     line-height: 1.2;
     letter-spacing: -0.02em;
-    text-transform: none;
 }
 
-#catalogo .selector-colores { margin: 0; }
+#accesorio fieldset {
+    margin: 0;
+}
 
-/* Las muestras pequeñas conservan el nombre del color para lectores de pantalla. */
-#catalogo .selector-colores legend,
-#catalogo .nombre-color {
+#accesorio legend {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -279,23 +242,35 @@
     white-space: nowrap;
 }
 
-#catalogo .opciones-breves { gap: 0.12rem; }
-#catalogo .opcion-breve > span { padding: 0.23rem; border-color: transparent; }
-#catalogo .opcion-breve input:checked + span { border-color: #111; }
+#accesorio .opcion-breve {
+    padding: 0.25rem;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
 
-#catalogo .compra-articulo {
+/* Cada muestra es un recuadro. La opción seleccionada lleva un contorno. */
+#accesorio .elegir-carcasa-color {
+    width: 2.5rem;
+    height: 1.375rem;
+    margin-bottom: 0.6rem;
+}
+
+#accesorio input:checked + .elegir-carcasa-color {
+    outline: 1px solid #111;
+    outline-offset: 0.25rem;
+}
+
+#accesorio input:focus-visible + .elegir-carcasa-color {
+    outline: 2px solid #111;
+    outline-offset: calc(0.25rem + 3px);
+}
+
+#accesorio .compra-articulo {
     margin-top: auto;
     padding-top: 0.8rem;
 }
 
-#catalogo .precio { font-size: 1.1rem; }
-#catalogo button { min-width: 6rem; }
-
-.carrito {
-    flex: 1;
-    min-width: 0;
-    border-left: 1px solid #ccc;
-}
+/* Carrito */
 
 .contenido-carrito {
     position: sticky;
@@ -305,10 +280,23 @@
     padding: 3.75rem 9% 2rem;
 }
 
-.carrito h2 { font-size: 2.1rem; }
-#vacio { margin: 1.2rem 0; }
+#articulos-seleccionados li {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    padding: 1rem 0;
+    border-top: 1px solid #ccc;
+    font-size: 0.9rem;
+}
 
-.zona-suelta {
+#articulos-seleccionados img {
+    width: 3rem;
+    height: 3rem;
+    object-fit: contain;
+}
+
+.zona-carrito {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -318,7 +306,12 @@
     text-align: center;
 }
 
-.carrito.sobre .zona-suelta {
+#carrito.sobre .contenido-carrito {
+    outline: 2px solid #161616;
+    outline-offset: -2px;
+}
+
+#carrito.sobre .zona-carrito {
     border: 1px solid black;
     background: #161616;
     color: white;
@@ -337,33 +330,5 @@
 }
 
 .importe strong {
-    font-family: "IBM Plex Mono", "Courier New", monospace;
     white-space: nowrap;
 }
-
-#lineas {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-#lineas li {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.55rem;
-    padding: 1rem 0;
-    border-top: 1px solid #ccc;
-    font-size: 0.9rem;
-}
-
-#lineas img { width: 3rem; height: 3rem; object-fit: contain; }
-#lineas .resumen-articulo { width: calc(100% - 3.55rem); }
-#lineas .variante { margin: 0; }
-#lineas input { width: 3.5rem; padding: 0.35rem; }
-#lineas .subtotal { font-family: "IBM Plex Mono", "Courier New", monospace; }
-#lineas button { padding: 0.35rem 0.6rem; }
-
-#lineas .error { width: 100%; color: #9c2921; }
-#lineas input[aria-invalid="true"] { border-color: #9c2921; }
-.pedido [hidden] { display: none; }

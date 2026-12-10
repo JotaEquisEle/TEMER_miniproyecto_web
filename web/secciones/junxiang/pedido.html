@@ -1,226 +1,197 @@
 <!doctype html>
 <html lang="es">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Simular pedido - Key Pad</title>
-    <link rel="stylesheet" href="../../css/alejandro/estilos.css">
-    <link rel="stylesheet" href="../../css/junxiang/pedido.css">
-    <script src="../../js/junxiang/catalogo.js" defer></script>
-    <script src="../../js/junxiang/carrito.js" defer></script>
-</head>
-<body>
-    <header id="cabecera-sitio">
-        <iframe class="marco-cabecera" src="header.html#pedido" title="Navegación principal"></iframe>
-    </header>
+    <head>
+        <!--
+            El elemento meta define varios tipos de metadatos sobre el documento.
+            Se usan para especificar la codificación, descripción de la  página, palabras claves, 
+                autor del documento y configuración de la ventana (viewport)
+            Setting the viewport to make your website look good on all devices
+        -->
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="author" content="Junxiang Lin">
+        <meta name="description" content="Sección del pedido del producto">
 
-    <main>
-        <div class="cabecera-pedido">
-            <h1>Simular pedido</h1>
-            <p>Configura el Key Pad y añade los accesorios que necesites<br>Los precios son orientativos</p>
-        </div>
+        <!-- Nombre del documento que aparece en la ventana del navegador -->
+        <title>Simulación de pedido</title>
 
-        <div class="pedido">
-            <div class="productos-pedido">
-                <article class="articulo" id="keypad" aria-labelledby="nombre-keypad">
-                    <figure class="foto-articulo">
-                        <img src="../../img/pedido/acabados/keypad-negro.webp" alt="Key Pad montado con carcasa negra">
-                        <img class="detalle-carcasa" alt="" hidden>
-                    </figure>
-                    <div class="datos-articulo">
-                        <p class="compatibilidad">Compatible con Icom IC-7300</p>
-                        <h2 id="nombre-keypad">Key Pad</h2>
-                        <div class="opciones-articulo">
-                            <fieldset aria-describedby="descripcion-montaje">
-                                <legend>Elige la versión</legend>
-                                <label class="opcion-version">
-                                    <input type="radio" name="montaje" value="montado" checked>
-                                    <span>Montado</span><strong class="precio-version"></strong>
-                                </label>
-                                <label class="opcion-version">
-                                    <input type="radio" name="montaje" value="sin-componentes">
-                                    <span>Placa sin componentes</span><strong class="precio-version"></strong>
-                                </label>
-                                <label class="opcion-version">
-                                    <input type="radio" name="montaje" value="kit">
-                                    <span>Kit para soldar</span><strong class="precio-version"></strong>
-                                </label>
-                                <p id="descripcion-montaje" aria-live="polite"></p>
-                            </fieldset>
-                            <fieldset class="selector-colores">
-                                <legend>Color de la carcasa</legend>
-                                <div class="opciones-breves">
-                                    <label class="opcion-breve" title="Negro">
-                                        <input type="radio" name="keypad-color" class="color-carcasa" value="negro" checked>
-                                        <span><i class="muestra-color muestra-negro" aria-hidden="true"></i><span class="nombre-color">Negro</span></span>
-                                    </label>
-                                    <label class="opcion-breve" title="Blanco">
-                                        <input type="radio" name="keypad-color" class="color-carcasa" value="blanco">
-                                        <span><i class="muestra-color muestra-blanco" aria-hidden="true"></i><span class="nombre-color">Blanco</span></span>
-                                    </label>
-                                    <label class="opcion-breve" title="Azul">
-                                        <input type="radio" name="keypad-color" class="color-carcasa" value="azul">
-                                        <span><i class="muestra-color muestra-azul" aria-hidden="true"></i><span class="nombre-color">Azul</span></span>
-                                    </label>
-                                    <label class="opcion-breve" title="Rojo">
-                                        <input type="radio" name="keypad-color" class="color-carcasa" value="rojo">
-                                        <span><i class="muestra-color muestra-rojo" aria-hidden="true"></i><span class="nombre-color">Rojo</span></span>
-                                    </label>
-                                </div>
-                            </fieldset>
-                        </div>
-                        <div class="compra-articulo">
-                            <p class="precio" aria-live="polite"></p>
-                            <button type="button">Añadir al carrito</button>
-                        </div>
-                    </div>
-                </article>
+        <link rel="stylesheet" href="../../css/alejandro/estilos.css">
+        <link rel="stylesheet" href="../../css/junxiang/pedido.css">
+    </head>
 
-                <section class="catalogo-pedido" aria-labelledby="titulo-accesorios">
-                    <div class="cabecera-accesorios">
-                        <h2 id="titulo-accesorios">Accesorios</h2>
-                        <p>Añade un artículo o arrástralo al carrito</p>
-                    </div>
-                    <div id="catalogo">
-                        <article class="articulo" id="pedal" data-precio="1900" draggable="true">
-                            <figure class="foto-articulo">
-                                <img src="../../img/pedido/pedal-ptt.webp" alt="" draggable="false">
-                            </figure>
-                            <div class="datos-articulo">
-                                <h3>Pedal PTT</h3>
-                                <div class="compra-articulo">
-                                    <p class="precio"></p>
-                                    <button type="button">Añadir</button>
-                                </div>
-                            </div>
-                        </article>
-                        <article class="articulo" id="microfono" data-precio="2900" draggable="true">
-                            <figure class="foto-articulo">
-                                <img src="../../img/pedido/microfono-externo.webp" alt="" draggable="false">
-                            </figure>
-                            <div class="datos-articulo">
-                                <h3>Micrófono externo</h3>
-                                <div class="compra-articulo">
-                                    <p class="precio"></p>
-                                    <button type="button">Añadir</button>
-                                </div>
-                            </div>
-                        </article>
-                        <article class="articulo" id="cable" data-precio="900" draggable="true">
-                            <figure class="foto-articulo">
-                                <img src="../../img/pedido/cable.jpg" alt="" draggable="false">
-                            </figure>
-                            <div class="datos-articulo">
-                                <h3>Cable jack de 3,5 mm</h3>
-                                <div class="compra-articulo">
-                                    <p class="precio"></p>
-                                    <button type="button">Añadir</button>
-                                </div>
-                            </div>
-                        </article>
-                        <article class="articulo" id="funda" data-precio="1200" draggable="true">
-                            <figure class="foto-articulo">
-                                <img src="../../img/pedido/funda.jpg" alt="" draggable="false">
-                            </figure>
-                            <div class="datos-articulo">
-                                <h3>Funda de transporte</h3>
-                                <div class="compra-articulo">
-                                    <p class="precio"></p>
-                                    <button type="button">Añadir</button>
-                                </div>
-                            </div>
-                        </article>
-                        <article class="articulo" id="carcasa-superior" data-precio="800" draggable="true">
-                            <figure class="foto-articulo">
-                                <img src="../../img/pedido/acabados/carcasa-superior-negro.webp" alt="" draggable="false">
-                            </figure>
-                            <div class="datos-articulo">
-                                <h3>Carcasa superior</h3>
-                                <div class="opciones-articulo">
-                                    <fieldset class="selector-colores">
-                                        <legend>Color de la carcasa</legend>
-                                        <div class="opciones-breves">
-                                            <label class="opcion-breve" title="Negro">
-                                                <input type="radio" name="carcasa-superior-color" class="color-carcasa" value="negro" checked>
-                                                <span><i class="muestra-color muestra-negro" aria-hidden="true"></i><span class="nombre-color">Negro</span></span>
-                                            </label>
-                                            <label class="opcion-breve" title="Blanco">
-                                                <input type="radio" name="carcasa-superior-color" class="color-carcasa" value="blanco">
-                                                <span><i class="muestra-color muestra-blanco" aria-hidden="true"></i><span class="nombre-color">Blanco</span></span>
-                                            </label>
-                                            <label class="opcion-breve" title="Azul">
-                                                <input type="radio" name="carcasa-superior-color" class="color-carcasa" value="azul">
-                                                <span><i class="muestra-color muestra-azul" aria-hidden="true"></i><span class="nombre-color">Azul</span></span>
-                                            </label>
-                                            <label class="opcion-breve" title="Rojo">
-                                                <input type="radio" name="carcasa-superior-color" class="color-carcasa" value="rojo">
-                                                <span><i class="muestra-color muestra-rojo" aria-hidden="true"></i><span class="nombre-color">Rojo</span></span>
-                                            </label>
-                                        </div>
-                                    </fieldset>
-                                </div>
-                                <div class="compra-articulo">
-                                    <p class="precio"></p>
-                                    <button type="button">Añadir</button>
-                                </div>
-                            </div>
-                        </article>
-                        <article class="articulo" id="carcasa-inferior" data-precio="600" draggable="true">
-                            <figure class="foto-articulo">
-                                <img src="../../img/pedido/acabados/carcasa-inferior-negro.webp" alt="" draggable="false">
-                            </figure>
-                            <div class="datos-articulo">
-                                <h3>Carcasa inferior</h3>
-                                <div class="opciones-articulo">
-                                    <fieldset class="selector-colores">
-                                        <legend>Color de la carcasa</legend>
-                                        <div class="opciones-breves">
-                                            <label class="opcion-breve" title="Negro">
-                                                <input type="radio" name="carcasa-inferior-color" class="color-carcasa" value="negro" checked>
-                                                <span><i class="muestra-color muestra-negro" aria-hidden="true"></i><span class="nombre-color">Negro</span></span>
-                                            </label>
-                                            <label class="opcion-breve" title="Blanco">
-                                                <input type="radio" name="carcasa-inferior-color" class="color-carcasa" value="blanco">
-                                                <span><i class="muestra-color muestra-blanco" aria-hidden="true"></i><span class="nombre-color">Blanco</span></span>
-                                            </label>
-                                            <label class="opcion-breve" title="Azul">
-                                                <input type="radio" name="carcasa-inferior-color" class="color-carcasa" value="azul">
-                                                <span><i class="muestra-color muestra-azul" aria-hidden="true"></i><span class="nombre-color">Azul</span></span>
-                                            </label>
-                                            <label class="opcion-breve" title="Rojo">
-                                                <input type="radio" name="carcasa-inferior-color" class="color-carcasa" value="rojo">
-                                                <span><i class="muestra-color muestra-rojo" aria-hidden="true"></i><span class="nombre-color">Rojo</span></span>
-                                            </label>
-                                        </div>
-                                    </fieldset>
-                                </div>
-                                <div class="compra-articulo">
-                                    <p class="precio"></p>
-                                    <button type="button">Añadir</button>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                </section>
-                <noscript><p>Activa JavaScript para simular el pedido.</p></noscript>
+    <body>
+        <header id="cabecera-sitio">
+            <iframe class="marco-cabecera" src="header.html#pedido" title="Navegación principal"></iframe>
+        </header>
+
+        <main>
+            <div style="padding: 3rem 4%; border-bottom: 1px solid #ccc;"> <!-- Separación de 3rem arriba/abajo, separación del 4% derec/izq, borde agregado -->
+                <h1>Simular pedido</h1>
+                <p style="font-size: 1.5rem;">
+                    Configura el Key Pad y añade los accesorios que necesites<br>
+                    Todas las imágenes han sido generadas por inteligencia artificial
+                </p>
             </div>
 
-            <aside class="carrito" id="carrito" aria-labelledby="titulo-carrito" tabindex="-1">
-                <div class="contenido-carrito">
-                    <h2 id="titulo-carrito">Mi carrito</h2>
-                    <p id="vacio">El carrito está vacío</p>
-                    <ul id="lineas"></ul>
-                    <div class="zona-suelta">Suelta aquí los accesorios</div>
-                    <p class="importe" aria-live="polite">Total <strong id="total">0,00 €</strong></p>
-                    <button id="reiniciar" type="button" disabled>Vaciar carrito</button>
+            <!-- 
+                La clase pedido contiene dos elementos, el primero es la sección de los productos y el segundo es el carrito (carrito)
+            -->
+            <div class="pedido">
+                <!--
+                    La zona de la tienda ocupa el 70% del ancho, agregamos un borde a la derecha para separar visualmente del carrito
+                    Dentro de la tienda tenemos dos bloques:
+                        -Uno que contiene el articulo principal (Key Pad)
+                        -La sección de accesorios contiene el título y un div con id="accesorio", donde catalogo.js crea las seis tarjetas, a partir de datos.js
+                -->
+                <div style="width: 70%; border-right: 1px solid #ccc;"> <!-- borde agregado -->
+                    <article class="articulo" id="key-pad">
+                        <figure></figure>
+                        
+                        <div>
+                            <p id="compatibilidad" style="font-family: 'IBM Plex Mono'"></p>
+
+                            <h2></h2>
+                            
+                            <fieldset>
+                                <legend>Elige la versión</legend>
+
+                                <div id="versiones"></div>
+                                <p id="montaje" style="margin: 0.8rem 0 0;"></p>
+                            </fieldset>
+
+                            <fieldset>
+                                <legend>Color de la carcasa</legend>
+                                <div class="opciones-breves"></div>
+                            </fieldset>
+
+                            <div class="compra-articulo">
+                                <p class="precio" style="font-size: 2.2rem;"></p> <!-- Este numero tiene el doble de tamaño que el normal (1.1rem) -->
+                                <button type="button">Añadir al carrito</button>
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <!-- 
+                        La sección contiene el título y el contenedor de los seis accesorios
+                        En lasas dos carcasas, un fieldset agrupa los cuatro colores. 
+                    -->
+                    <section>
+                        <div style="padding: 3rem 4%; border-bottom: 1px solid #ccc;"> <!-- 3rem arriba/abajo y 4% derec/izq, borde agregado -->
+                            <h2>Accesorios</h2>
+                            <p>Añade un artículo o arrástralo al carrito</p>
+                        </div>
+
+                        <!--
+                            En datos.js guardamos los datos de los 6 accesorios, con catalogo.js creamos la tarjeta y la añadimos al div con id="accesorio"
+
+                            Los 6 artículos son arrastrables (draggable="true"), por tanto, es el recuadro entero el arrastrable
+                            En la imagen de cada artículo se pone draggable="false", ya que por default es arrastrable
+
+                            Los 4 primeros artículos tienen la misma estructura:
+
+                                <article class="articulo" id="cable" draggable="true">
+                                    <figure>
+                                        <img src="../../img/pedido/cable.webp" alt="Cable jack de 3,5 mm" draggable="false">
+                                    </figure>
+                                    <div class="datos-articulo">
+                                        <h3>Cable jack de 3,5 mm</h3>
+                                        <div class="compra-articulo">
+                                            <p class="precio">9,00 €</p>
+                                            <button type="button" aria-label="Añadir Cable jack de 3,5 mm">Añadir</button>
+                                        </div>
+                                    </div>
+                                </article>
+
+                            El nombre, la foto y el precio salen de datos.js
+
+                            Los 2 últimos artículos son las carcasas, misma estructura que los anteriores, pero entre el nombre y el precio 
+                            añadimos un fieldset para elegir el color
+                            Por ejemplo, la carcasa superior queda así:
+
+                                <article class="articulo" id="carcasa-superior" draggable="true">
+                                    <figure>
+                                        <img src="../../img/pedido/acabados/carcasa-superior-negro.webp" alt="Carcasa superior, Negro" draggable="false">
+                                    </figure>
+                                    <div class="datos-articulo">
+                                        <h3>Carcasa superior</h3>
+                                        <fieldset>
+                                            <legend>Color carcasa superior</legend>
+                                            <div class="opciones-breves">
+                                                <label class="opcion-breve" title="Negro">
+                                                    <input type="radio" name="carcasa-superior-color" class="color-carcasa" value="negro">
+                                                    <span class="elegir-carcasa-color negro"></span> Negro
+                                                </label>
+                                                <label class="opcion-breve" title="Blanco">
+                                                    <input type="radio" name="carcasa-superior-color" class="color-carcasa" value="blanco">
+                                                    <span class="elegir-carcasa-color blanco"></span> Blanco
+                                                </label>
+                                                <label class="opcion-breve" title="Azul">
+                                                    <input type="radio" name="carcasa-superior-color" class="color-carcasa" value="azul">
+                                                    <span class="elegir-carcasa-color azul"></span> Azul
+                                                </label>
+                                                <label class="opcion-breve" title="Rojo">
+                                                    <input type="radio" name="carcasa-superior-color" class="color-carcasa" value="rojo">
+                                                    <span class="elegir-carcasa-color rojo"></span> Rojo
+                                                </label>
+                                            </div>
+                                        </fieldset>
+                                        <div class="compra-articulo">
+                                            <p class="precio">8,00 €</p>
+                                            <button type="button" aria-label="Añadir Carcasa superior">Añadir</button>
+                                        </div>
+                                    </div>
+                                </article>
+                        -->
+                        <div id="accesorio" style="display: flex; flex-wrap: wrap;"> 
+                            <!-- 
+                                En #accesorio .articulo pusimos width a 1/3 para que cada tarjeta ocupe 1/3 del ancho del contenedor
+                                En style, display: flex coloca las tarjetas en fila y flex-wrap: wrap permite que la cuarta pase a la siguiente fila
+                            -->
+                        </div>
+                    </section>
                 </div>
-            </aside>
-        </div>
 
-    </main>
+                <!--
+                    Como el bloque de la tienda ocupa el 70% del ancho, para el carrito, usamos flex: 1 para que ocupe el resto del ancho, también podríamos haber usado width: 30% en vez de flex: 1
+                -->
+                <aside id="carrito" tabindex="-1" style="flex: 1">
+                    <div class="contenido-carrito">
+                        <h2>
+                            Mi carrito
+                        </h2>
 
-    <footer id="pie-sitio">
-        <iframe class="marco-pie" src="../alejandro/footer.html#pedido" title="Pie de página y boletín"></iframe>
-    </footer>
-</body>
+                        <p id="vacio" style="font-weight: bold;">
+                            El carrito está vacío
+                        </p>
+
+                        <ul id="articulos-seleccionados" style="padding: 0;"></ul>
+
+                        <div class="zona-carrito">
+                            Arrastra y suelta aquí el accesorio <br><br>
+                            O pulsa el Añadir
+                        </div>
+
+                        <p class="importe">
+                            Total <strong id="total">0,00 &#8364;</strong>
+                        </p>
+
+                        <button id="reiniciar" type="button" disabled>
+                            Vaciar carrito
+                        </button>
+                    </div>
+                </aside>
+            </div>
+        </main>
+
+        <footer>
+            <iframe class="marco-pie" src="../alejandro/footer.html#pedido" title="Pie de página y boletín"></iframe>
+        </footer>
+
+        <!-- 
+            Cargados los scripts en la final
+        -->
+        <script src="../../js/junxiang/datos.js"></script>
+        <script src="../../js/junxiang/catalogo.js"></script>
+        <script src="../../js/junxiang/carrito.js"></script>
+    </body>
 </html>
