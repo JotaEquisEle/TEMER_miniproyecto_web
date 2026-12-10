@@ -145,3 +145,98 @@
 }
 
 
+
+
+
+
+.formulario {
+    padding: 3rem 3.3333%;
+    border-top: 1px solid #cdcdcd;
+}
+
+.formulario h2 {
+    margin: 0 0 1.5rem;
+    font-size: 1.875rem;
+    line-height: 1.45;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+}
+
+.campo {
+    margin-bottom: 1.25rem;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font: bold 1.1rem Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: #141414;
+}
+
+.campo input,
+.campo textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid #cdcdcd;
+    border-radius: 0;               /* el resto de la página no usa radios */
+    background: transparent;
+    color: #141414;
+    font: 1.1rem Arial, sans-serif;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+    color: #888;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+    outline: none;
+    border-color: #101010;      
+}
+
+.campo textarea {
+    resize: vertical;
+    min-height: 8rem;
+}
+
+.formulario button[type="submit"] {
+    padding: 1.1rem 3.3333%;
+    border: 1px solid #101010;
+    background: #101010;
+    color: #fff;
+    font: bold 1.2rem Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.formulario button[type="submit"]:hover {
+    background: #e2e2e2;
+    color: #101010;
+}
+
+.formulario button[type="submit"]:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -5px;
+}
+
+.mensaje-formulario {
+    margin: 0.75rem 0 0;
+    font-size: 0.95rem;
+    font-weight: bold;
+    display: block;
+}
+
+.mensaje-formulario.error {
+    color: #d9534f;
+}
+
+.mensaje-formulario.exito {
+    color: #28a745;
+}

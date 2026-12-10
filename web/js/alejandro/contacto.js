@@ -79,3 +79,28 @@ for (const tecla of teclasOsciloscopio) {
 }
 
 
+document.addEventListener('DOMContentLoaded', () => {
+  const formulario = document.getElementById('formulario');
+  const comentario = document.getElementById('comentario');
+  const mensaje = document.getElementById('mensaje-formulario');
+  const carac_min = 50;
+
+  if (!formulario || !comentario || !mensaje) return;
+
+  formulario.addEventListener('submit', (e) => {
+    e.preventDefault();// Como para que quede bonita la pagina de contacto se decidio poner un formulario pero no un backend, evitamos que todo explote con esto
+
+    const longitud = comentario.value.trim().length;
+
+    if (longitud < carac_min) {
+      mensaje.textContent =
+        `El comentario debe tener al menos ${carac_min} caracteres. Actualmente tiene ${longitud}.`;
+      mensaje.className = 'mensaje-formulario error';
+      comentario.focus();
+    } else {
+      mensaje.textContent = 'Comentario enviado, estaremos en contacto.';
+      mensaje.className = 'mensaje-formulario exito';
+      formulario.reset();
+    }
+  });
+});
