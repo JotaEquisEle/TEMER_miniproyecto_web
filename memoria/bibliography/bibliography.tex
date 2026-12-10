@@ -1,0 +1,17 @@
+\clearpage
+\pagestyle{sections}
+
+% Bibliografía a una columna, con entradas legibles y URL que puedan partirse.
+\begingroup
+    \footnotesize
+    \raggedright
+    \sloppy
+    \emergencystretch=1em
+    \setcounter{biburlnumpenalty}{9000}
+    \setcounter{biburlucpenalty}{9000}
+    \setcounter{biburllcpenalty}{9000}
+    \setlength{\bibitemsep}{1em}
+
+    \phantomsection
+    \printbibliography[heading=bibintoc,title={Bibliografía}]
+\endgroup

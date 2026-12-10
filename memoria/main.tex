@@ -1,0 +1,43 @@
+\documentclass[titlepage,12pt]{article}
+
+\newcommand{\reportTitleES}{Página web\texorpdfstring{\\}{. }Tienda online del Key Pad}
+\newcommand{\reportTitleShort}{Tienda web del Key Pad}
+\newcommand{\reportYear}{Curso 2026/2027}
+
+\newcommand{\reportSubject}{Programación Web y Sistemas Inmersivos}
+\newcommand{\reportType}{Memoria del miniproyecto web}
+\newcommand{\reportAuthors}{%
+    Junxiang Lin,
+    Alejandro Bataller Sastre,
+    Ruben Verdeguer Asensio,
+    Taylor Rodríguez Cuellar}
+
+\usepackage{style/packages}
+\usepackage{style/colours}
+\usepackage{style/commands}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+% Para compilar solo una parte después de una compilación completa:
+% \includeonly{content/section/0_section}
+
+\begin{document}
+\raggedbottom
+
+\include{opening/titlepage}
+
+\pagenumbering{Roman}
+\setcounter{page}{2}
+
+% \include{opening/abstract}
+\include{opening/index}
+
+\include{content/section/0_section}
+
+% Descomenta esta línea para mostrar la bibliografía.
+% \include{bibliography/bibliography}
+
+% \include{content/appendix/0_appendix}
+
+\end{document}

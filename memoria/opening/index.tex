@@ -1,0 +1,37 @@
+\pagestyle{plain}
+\phantomsection
+\tableofcontents
+
+\vspace{3mm}
+\section*{Aplicación de las prácticas de laboratorio}
+\begingroup
+    \renewcommand{\arraystretch}{1.18}
+    \noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+        \toprule
+        \textbf{Práctica} & \textbf{Concepto aplicado} & \textbf{Ejemplo} \\
+        \midrule
+        1. WebTechs & Navegación entre documentos & \autoref{fig:menu} \\
+        2. Panel de cámaras & Selectores y distribución de cajas & \autoref{sec:pedido} (pág.~\pageref{subsec:css}) \\
+        3. Gestión de cámaras & Búsqueda en un vector de objetos & \autoref{fig:configurador} \\
+        4. Gestión de vuelos & Detección de duplicados & \autoref{fig:boletin} \\
+        5. Solitario (sesión 1) & Creación de elementos & \autoref{sec:producto} (pág.~\pageref{subsec:dom}) \\
+        5. Solitario (sesión 2) & Arrastre de elementos & \autoref{sec:pedido} (pág.~\pageref{subsec:arrastre}) \\
+        \bottomrule
+    \end{tabular*}
+\endgroup
+
+\vspace{3mm}
+\section*{Interacciones de las cuatro páginas}
+\begingroup
+    \renewcommand{\arraystretch}{1.18}
+    \noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+        \toprule
+        \textbf{Página y acción} & \textbf{Resultado} \\
+        \midrule
+        Inicio · Abrir una pregunta & Aparece la respuesta (\autoref{fig:faq}). \\
+        Producto · Cambiar de vista & Se recolocan los doce puntos (\autoref{fig:vistas}). \\
+        Contacto · Elegir un canal & Cambia el estilo de la pestaña (\autoref{fig:canal}). \\
+        Simular pedido · Soltar un pedal & El carrito actualiza el total (\autoref{fig:pedido}). \\
+        \bottomrule
+    \end{tabular*}
+\endgroup

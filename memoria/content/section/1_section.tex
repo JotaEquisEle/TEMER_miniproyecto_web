@@ -1,0 +1,91 @@
+\section{Diseño de la interfaz y estructura HTML}
+\label{sec:estructura}
+
+\subsection{Prueba de diseño en Figma}
+\label{subsec:figma}
+
+Antes de programar la tienda del Key Pad, un teclado para una emisora de radio, hicimos una prueba de diseño en Figma. La \autoref{fig:figmaInicio} muestra la interfaz y las reglas de diseño que usamos para la maquetación de la página web.
+
+\begin{figure}[H]
+    \centering
+    % Se conserva la cuadrícula de trabajo y la etiqueta «Prueba 2».
+    \includegraphics[trim=0bp 336bp 0bp 0bp,clip,width=.49\linewidth]{images/figma_disenyo_pag.png}\hfill
+    \includegraphics[width=.49\linewidth]{images/inicio.jpg}
+    \caption{Diseño de Inicio en Figma y resultado final en el navegador.}
+    \label{fig:figmaInicio}
+\end{figure}
+
+\subsubsection{Traslado de colores y medidas a CSS}
+
+\noindent
+\begin{minipage}[c]{.605\linewidth}
+    \raggedright
+    Partimos de los dos estilos de color de la \autoref{fig:medidas}.
+
+    En la regla de \texttt{body} de \texttt{estilos.css} conservamos el gris del fondo y ajustamos el negro del texto, con ello definimos los colores comunes a las cuatro páginas en un único fichero.
+
+    En Figma, el bloque de presentación de \emph{Inicio} medía \(1440 \times 871\) píxeles, por lo que su altura equivalía aproximadamente al 60,5\,\% de su ancho. Para mantener esa proporción, aplicamos:
+\end{minipage}\hfill
+\begin{minipage}[c]{.365\linewidth}
+    \centering
+    \captionsetup{type=figure}
+    % Dos detalles del mismo panel. Se conservan los estilos con nombre.
+    \includegraphics[trim=1194bp 208bp 8bp 692bp,clip,width=\linewidth]{images/figma_disenyo_pag3.png}\par
+    \includegraphics[trim=1194bp 623bp 8bp 318bp,clip,width=\linewidth]{images/figma_disenyo_pag3.png}
+    \caption{Panel de Figma.}\label{fig:medidas}
+\end{minipage}
+
+\begin{lstlisting}[style=css]
+    #presentacion {
+        ...
+        aspect-ratio: 100 / 60.5;
+    }
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    % Encuadre de las dos pantallas en el lienzo original.
+    \includegraphics[trim=98bp 646bp 128bp 24bp,clip,width=\linewidth]{images/figma_disenyo_pag2.png}
+    \caption{Diseños de las páginas de Contacto y Simular pedido.}
+    \label{fig:figmaPaginas}
+\end{figure}
+
+\Needspace{12\baselineskip}
+\subsection{Cabecera y pie de página}
+\label{subsec:html}
+
+Como en la práctica 1, enlazamos las páginas con una barra de navegación. Donde con \texttt{main} para el contenido de cada página y usamos dos marcos \texttt{iframe} para compartir la cabecera (\texttt{header.html}) y el pie (\texttt{footer.html}) en toda la tienda.
+
+\captura{menu}{El fondo oscuro indica la página actual que nos situamos.}{menu}
+
+\subsubsection{Navegación y rutas relativas}
+
+El elemento \texttt{nav} agrupa los enlaces de la \autoref{fig:menu}. Desde la carpeta de \texttt{header.html}, la ruta \mbox{\texttt{../../index.html}} sube dos niveles hasta llegar a Inicio. Con \texttt{target="\_parent"} abrimos el enlace en la ventana que contiene el marco.
+
+La \autoref{tab:menu} muestra cómo combinamos HTML, JavaScript y CSS para indicar qué página está abierta sin duplicar la cabecera.
+
+\begin{table}[H]
+    \centering\small
+    \renewcommand{\arraystretch}{1.17}
+    \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.754\linewidth}@{}}
+        \toprule
+        \textbf{Tecnología} & \textbf{Función en la cabecera de Inicio} \\
+        \midrule
+        HTML & La cabecera se carga con \texttt{header.html\#inicio}. El enlace a Inicio tiene el identificador \texttt{menu-inicio}. \\
+        \addlinespace[2pt]
+        JavaScript & \texttt{navegacion.js} lee el fragmento \texttt{\#inicio}, busca ese enlace y le asigna el atributo \texttt{aria-current="page"}. \\
+        \addlinespace[2pt]
+        CSS & Un selector de atributo aplica fondo oscuro y texto blanco al enlace marcado. Los demás conservan el estilo común. \\
+        \bottomrule
+    \end{tabular}
+    \caption{Cómo se destaca la página de Inicio en el menú.}
+    \label{tab:menu}
+\end{table}
+
+\subsubsection{Formulario del boletín}
+
+El pie reúne los enlaces a las páginas, las preguntas frecuentes y la ubicación. También incluye el formulario de la \autoref{fig:boletin}. Los atributos \texttt{required} y \texttt{type="email"} permiten comprobar que el campo contiene una dirección con formato de correo.
+
+\captura[.61]{boletin}{Aviso al introducir dos veces el mismo correo.}{boletin}
+
+En la práctica 4 comprobamos si un código de vuelo ya estaba registrado. En el boletín aplicamos esa idea al correo. Al recibir \texttt{submit}, \texttt{boletin.js} cancela el envío, quita los espacios de los extremos y pasa la dirección a minúsculas. Con \texttt{includes} comprobamos si ya está en el vector. La suscripción es simulada y la lista se pierde al recargar la página.

@@ -1,0 +1,19 @@
+# Archivos generados por LaTeX
+auxiliary_files/
+main.pdf
+main.synctex.gz
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.lof
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+.DS_Store

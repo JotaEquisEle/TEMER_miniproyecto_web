@@ -1,0 +1,56 @@
+\pagenumbering{roman}
+\setcounter{page}{1}
+\newgeometry{left=3cm,right=3cm,top=2.8cm,bottom=2.8cm}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+
+% Logotipos institucionales.
+\noindent
+\begin{minipage}[c]{0.36\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{opening/resources/logos/logo_upv.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.31\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{opening/resources/logos/logo_etsit.png}
+\end{minipage}\par
+
+\vspace*{20mm}
+
+{\Large\scshape Universitat Politècnica de València\par}
+
+\vspace*{15mm}
+
+{\Large\scshape Escuela Técnica Superior de Ingeniería de\\[2mm] Telecomunicación\par }
+
+\vspace*{18mm}
+
+% Título enmarcado por dos líneas horizontales.
+\rule{\textwidth}{1pt}\par
+\vspace*{6mm}
+\begin{minipage}{0.94\textwidth}
+    \centering
+    {\LARGE\bfseries\reportTitleES\par}
+\end{minipage}\par
+\vspace*{6mm}
+\rule{\textwidth}{1pt}\par
+
+\vspace*{16mm}
+
+{\large\scshape Autores\par}
+\vspace*{3mm}
+\parbox{0.85\textwidth}{\centering\Large\scshape\reportAuthorsLines}\par
+
+\vfill
+
+{\Large\reportType\par}
+\vspace*{2mm}
+{\large\reportSubject\par}
+\vspace*{6mm}
+{\large\reportYear\par}
+
+\end{titlepage}
+
+\restoregeometry

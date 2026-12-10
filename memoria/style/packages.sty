@@ -1,0 +1,50 @@
+% Paquetes generales de la plantilla ETSIT-UPV. Compilar con XeLaTeX.
+\usepackage[spanish,es-tabla,es-nolayout]{babel}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+
+\setmainfont{LibertinusSerif-Regular.otf}[
+    BoldFont={LibertinusSerif-Bold.otf},
+    ItalicFont={LibertinusSerif-Italic.otf},
+    BoldItalicFont={LibertinusSerif-BoldItalic.otf}
+]
+\setsansfont{LibertinusSans-Regular.otf}[
+    BoldFont={LibertinusSans-Bold.otf},
+    ItalicFont={LibertinusSans-Italic.otf}
+]
+\setmonofont{IBMPlexMono-Regular.otf}[
+    Scale=0.85,
+    BoldFont={IBMPlexMono-Bold.otf},
+    ItalicFont={IBMPlexMono-Italic.otf}
+]
+\setmathfont{LibertinusMath-Regular.otf}
+
+\usepackage[singlespacing]{setspace}
+\usepackage{amsmath}
+\usepackage[separate-uncertainty=true]{siunitx}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{float}
+\usepackage{listings}
+\usepackage[labelsep=endash,font={sf,small},format=plain,labelfont={bf,up}]{caption}
+\usepackage{subcaption}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{parskip}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage{appendix}
+\usepackage{etoolbox}
+
+% Soporte bibliográfico preparado; la lista se muestra desde main.tex con \include.
+\usepackage{csquotes}
+\usepackage[style=ieee,citestyle=ieee-comp,backend=biber]{biblatex}
+\addbibresource{bibliography/references.bib}
+
+\usepackage{hyperref}
+\usepackage{xurl}

@@ -1,0 +1,36 @@
+\Needspace{14\baselineskip}
+\section{Producto}
+\label{sec:producto}
+
+\subsection{Visor interactivo de la placa}
+\label{subsec:dom}
+
+El visor de la \autoref{fig:vistas} permite localizar los siete pulsadores y los cinco conectores del Key Pad tanto en la placa montada como en la placa desnuda.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.486\linewidth]{images/placa-montada.jpg}\hfill
+    \includegraphics[width=.486\linewidth]{images/placa-desnuda.jpg}
+    \caption{Memoria 1 sobre el pulsador y sobre su posición de soldadura.}
+    \label{fig:vistas}
+\end{figure}
+
+El navegador representa el HTML como un árbol, el modelo de objetos del documento (DOM). En la primera sesión de la práctica 5 creamos las cartas del solitario a partir de sus datos. Aquí usamos el mismo método para crear un botón por componente con \texttt{createElement} e insertarlo en el visor con \texttt{appendChild}. Al pulsarlo, actualizamos la ficha mediante \texttt{textContent}.
+
+Las fotos tienen encuadres distintos. En \texttt{datos-producto.js} guardamos dos pares de coordenadas por componente, uno por vista. En el \autoref{lst:puntos}, \texttt{forEach} recorre los doce botones y actualiza su posición en porcentajes del ancho y del alto de la imagen.
+
+\begin{lstlisting}[style=javascript,caption={Actualización de las coordenadas en \texttt{producto.js}.},label={lst:puntos}]
+function colocarPuntos(vista) {
+    puntos.forEach(function (punto) {
+        punto.elemento.style.left = punto.datos[vista].x + "%";
+        punto.elemento.style.top = punto.datos[vista].y + "%";
+    });
+}
+\end{lstlisting}
+
+Por ejemplo, al cambiar de vista, el botón \emph{Memoria 1} pasa del 41,9\,\% al 40,8\,\% del ancho y se mantiene al 29,5\,\% de la altura. La ficha vuelve a su estado inicial y podemos elegir otro componente.
+
+\subsection{Tabla de especificaciones técnicas}
+\label{subsec:tabla}
+
+Cada fila agrupa una característica y su valor. En el encabezado \texttt{th} escribimos «Dimensiones de la placa» y en la celda \texttt{td} indicamos \(95{,}25\,\unit{\milli\metre} \times 59{,}7\,\unit{\milli\metre}\). El atributo \mbox{\texttt{scope="row"}} permite asociar ese encabezado con los datos de la misma fila.

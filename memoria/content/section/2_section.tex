@@ -1,0 +1,59 @@
+\Needspace{14\baselineskip}
+\section{Inicio}
+\label{sec:inicio}
+
+En \emph{Inicio} presentamos el Key Pad y su despiece. Las preguntas frecuentes y el mapa ilustran dos formas de responder a un clic.
+
+\subsection{Eventos y preguntas frecuentes}
+\label{subsec:eventos}
+
+En \texttt{index.js} usamos \texttt{querySelectorAll} para localizar los seis botones de las preguntas frecuentes. Con \texttt{addEventListener} asociamos una función al clic de cada botón. Su atributo \mbox{\texttt{aria-controls}} identifica la respuesta correspondiente.
+
+\captura{preguntas}{Al abrir una pregunta, el signo más cambia a menos y aparece la respuesta.}{faq}
+
+Al hacer clic, guardamos si la pregunta estaba cerrada y ocultamos todas las respuestas. Si estaba cerrada, mostramos su texto. Así podemos cambiar de pregunta o cerrar la actual con un segundo clic.
+
+Con \texttt{hidden} ocultamos la respuesta y con \mbox{\texttt{aria-expanded}} indicamos si está desplegada. En CSS usamos este último atributo para cambiar el signo de la \autoref{fig:faq} mediante el pseudoelemento \mbox{\texttt{::after}}.
+
+\subsection{Geolocalización y ejecución asíncrona}
+\label{subsec:ubicacion}
+
+El botón \emph{Calcular mi distancia} usa \mbox{\texttt{navigator.geolocation}} para pedir la ubicación del visitante. La petición es asíncrona. Mientras el navegador solicita permiso y obtiene las coordenadas, podemos seguir abriendo preguntas.
+
+\noindent
+\begin{minipage}[c]{.42\linewidth}
+    \raggedright
+    Pasamos dos funciones a \texttt{getCurrentPosition}. Si obtenemos la posición, calculamos la distancia en línea recta hasta el edificio 4D de la ETSIT. Si se deniega el permiso o se agota el tiempo, mostramos el motivo.
+\end{minipage}\hfill
+\begin{minipage}[c]{.55\linewidth}
+    \centering
+    \captionsetup{type=figure}
+    \includegraphics[width=\linewidth]{images/mapa.jpg}
+    \caption{Ubicación de la tienda.}\label{fig:mapa}
+\end{minipage}
+
+Como en la práctica 4, separamos el cálculo de la presentación. En \texttt{ubicacion.js}, \texttt{calcularDistancia} devuelve kilómetros y \texttt{mostrarDistancia} muestra metros para distancias inferiores a un kilómetro. Un \texttt{iframe} carga el mapa de la \autoref{fig:mapa}.
+
+\Needspace{14\baselineskip}
+\subsection{Casos de uso y relación con los ODS 9 y 10}
+\label{subsec:ods}
+
+En \emph{Inicio} explicamos cómo se relaciona el Key Pad con dos Objetivos de Desarrollo Sostenible (ODS) de la Agenda 2030. Al pasar el puntero sobre un objetivo o darle el foco, aparece su explicación a la izquierda (\autoref{fig:ods9}). Un clic la deja fija y la tecla \emph{Escape} la cierra.
+
+\subsubsection{ODS 9. Industria, innovación e infraestructura}
+\label{subsec:ods9}
+
+El Key Pad aprovecha la entrada de micrófono del Icom IC-7300 para añadir controles físicos sin modificar el interior de la emisora. Así, el operador puede activar una memoria sin dejar de ver el espectro en la pantalla.
+
+\captura{ods9}{Detalle del ODS 9 al seleccionar Innovación tecnológica.}{ods9}
+
+El visor de la \autoref{sec:producto} permite localizar cada pulsador en la placa. En \emph{Simular pedido} ofrecemos el dispositivo montado, el kit para soldar y la placa sin componentes. También podemos sustituir la tapa por separado si se rompe y conservar la electrónica y la base.
+
+\subsubsection{ODS 10. Reducción de las desigualdades}
+\label{subsec:ods10}
+
+Para una persona con baja visión, localizar una opción en una pantalla táctil puede resultar difícil si cambia de posición entre menús. En el teclado de la \autoref{fig:caso} cada memoria ocupa una esquina fija. La posición ofrece una referencia adicional al color. Queda por comprobar con usuarios si los pulsadores se distinguen bien al tacto.
+
+\captura[.8]{caso}{Posición de los pulsadores en el caso de uso \emph{Accesibilidad}.}{caso}
+
+Al elegir un caso de uso, leemos la ruta y la descripción de la foto de los atributos \texttt{data-imagen} y \texttt{data-descripcion}. Actualizamos a la vez \texttt{src} y \texttt{alt} para que el texto que recibe un lector de pantalla corresponda a la imagen visible.

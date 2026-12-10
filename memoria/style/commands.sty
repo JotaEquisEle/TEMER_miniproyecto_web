@@ -1,0 +1,97 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{style/commands}[2026/10/06 Formato de la memoria en article]
+
+% En la portada, muestra un autor por línea a partir de \reportAuthors.
+% La lista original conserva las comas para los metadatos del PDF.
+\ExplSyntaxOn
+\NewDocumentCommand{\reportAuthorsLines}{}{
+    \clist_set:Nx \l_tmpa_clist { \reportAuthors }
+    \clist_use:Nn \l_tmpa_clist { \\[2mm] }
+}
+\ExplSyntaxOff
+
+\titlespacing{\section}{0mm}{5mm}{2mm}
+\titlespacing{\subsection}{0mm}{4mm}{2mm}
+\titlespacing{\subsubsection}{0mm}{3.5mm}{1.5mm}
+
+\addto\captionsspanish{\renewcommand{\contentsname}{Índice}}
+
+\addto\extrasspanish{%
+    \def\sectionautorefname{sección}%
+    \def\figureautorefname{figura}%
+    \def\tableautorefname{tabla}%
+}
+\newcommand{\Autoref}[1]{%
+    \begingroup
+    \def\sectionautorefname{Sección}%
+    \autoref{#1}%
+    \endgroup
+}
+
+% Las capturas siguen al párrafo que explica la interacción.
+\setlength{\intextsep}{4mm plus 1mm minus 1mm}
+\captionsetup{skip=5pt}
+\newcommand{\captura}[4][1]{%
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=#1\linewidth]{images/#2.jpg}
+        \caption{#3}\label{fig:#4}
+    \end{figure}%
+}
+
+\renewcommand{\lstlistingname}{Listado}
+\providecommand{\lstlistingautorefname}{listado}
+\lstdefinestyle{codigo}{
+    basicstyle=\ttfamily\small,
+    columns=fullflexible, keepspaces=true, showstringspaces=false,
+    keywordstyle=\bfseries\color{url-color},
+    backgroundcolor=\color{fondo-codigo},
+    xleftmargin=6pt, xrightmargin=6pt,
+    framexleftmargin=6pt, framexrightmargin=6pt,
+    frame=lines, rulecolor=\color{black!40}, framesep=4pt,
+    captionpos=b, aboveskip=3mm, belowskip=3mm
+}
+\lstset{style=codigo}
+\lstdefinestyle{javascript}{
+    style=codigo, morekeywords={function},
+    morestring=[b]", stringstyle=\color{cite-color}
+}
+\lstdefinestyle{css}{
+    style=codigo, alsoletter={-}, morekeywords={aspect-ratio},
+    basicstyle=\ttfamily\footnotesize, belowskip=0pt
+}
+
+\geometry{
+    a4paper,
+    top=2.5cm,
+    bottom=2.5cm,
+    inner=3.5cm,
+    outer=2.5cm
+}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{5mm}
+\setlength{\parskip}{1.5mm}
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[LE,RO]{\sffamily\small\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+\fancypagestyle{sections}{
+    \fancyhf{}
+    \fancyhead[LE,RO]{\sffamily\small\thepage}
+    \fancyhead[RE]{\sffamily\small\nouppercase{\leftmark}}
+    % Al abrir una sección, la primera marca derecha puede estar vacía.
+    \fancyhead[LO]{\sffamily\small\nouppercase{\FirstMark{2e-right-nonempty}}}
+    \fancyfoot[LE,RO]{\sffamily\small\thepage}
+    \fancyfoot[RE]{\sffamily\small\reportTitleShort}
+    \fancyfoot[LO]{\sffamily\small\reportType}
+    \renewcommand{\headrulewidth}{0.1mm}
+    \renewcommand{\footrulewidth}{0.1mm}
+}
+
+% En article, las marcas de cabecera corresponden a secciones y subsecciones.
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\renewcommand{\subsectionmark}[1]{\markright{\thesubsection\quad #1}}

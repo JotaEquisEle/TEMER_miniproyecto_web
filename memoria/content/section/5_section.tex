@@ -1,0 +1,69 @@
+\Needspace{14\baselineskip}
+\section{Simular pedido}
+\label{sec:pedido}
+
+En esta página elegimos la versión del Key Pad, añadimos accesorios y calculamos el total en el navegador. La compra es una simulación local.
+
+\subsection{Configuración del Key Pad}
+\label{subsec:datos}
+
+En la \autoref{fig:configurador} elegimos el Key Pad montado con carcasa azul.
+
+\captura[.80]{configurador}{La selección del formulario aparece en la primera línea del carrito.}{configurador}
+
+\subsubsection{Botones de opción y eventos}
+
+Los botones de tipo \texttt{radio} con el mismo \texttt{name} se excluyen entre sí. Usamos un nombre para el montaje y otro para el color. Así podemos cambiar el color sin perder la versión elegida.
+
+Con \texttt{input:checked + span} resaltamos el texto junto al botón marcado. Al recibir el evento \texttt{input}, actualizamos la imagen, la descripción y el precio.
+
+\subsubsection{Búsqueda en un vector de objetos}
+
+En \texttt{datos.js} guardamos las tres versiones en un vector de objetos. Cada objeto reúne el identificador, el nombre, el precio y la ruta de la foto.
+
+En la práctica 3 usamos \mbox{\texttt{buscarCamara}} para localizar una cámara por su identificador. En \texttt{catalogo.js} reutilizamos esa idea. La función \mbox{\texttt{leerConfiguracion}} recorre el vector con un bucle \texttt{for...of} hasta encontrar la versión elegida.
+
+\subsection{Distribución del catálogo con Flexbox}
+\label{subsec:css}
+
+Como en el panel de cámaras de la práctica 2, usamos contenedores flexibles. El catálogo ocupa el 70\,\% del ancho y el carrito aprovecha el resto con \texttt{flex: 1}.
+
+Asignamos a cada tarjeta un tercio de la fila. Con \texttt{box-sizing: border-box} incluimos los bordes y el relleno en ese ancho. En una fila de 900 píxeles caben así tres accesorios de 300. Con \texttt{flex-wrap: wrap}, el cuarto pasa a la fila siguiente (\autoref{fig:pedido}).
+
+\Needspace{14\baselineskip}
+\subsection{Arrastre de accesorios y cálculo del total}
+\label{subsec:arrastre}
+
+En la segunda sesión de la práctica 5 movíamos cartas entre tapetes. Aquí enviamos al carrito el identificador del accesorio y conservamos su tarjeta en el catálogo para poder añadir más unidades.
+
+Activamos \texttt{draggable} en las seis tarjetas y lo desactivamos en sus imágenes para arrastrar el accesorio completo (\autoref{tab:arrastre}).
+
+\begin{table}[H]
+    \centering\small
+    \renewcommand{\arraystretch}{1.18}
+    \begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{.595\linewidth}@{}}
+        \toprule
+        \textbf{Evento} & \textbf{Elemento} & \textbf{Acción de la función asociada} \\
+        \midrule
+        \texttt{dragstart} & Tarjeta & Guarda el identificador del accesorio en \texttt{dataTransfer} mediante \texttt{setData}. \\
+        \addlinespace[2pt]
+        \texttt{dragover} & Carrito & Llama a \texttt{preventDefault()} para admitir la suelta y añade la clase \texttt{sobre} para resaltar el destino. \\
+        \addlinespace[2pt]
+        \texttt{drop} & Carrito & Recupera el identificador con \texttt{getData} y comprueba que coincide con el artículo arrastrado. \\
+        \bottomrule
+    \end{tabular}
+    \caption{Eventos principales del arrastre en \texttt{carrito.js}.}
+    \label{tab:arrastre}
+\end{table}
+
+\subsubsection{Dos formas de añadir un accesorio}
+
+Añadimos el Key Pad con el botón \emph{Añadir al carrito}. Para los accesorios podemos arrastrar la tarjeta o pulsar \emph{Añadir}. Ambas acciones llaman a \texttt{anadirCarrito}, de modo que podemos completar el pedido sin arrastrar ningún elemento.
+
+\captura[.8]{pedido}{Un pedal añadido por arrastre y otro con el botón comparten línea.}{pedido}
+
+\subsubsection{Agrupación de unidades e importes}
+
+La función \texttt{leerConfiguracion} genera una clave con el identificador del artículo y las opciones elegidas. Si ya existe esa clave, \texttt{anadirCarrito} aumenta las unidades. Si elegimos una carcasa de otro color, crea una línea distinta.
+
+Con \texttt{Number} convertimos el texto de las unidades en un número antes de sumar. Para evitar errores de redondeo operamos con céntimos enteros. En la \autoref{fig:pedido}, el Key Pad y los dos pedales suman \(19\,239 + 2 \times 1\,900 = 23\,039\) céntimos, es decir, \textbf{230,39~€}.

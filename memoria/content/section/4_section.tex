@@ -1,0 +1,25 @@
+\Needspace{14\baselineskip}
+\section{Contacto}
+\label{sec:contacto}
+
+En \emph{Contacto} presentamos al equipo mediante un osciloscopio de cuatro canales. Podemos elegir a cada miembro desde su pestaña o desde la tecla correspondiente en la fotografía del instrumento.
+
+\subsection{Selección de canal y cambio de estilo}
+\label{subsec:canal}
+
+La tecla 3 y la pestaña de Junxiang comparten el atributo \texttt{data-canal="3"}. Al pulsar cualquiera de ellas, \texttt{contacto.js} lee ese valor y llama a \texttt{seleccionarCanal}. Así actualizamos el nombre, la banda de frecuencias y la foto de la \autoref{fig:canal} desde una misma función.
+
+\captura[.77]{contacto}{La tecla 3 y la pestaña de Junxiang muestran el mismo canal.}{canal}
+
+Marcamos la pestaña activa con \texttt{aria-selected} y la tecla pulsada con \texttt{aria-pressed}. En \texttt{contacto.css}, el selector \texttt{[aria-selected="true"]} aplica el fondo oscuro a la pestaña. Al retirar el puntero termina el efecto de \texttt{:hover} y permanece la selección.
+
+\subsection{Distribución de los controles con CSS}
+\label{subsec:posicion}
+
+Para repartir las cuatro pestañas en una fila usamos Flexbox y asignamos \texttt{flex: 1} a cada una. En cambio, las teclas del instrumento deben coincidir con puntos concretos de la fotografía aunque cambie de tamaño.
+
+Damos al contenedor \texttt{position: relative} y situamos la pantalla y las teclas con \texttt{position: absolute} respecto a él. En la foto original, la pantalla empieza a unos 104 píxeles del borde izquierdo. Al dividir 104 entre 1900, el ancho de la foto, obtenemos el 5,5\,\% que usamos en la propiedad \texttt{left}.
+
+\subsection{Navegación con el teclado}
+
+Gestionamos las pulsaciones con el evento \texttt{keydown}. Las flechas izquierda y derecha recorren las pestañas, y las teclas \emph{Inicio} y \emph{Fin} saltan a los extremos. Con \texttt{focus()} movemos el foco a la pestaña elegida y con \texttt{:focus-visible} resaltamos su contorno. Así podemos consultar las cuatro fichas sin usar el ratón.
