@@ -1,21 +1,44 @@
 <!doctype html>
 <html lang="es">
-<head>
-    <meta charset="utf-8">
-    <title>Cabecera · Key Pad</title>
-    <base target="_parent">
-    <link rel="stylesheet" href="../../css/alejandro/estilos.css">
-    <script src="../../js/junxiang/navegacion.js" defer></script>
-</head>
-<body>
-    <header class="cabecera-sitio">
-        <a class="marca" href="../../index.html">Key Pad</a>
-        <nav class="menu-sitio" aria-label="Navegación principal">
-            <a id="enlace-inicio" href="../../index.html">Inicio</a>
-            <a id="enlace-producto" href="../ruben/producto.html">Producto</a>
-            <a id="enlace-contacto" href="../alejandro/contacto.html">Contacto</a>
-            <a id="enlace-pedido" href="pedido.html">Simular pedido</a>
-        </nav>
-    </header>
-</body>
+    <head>
+        <!--
+            El elemento meta define varios tipos de metadatos sobre el documento.
+            Se usan para especificar la codificación, descripción de la  página, palabras claves, 
+                autor del documento y configuración de la ventana (viewport)
+            Setting the viewport to make your website look good on all devices
+        -->
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="author" content="Junxiang Lin">
+        <meta name="description" content="Header de la web, menú de navegación">
+
+        <!-- Nombre del documento que aparece en la ventana del navegador -->
+        <title>Header de la web</title>
+
+        <base target="_parent">
+        <link rel="stylesheet" href="../../css/alejandro/estilos.css">
+        <style>
+            .cabecera {
+                display: flex;
+                border-bottom: 1px solid #cdcdcd;
+            }
+        </style>
+    </head>
+
+    <body>
+        <header class="cabecera">
+            <a class="marca" href="../../index.html">Key Pad</a>
+            <nav class="menu-sitio" aria-label="Navegación principal">
+                <a id="menu-inicio" href="../../index.html">Inicio</a>
+                <a id="menu-producto" href="../ruben/producto.html">Producto</a>
+                <a id="menu-contacto" href="../alejandro/contacto.html">Contacto</a>
+                <a id="menu-pedido" href="pedido.html">Simular pedido</a>
+            </nav>
+        </header>
+
+        <!-- 
+            Cargados los scripts en la final
+        -->
+        <script src="../../js/junxiang/navegacion.js"></script>
+    </body>
 </html>

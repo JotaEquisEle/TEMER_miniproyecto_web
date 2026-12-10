@@ -1,145 +1,142 @@
-// El catálogo proporciona la configuración elegida y los precios en céntimos.
-const catalogo = document.getElementById("catalogo");
 const carrito = document.getElementById("carrito");
-const lineas = document.getElementById("lineas");
+const articulosSeleccionados = document.getElementById("articulos-seleccionados");
+const mensajeVacio = document.getElementById("vacio");
+const total = document.getElementById("total");
 const reiniciar = document.getElementById("reiniciar");
+let articuloArrastrado = null;
+let entradasCarrito = 0;
 
-function actualizarTotal() {
-    let suma = 0;
-    let hayError = false;
-    for (const linea of lineas.children) {
-        const campo = linea.querySelector("input");
-        const subtotal = campo.valueAsNumber * Number(linea.dataset.precio);
-        const valido = campo.validity.valid && Number.isSafeInteger(subtotal);
-        campo.setAttribute("aria-invalid", String(!valido));
-        linea.querySelector(".error").hidden = valido;
-        if (valido) {
-            linea.querySelector(".subtotal").textContent = importe(subtotal);
-            suma += subtotal;
-        } else {
-            linea.querySelector(".subtotal").textContent = "";
-            hayError = true;
-        }
+// Al abrir la página se prepara el botón «Añadir» de cada tarjeta.
+for (const articulo of articulos) {
+    const tarjeta = document.getElementById(articulo.id);
+    const boton = tarjeta.querySelector("button");
+
+    boton.addEventListener("click", function () {
+        anadirCarrito(articulo);
+    });
+
+    if (tarjeta.draggable) {
+        prepararArrastre(tarjeta, articulo);
     }
-    const total = document.getElementById("total");
-    if (hayError) {
-        total.textContent = "—";
-    } else {
-        total.textContent = importe(suma);
-    }
-    const vacio = lineas.children.length === 0;
-    document.getElementById("vacio").hidden = !vacio;
-    reiniciar.disabled = vacio;
 }
 
-function anadir(tarjeta) {
-    const configuracion = leerConfiguracion(tarjeta);
-    const idLinea = "linea-" + configuracion.clave;
-    const existente = document.getElementById(idLinea);
-    if (existente) {
-        const campo = existente.querySelector("input");
-        if (campo.validity.valid) {
-            campo.value = campo.valueAsNumber + 1;
-        } else {
-            campo.value = 1;
-        }
-    } else {
-        const linea = document.createElement("li");
-        linea.innerHTML = `
-            <div class="resumen-articulo">
-                <strong class="nombre"></strong>
-                <p class="variante" hidden></p>
-            </div>
-            <label>Unidades <input type="number" min="1" step="1" value="1" required></label>
-            <span class="subtotal"></span>
-            <button type="button">Quitar</button>
-            <span class="error" hidden>Introduce un número entero positivo.</span>`;
-        linea.id = idLinea;
-        linea.dataset.precio = configuracion.precio;
-        linea.querySelector(".nombre").textContent = configuracion.nombre;
-
-        const detalle = configuracion.detalles.join(", ");
-        const variante = linea.querySelector(".variante");
-        variante.textContent = detalle;
-        variante.hidden = !detalle;
-        let nombreCompleto = configuracion.nombre;
-        if (detalle) {
-            nombreCompleto += ", " + detalle;
-        }
-
-        const foto = document.createElement("img");
-        foto.src = configuracion.foto;
-        foto.alt = "";
-        linea.insertBefore(foto, linea.firstElementChild);
-
-        const campo = linea.querySelector("input");
-        campo.setAttribute("aria-label", "Unidades de " + nombreCompleto);
-        campo.addEventListener("input", actualizarTotal);
-
-        const quitar = linea.querySelector("button");
-        quitar.setAttribute("aria-label", "Quitar " + nombreCompleto);
-        quitar.addEventListener("click", function () {
-            linea.remove();
-            actualizarTotal();
-            tarjeta.querySelector("button").focus();
-        });
-        lineas.appendChild(linea);
-    }
-    actualizarTotal();
-}
-
-// Cada tarjeta envía su identificador al soltarla, como en la práctica de arrastre.
-function prepararArrastre(tarjeta) {
+function prepararArrastre(tarjeta, articulo) {
     tarjeta.addEventListener("dragstart", function (evento) {
+        if (evento.target !== tarjeta) {
+            return;
+        }
+        articuloArrastrado = articulo;
         evento.dataTransfer.setData("text/plain", tarjeta.id);
-        evento.dataTransfer.effectAllowed = "copy";
     });
     tarjeta.addEventListener("dragend", function () {
+        articuloArrastrado = null;
+        entradasCarrito = 0;
         carrito.classList.remove("sobre");
     });
 }
 
-for (const tarjeta of document.querySelectorAll(".articulo")) {
-    if (tarjeta.draggable) {
-        prepararArrastre(tarjeta);
+// Al pasar entre hijos del carrito también se producen entradas y salidas.
+carrito.addEventListener("dragenter", function () {
+    if (articuloArrastrado) {
+        entradasCarrito++;
     }
-    const boton = tarjeta.querySelector("button");
-    const textoBoton = boton.textContent;
-    let avisoPendiente;
-    boton.addEventListener("click", function () {
-        anadir(tarjeta);
-        boton.textContent = "Añadido";
-        clearTimeout(avisoPendiente);
-        avisoPendiente = setTimeout(function () {
-            boton.textContent = textoBoton;
-        }, 1200);
-    });
-}
-
-carrito.addEventListener("dragover", function (evento) {
-    evento.preventDefault();
-    evento.dataTransfer.dropEffect = "copy";
-    carrito.classList.add("sobre");
 });
 
-carrito.addEventListener("dragleave", function (evento) {
-    if (!carrito.contains(evento.relatedTarget)) {
+carrito.addEventListener("dragover", function (evento) {
+    if (articuloArrastrado) {
+        evento.preventDefault();
+        carrito.classList.add("sobre");
+    }
+});
+
+carrito.addEventListener("dragleave", function () {
+    if (entradasCarrito > 0) {
+        entradasCarrito--;
+    }
+    if (entradasCarrito === 0) {
         carrito.classList.remove("sobre");
     }
 });
 
 carrito.addEventListener("drop", function (evento) {
     evento.preventDefault();
+    entradasCarrito = 0;
     carrito.classList.remove("sobre");
     const id = evento.dataTransfer.getData("text/plain");
-    const tarjeta = document.getElementById(id);
-    if (tarjeta && tarjeta.parentElement === catalogo) {
-        anadir(tarjeta);
+    if (articuloArrastrado && articuloArrastrado.id === id) {
+        anadirCarrito(articuloArrastrado);
     }
+    articuloArrastrado = null;
 });
 
+function anadirCarrito(articulo) {
+    const tarjeta = document.getElementById(articulo.id);
+    const configuracion = leerConfiguracion(tarjeta, articulo);
+    const idLinea = "linea-" + configuracion.clave;
+    const existente = document.getElementById(idLinea);
+
+    if (existente) {
+        const unidades = existente.querySelector(".unidades");
+        unidades.textContent = Number(unidades.textContent) + 1;
+    } else {
+        const linea = crearLineaCarrito(configuracion);
+        linea.id = idLinea;
+        articulosSeleccionados.appendChild(linea);
+    }
+
+    actualizarImporte();
+}
+
+function crearLineaCarrito(configuracion) {
+    const linea = document.createElement("li");
+    linea.setAttribute("data-precio", configuracion.precio);
+    linea.innerHTML = `
+        <img alt="">
+        <div style="width: 80%;"><strong></strong></div>
+        <span>Unidades: <span class="unidades">1</span></span>
+        <span class="subtotal"></span>
+        <button type="button">Quitar</button>`;
+
+    linea.querySelector("img").src = configuracion.foto;
+    linea.querySelector("strong").textContent = configuracion.nombre;
+    if (configuracion.variante) {
+        const variante = document.createElement("p");
+        variante.textContent = configuracion.variante;
+        linea.querySelector("div").appendChild(variante);
+    }
+
+    const quitar = linea.querySelector("button");
+    completarNombreBoton(quitar, configuracion.nombreCompleto);
+    quitar.addEventListener("click", function () {
+        articulosSeleccionados.removeChild(linea);
+        actualizarImporte();
+    });
+    return linea;
+}
+
+function actualizarImporte() {
+    let suma = 0;
+
+    for (const linea of articulosSeleccionados.children) {
+        const unidades = Number(linea.querySelector(".unidades").textContent);
+        const precio = Number(linea.getAttribute("data-precio"));
+        const subtotal = unidades * precio;
+        linea.querySelector(".subtotal").textContent = importe(subtotal);
+        suma += subtotal;
+    }
+
+    total.textContent = importe(suma);
+
+    if (articulosSeleccionados.children.length === 0) {
+        mensajeVacio.style.display = "block";
+        reiniciar.disabled = true;
+    } else {
+        mensajeVacio.style.display = "none";
+        reiniciar.disabled = false;
+    }
+}
+
 reiniciar.addEventListener("click", function () {
-    lineas.textContent = "";
-    actualizarTotal();
-    document.querySelector("#keypad button").focus();
+    articulosSeleccionados.textContent = "";
+    actualizarImporte();
 });
