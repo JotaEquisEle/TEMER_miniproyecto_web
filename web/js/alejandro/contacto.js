@@ -34,7 +34,7 @@ function Texto_canal(numero) {
         case "4":
             return "EHF(30-300 GHz)";
         default:
-            return "statico";
+            return "VHF(30-300 MHz)";
     }
 }
 function pulsarCanal(evento) {
@@ -77,3 +77,5 @@ for (const pestana of pestanasEquipo) {
 for (const tecla of teclasOsciloscopio) {
     tecla.addEventListener("click", pulsarCanal);
 }
+
+
